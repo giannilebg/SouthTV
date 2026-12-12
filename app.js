@@ -38,6 +38,16 @@
 
   const sourceOrigin = window.SOUTHTV_SOURCE_ORIGIN || (location.hostname.endsWith("southtv.fr") ? location.origin : SOUTH_TV_ORIGIN);
 
+  const profileSoundSources = {
+    cartman: { kind: "mp3", url: "https://www.dropbox.com/s/zcl47vcvhyvktt7/cartman_maison.mp3?raw=1" },
+    kenny: { kind: "mp3", url: "https://www.dropbox.com/s/nqct0l7qagzz5x6/kenny_rire.mp3?raw=1" },
+    mackey: { kind: "episode", url: `${sourceOrigin}/southpark/s2e11.mp4`, start: 396, end: 399.6 },
+    butters: { kind: "mp3", url: "https://www.dropbox.com/s/z5k7eh5fiuc05hy/butters_louloulou.mp3?raw=1" },
+    stan: { kind: "mp3", url: "https://www.dropbox.com/s/xxfsra8xaandj3u/stan_merde.mp3?raw=1" },
+    kyle: { kind: "mp3", url: "https://www.dropbox.com/s/5a198o6cs0iwrgu/kyle1_arnaque.mp3?raw=1" },
+    randy: { kind: "episode", url: `${sourceOrigin}/southpark/s9e5.mp4`, start: 164, end: 169.5 },
+  };
+
   const $ = (selector) => document.querySelector(selector);
   const profilesScreen = $("#profilesScreen");
   const appShell = $("#appShell");
@@ -70,6 +80,7 @@
   let saveTimer = 0;
   let searchTimer = 0;
   let lastProgressPersist = 0;
+  let activeProfileSound = null;
 
   function readJson(raw, fallback) {
     try { return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
@@ -101,7 +112,7 @@
     const button = document.createElement("button");
     button.className = "profile-card";
     button.type = "button";
-    button.setAttribute("aria-label", `Continuer avec ${profile.name}`);
+    button.setAttribute("aria-label", `Continuer avec ${profile.name} et écouter sa réplique`);
     const avatar = document.createElement("span");
     avatar.className = "profile-avatar";
     const image = document.createElement("img");
@@ -124,7 +135,51 @@
     profilesGrid.replaceChildren(...profiles.map(profileCard));
   }
 
+  function stopProfileSound(media = activeProfileSound) {
+    if (!media) return;
+    media.pause();
+    media.removeAttribute("src");
+    media.load();
+    media.remove();
+    if (activeProfileSound === media) activeProfileSound = null;
+  }
+
+  function playProfileSound(profile) {
+    stopProfileSound();
+    const sound = profileSoundSources[profile.character] || profileSoundSources[profile.id];
+    if (!sound) return;
+
+    if (sound.kind === "episode") {
+      const media = document.createElement("video");
+      media.preload = "auto";
+      media.playsInline = true;
+      media.muted = true;
+      media.volume = 0.9;
+      media.setAttribute("aria-hidden", "true");
+      media.style.cssText = "position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;";
+      media.addEventListener("loadedmetadata", () => { media.currentTime = sound.start; }, { once: true });
+      media.addEventListener("seeked", () => { media.muted = false; }, { once: true });
+      media.addEventListener("timeupdate", () => {
+        if (media.currentTime >= sound.end) stopProfileSound(media);
+      });
+      media.addEventListener("error", () => stopProfileSound(media), { once: true });
+      media.src = sound.url;
+      document.body.append(media);
+      activeProfileSound = media;
+      media.play().catch(() => stopProfileSound(media));
+      return;
+    }
+
+    const media = new Audio(sound.url);
+    media.preload = "auto";
+    media.volume = 0.9;
+    media.addEventListener("ended", () => stopProfileSound(media), { once: true });
+    activeProfileSound = media;
+    media.play().catch(() => stopProfileSound(media));
+  }
+
   function selectProfile(profile) {
+    playProfileSound(profile);
     activeProfile = profile;
     localStorage.setItem(ACTIVE_PROFILE_KEY, profile.id);
     profilesScreen.hidden = true;
