@@ -8,10 +8,13 @@
   const STATE_KEY = "southtv.watch-state.v1";
 
   const avatarArt = {
-    cartman: "https://image.tmdb.org/t/p/w300/cgyrYN2A1XohDG3FyydiHu1o6iM.jpg",
-    stan: "https://image.tmdb.org/t/p/w300/lYmeXWjI066iq0X1fIrblqZCYKt.jpg",
-    kyle: "https://image.tmdb.org/t/p/w300/a7yTSmSZo6I6Kfilp8lCoM4WNS9.jpg",
-    kenny: "https://image.tmdb.org/t/p/w300/t9hC9wJ5myAAgWxr3kRXOBm0lnG.jpg",
+    cartman: "https://static.tvmaze.com/uploads/images/medium_portrait/21/54631.jpg",
+    kenny: "https://static.tvmaze.com/uploads/images/medium_portrait/0/1061.jpg",
+    mackey: "https://static.tvmaze.com/uploads/images/medium_portrait/90/227348.jpg",
+    butters: "https://static.tvmaze.com/uploads/images/medium_portrait/90/227355.jpg",
+    stan: "https://static.tvmaze.com/uploads/images/medium_portrait/402/1006725.jpg",
+    kyle: "https://static.tvmaze.com/uploads/images/medium_portrait/0/1060.jpg",
+    randy: "https://static.tvmaze.com/uploads/images/medium_portrait/402/1006705.jpg",
   };
 
   const demoEpisodes = [
@@ -25,9 +28,12 @@
 
   const defaults = [
     { id: "cartman", name: "Cartman", character: "cartman", avatar: avatarArt.cartman },
+    { id: "kenny", name: "Kenny", character: "kenny", avatar: avatarArt.kenny },
+    { id: "mackey", name: "Mr Mackey", character: "mackey", avatar: avatarArt.mackey },
+    { id: "butters", name: "Butters", character: "butters", avatar: avatarArt.butters },
     { id: "stan", name: "Stan", character: "stan", avatar: avatarArt.stan },
     { id: "kyle", name: "Kyle", character: "kyle", avatar: avatarArt.kyle },
-    { id: "kenny", name: "Kenny", character: "kenny", avatar: avatarArt.kenny },
+    { id: "randy", name: "Randy", character: "randy", avatar: avatarArt.randy },
   ];
 
   const sourceOrigin = window.SOUTHTV_SOURCE_ORIGIN || (location.hostname.endsWith("southtv.fr") ? location.origin : SOUTH_TV_ORIGIN);
@@ -45,9 +51,13 @@
   const videoPlayer = $("#videoPlayer");
   const profileDialog = $("#profileDialog");
 
-  let profiles = readJson(localStorage.getItem(PROFILE_KEY), defaults);
-  if (!Array.isArray(profiles) || profiles.length === 0) profiles = defaults;
-  if (!localStorage.getItem(PROFILE_KEY)) localStorage.setItem(PROFILE_KEY, JSON.stringify(profiles));
+  const builtInProfileIds = new Set(defaults.map((profile) => profile.id));
+  const savedProfiles = readJson(localStorage.getItem(PROFILE_KEY), []);
+  const customProfiles = Array.isArray(savedProfiles)
+    ? savedProfiles.filter((profile) => profile && !builtInProfileIds.has(profile.id))
+    : [];
+  let profiles = [...defaults, ...customProfiles];
+  localStorage.setItem(PROFILE_KEY, JSON.stringify(profiles));
 
   let activeProfile = null;
   let activeSeason = 29;
