@@ -38,15 +38,12 @@
 
   const sourceOrigin = window.SOUTHTV_SOURCE_ORIGIN || (location.hostname.endsWith("southtv.fr") ? location.origin : SOUTH_TV_ORIGIN);
 
-  const profileSoundSources = {
-    cartman: { kind: "mp3", url: "https://www.dropbox.com/s/zcl47vcvhyvktt7/cartman_maison.mp3?raw=1" },
-    kenny: { kind: "mp3", url: "https://www.dropbox.com/s/nqct0l7qagzz5x6/kenny_rire.mp3?raw=1" },
-    mackey: { kind: "episode", url: `${sourceOrigin}/southpark/s2e11.mp4`, start: 396, end: 399.6 },
-    butters: { kind: "mp3", url: "https://www.dropbox.com/s/z5k7eh5fiuc05hy/butters_louloulou.mp3?raw=1" },
-    stan: { kind: "mp3", url: "https://www.dropbox.com/s/xxfsra8xaandj3u/stan_merde.mp3?raw=1" },
-    kyle: { kind: "mp3", url: "https://www.dropbox.com/s/5a198o6cs0iwrgu/kyle1_arnaque.mp3?raw=1" },
-    randy: { kind: "episode", url: `${sourceOrigin}/southpark/s9e5.mp4`, start: 164, end: 169.5 },
-  };
+  const profileSoundUrls = new Map(defaults.map(({ character }) => [
+    character, `assets/profile-audio/${character}.mp3`,
+  ]));
+  const profileSoundBuffers = new Map();
+  const fallbackProfileSounds = new Map();
+  let profileAudioContext = null;
 
   const $ = (selector) => document.querySelector(selector);
   const profilesScreen = $("#profilesScreen");
@@ -138,47 +135,82 @@
     profilesGrid.replaceChildren(...profiles.map(profileCard));
   }
 
-  function stopProfileSound(media = activeProfileSound) {
-    if (!media) return;
-    media.pause();
-    media.removeAttribute("src");
-    media.load();
-    media.remove();
-    if (activeProfileSound === media) activeProfileSound = null;
+  function getFallbackProfileSound(character) {
+    if (!fallbackProfileSounds.has(character)) {
+      const media = new Audio(profileSoundUrls.get(character));
+      media.preload = "auto";
+      media.volume = 0.9;
+      fallbackProfileSounds.set(character, media);
+    }
+    return fallbackProfileSounds.get(character);
+  }
+
+  function preloadProfileSounds() {
+    if (location.protocol !== "file:" && window.AudioContext) {
+      try { profileAudioContext = new AudioContext(); } catch { /* Use the media player below. */ }
+    }
+    for (const [character, url] of profileSoundUrls) {
+      if (!profileAudioContext) {
+        getFallbackProfileSound(character);
+        continue;
+      }
+      const buffer = fetch(url)
+        .then((response) => {
+          if (!response.ok) throw new Error(`Son indisponible (${response.status})`);
+          return response.arrayBuffer();
+        })
+        .then((bytes) => profileAudioContext.decodeAudioData(bytes))
+        .catch(() => null);
+      profileSoundBuffers.set(character, buffer);
+    }
+  }
+
+  function stopProfileSound() {
+    const sound = activeProfileSound;
+    activeProfileSound = null;
+    sound?.stop?.();
   }
 
   function playProfileSound(profile) {
     stopProfileSound();
-    const sound = profileSoundSources[profile.character] || profileSoundSources[profile.id];
-    if (!sound) return;
+    const character = profileSoundUrls.has(profile.character) ? profile.character : profile.id;
+    if (!profileSoundUrls.has(character)) return;
+    const sound = {};
+    activeProfileSound = sound;
 
-    if (sound.kind === "episode") {
-      const media = document.createElement("video");
-      media.preload = "auto";
-      media.playsInline = true;
-      media.muted = true;
-      media.volume = 0.9;
-      media.setAttribute("aria-hidden", "true");
-      media.style.cssText = "position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;";
-      media.addEventListener("loadedmetadata", () => { media.currentTime = sound.start; }, { once: true });
-      media.addEventListener("seeked", () => { media.muted = false; }, { once: true });
-      media.addEventListener("timeupdate", () => {
-        if (media.currentTime >= sound.end) stopProfileSound(media);
+    function playFallback() {
+      if (activeProfileSound !== sound) return;
+      const media = getFallbackProfileSound(character);
+      sound.stop = () => media.pause();
+      media.currentTime = 0;
+      media.play().catch(() => {
+        if (activeProfileSound === sound) stopProfileSound();
       });
-      media.addEventListener("error", () => stopProfileSound(media), { once: true });
-      media.src = sound.url;
-      document.body.append(media);
-      activeProfileSound = media;
-      media.play().catch(() => stopProfileSound(media));
+    }
+
+    if (!profileAudioContext) {
+      playFallback();
       return;
     }
 
-    const media = new Audio(sound.url);
-    media.preload = "auto";
-    media.volume = 0.9;
-    media.addEventListener("ended", () => stopProfileSound(media), { once: true });
-    activeProfileSound = media;
-    media.play().catch(() => stopProfileSound(media));
+    // Resume inside the click so browsers treat the clip as user-initiated audio.
+    const ready = profileAudioContext.state === "running" ? Promise.resolve() : profileAudioContext.resume();
+    Promise.all([ready, profileSoundBuffers.get(character)]).then(([, buffer]) => {
+      if (activeProfileSound !== sound) return;
+      if (!buffer) {
+        playFallback();
+        return;
+      }
+      const source = profileAudioContext.createBufferSource();
+      source.buffer = buffer;
+      source.connect(profileAudioContext.destination);
+      sound.stop = () => source.stop();
+      source.onended = () => {
+        source.disconnect();
+        if (activeProfileSound === sound) activeProfileSound = null;
+      };
+      source.start();
+    }).catch(playFallback);
   }
 
   function selectProfile(profile) {
@@ -598,6 +630,7 @@
   });
 
   function init() {
+    preloadProfileSounds();
     renderProfiles();
     setSeasonOptions();
     setHeroEpisode(demoEpisodes[0]);
