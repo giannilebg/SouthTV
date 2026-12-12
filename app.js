@@ -60,10 +60,16 @@
 
   const builtInProfileIds = new Set(defaults.map((profile) => profile.id));
   const savedProfiles = readJson(localStorage.getItem(PROFILE_KEY), []);
+  const savedAvatarDesigns = new Map(Array.isArray(savedProfiles)
+    ? savedProfiles.filter((profile) => profile?.avatarDesign).map((profile) => [profile.id, profile.avatarDesign])
+    : []);
   const customProfiles = Array.isArray(savedProfiles)
     ? savedProfiles.filter((profile) => profile && !builtInProfileIds.has(profile.id))
     : [];
-  let profiles = [...defaults, ...customProfiles];
+  const profiles = [
+    ...defaults.map((profile) => ({ ...profile, avatarDesign: savedAvatarDesigns.get(profile.id) })),
+    ...customProfiles,
+  ];
   localStorage.setItem(PROFILE_KEY, JSON.stringify(profiles));
 
   let activeProfile = null;
@@ -78,6 +84,7 @@
   let searchTimer = 0;
   let lastProgressPersist = 0;
   let activeProfileSound = null;
+  let pendingTownEpisode = null;
 
   function readJson(raw, fallback) {
     try { return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
@@ -85,6 +92,31 @@
 
   function saveProfiles() {
     localStorage.setItem(PROFILE_KEY, JSON.stringify(profiles));
+  }
+
+  function avatarFor(profile) {
+    if (profile.avatarDesign && window.SouthTVExtras) {
+      return window.SouthTVExtras.avatarImage(profile.avatarDesign);
+    }
+    return profile.avatar || avatarArt[profile.character] || avatarArt.cartman;
+  }
+
+  function saveAvatar(profileId, name, design) {
+    let profile = profiles.find((item) => item.id === profileId);
+    if (!profile) {
+      if (profileId || !name) throw new Error("Profil indisponible");
+      profile = { id: "profile-" + crypto.randomUUID(), name, character: "", avatarDesign: design };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify([...profiles, profile]));
+      profiles.push(profile);
+    } else {
+      const avatarDesign = design || undefined;
+      const next = profiles.map((item) => item === profile ? { ...item, avatarDesign } : item);
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(next));
+      profile.avatarDesign = avatarDesign;
+    }
+    renderProfiles();
+    if (profile === activeProfile) updateActiveProfileButton(profile);
+    return profile;
   }
 
   function episodeKey(episode) {
@@ -110,11 +142,13 @@
     button.className = "profile-card";
     button.dataset.character = profile.character;
     button.type = "button";
-    button.setAttribute("aria-label", `Continuer avec ${profile.name} et écouter sa réplique`);
+    button.setAttribute("aria-label", profileSoundUrls.has(profile.character)
+      ? `Continuer avec ${profile.name} et écouter sa réplique`
+      : `Continuer avec ${profile.name}`);
     const avatar = document.createElement("span");
     avatar.className = "profile-avatar";
     const image = document.createElement("img");
-    image.src = profile.avatar || avatarArt[profile.character] || avatarArt.cartman;
+    image.src = avatarFor(profile);
     image.alt = "";
     image.loading = "lazy";
     const initial = document.createElement("span");
@@ -227,13 +261,13 @@
     activeSeason = TOTAL_SEASONS;
     seasonSelect.value = String(activeSeason);
     window.scrollTo(0, 0);
-    const activeButton = $("#activeProfileButton");
-    activeButton.replaceChildren();
-    const activeImage = document.createElement("img");
-    activeImage.src = profile.avatar || avatarArt[profile.character] || avatarArt.cartman;
-    activeImage.alt = "";
-    activeButton.append(activeImage);
-    activeButton.setAttribute("aria-label", `Profil ${profile.name}. Changer de profil`);
+    updateActiveProfileButton(profile);
+    $("#pendingTownEpisode").hidden = true;
+    if (pendingTownEpisode) {
+      const episode = pendingTownEpisode;
+      pendingTownEpisode = null;
+      openPlayer(episode);
+    }
     loadSeason(29).then((episodes) => {
       if (activeProfile !== profile) return;
       if (episodes.length) {
@@ -253,11 +287,13 @@
     });
   }
 
-  function profilePicture(profile) {
+  function updateActiveProfileButton(profile) {
+    const button = $("#activeProfileButton");
     const image = document.createElement("img");
-    image.src = profile.avatar || avatarArt[profile.character] || avatarArt.cartman;
+    image.src = avatarFor(profile);
     image.alt = "";
-    return image;
+    button.replaceChildren(image);
+    button.setAttribute("aria-label", `Profil ${profile.name}. Changer de profil`);
   }
 
   function setHeroEpisode(episode) {
@@ -530,6 +566,18 @@
     profilesGrid.querySelector("button")?.focus({ preventScroll: true });
   }
 
+  function openTownEpisode(episode) {
+    if (activeProfile && !appShell.hidden) {
+      openPlayer(episode);
+      return;
+    }
+    pendingTownEpisode = episode;
+    const status = $("#pendingTownEpisode");
+    status.textContent = `Choisis un profil pour lancer « ${episode.title} ».`;
+    status.hidden = false;
+    showProfilePicker();
+  }
+
   function createProfile() {
     const name = $("#profileNameInput").value.trim();
     const character = $("#profileCharacterSelect").value;
@@ -635,6 +683,16 @@
     setSeasonOptions();
     setHeroEpisode(demoEpisodes[0]);
     $("#catalogFooter").hidden = false;
+    window.SouthTVExtras?.init({
+      activeProfile: () => appShell.hidden ? null : activeProfile,
+      profiles: () => profiles,
+      saveAvatar,
+      openEpisode: openTownEpisode,
+      findEpisode: async (season, number) => {
+        const catalog = await loadAllSeasons();
+        return catalog.find((episode) => episode.season === season && episode.episode === number);
+      },
+    });
   }
 
   init();

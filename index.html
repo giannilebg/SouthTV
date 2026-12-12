@@ -7,11 +7,16 @@
     <meta name="description" content="Retrouve les épisodes de South Park, choisis ton profil et reprends ta lecture." />
     <title>SouthTV — South Park</title>
     <link rel="stylesheet" href="styles.css?v=mountain" />
+    <link rel="stylesheet" href="extras.css?v=town-1" />
   </head>
   <body>
     <section class="profiles-screen" id="profilesScreen" aria-labelledby="profilesHeading">
       <header class="topbar profile-topbar">
         <span class="brand"><span class="brand-emblem" aria-hidden="true"></span>SouthTV</span>
+        <nav class="main-nav profile-tools" aria-label="Explorer SouthTV">
+          <button type="button" data-open-town>Carte</button>
+          <button type="button" data-open-avatar>Atelier avatar</button>
+        </nav>
       </header>
       <div class="site-width">
         <div class="profile-banner mountain-scene">
@@ -25,6 +30,7 @@
           <div>
             <h1 id="profilesHeading">Qui regarde&nbsp;?</h1>
             <p>Choisis ton personnage pour retrouver tes épisodes.</p>
+            <p id="pendingTownEpisode" role="status" hidden></p>
           </div>
           <button class="outline-button" id="addProfileButton" type="button">＋ Ajouter un profil</button>
         </div>
@@ -42,6 +48,8 @@
           <a href="#home">Accueil</a>
           <a href="#episodes">Saisons</a>
           <button type="button" id="favoritesToggle" aria-pressed="false">♡ Favoris</button>
+          <button type="button" data-open-town>Carte</button>
+          <button type="button" data-open-avatar>Atelier avatar</button>
         </nav>
         <div class="topbar-actions">
           <label class="search-box" for="searchInput">
@@ -151,7 +159,75 @@
       </form>
     </dialog>
 
-    <script src="app.js?v=profile-audio-v2"></script>
+    <dialog class="extras-dialog town-dialog" id="townDialog" aria-labelledby="townTitle">
+      <header class="extras-header">
+        <div>
+          <p class="eyebrow">Colorado</p>
+          <h2 id="townTitle">Carte de South Park</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-extra aria-label="Fermer la carte">×</button>
+      </header>
+      <div class="town-toolbar">
+        <p>Visite les lieux et inspecte la carte pour trouver les objets cachés.</p>
+        <strong class="town-stamp" id="townProgress" aria-live="polite"></strong>
+      </div>
+      <div class="town-view" tabindex="0" aria-label="Carte illustrée. Fais défiler pour voir toute la ville." id="townViewport">
+        <div class="town-map">
+          <canvas id="townCanvas" width="1000" height="552" aria-hidden="true"></canvas>
+          <div class="town-markers" id="townMarkers" role="group" aria-label="Points sur la carte"></div>
+        </div>
+      </div>
+      <div class="town-controls">
+        <div class="town-landmarks" id="townLandmarks" aria-label="Accès rapide aux lieux"></div>
+        <button class="outline-button" type="button" id="townHint">Un indice</button>
+      </div>
+      <p class="town-hint" id="townHintText" role="status" hidden></p>
+      <section class="town-detail" aria-labelledby="townDetailTitle">
+        <div>
+          <p class="eyebrow" id="townDetailType">Explorer</p>
+          <h3 id="townDetailTitle" tabindex="-1">Bienvenue en ville</h3>
+          <p id="townDetailCopy">Choisis un lieu sur la carte ou dans la liste.</p>
+        </div>
+        <button class="primary-button" id="townWatch" type="button" hidden>▶ Voir l’épisode</button>
+      </section>
+      <details class="town-collection">
+        <summary>Objets découverts</summary>
+        <ul id="townCollection"></ul>
+      </details>
+    </dialog>
+
+    <dialog class="extras-dialog avatar-dialog" id="avatarDialog" aria-labelledby="avatarTitle">
+      <header class="extras-header">
+        <h2 id="avatarTitle">Atelier avatar</h2>
+        <button class="icon-button" type="button" data-close-extra aria-label="Fermer l’atelier">×</button>
+      </header>
+      <form class="avatar-workbench" id="avatarForm">
+        <div class="avatar-preview">
+          <canvas id="avatarPreview" width="320" height="320" role="img" aria-label="Aperçu de ton avatar"></canvas>
+          <div class="avatar-preview-actions">
+            <button type="button" class="outline-button" id="avatarShuffle">Au hasard</button>
+            <button type="button" class="secondary-button" id="avatarDownload">Télécharger PNG</button>
+          </div>
+        </div>
+        <div class="avatar-editor">
+          <div class="avatar-fields" id="avatarFields"></div>
+          <div class="avatar-save">
+            <label for="avatarTarget">Enregistrer sur</label>
+            <select id="avatarTarget" name="profile"></select>
+            <label id="avatarNameLabel" for="avatarName" hidden>Nom du nouveau profil</label>
+            <input id="avatarName" name="profileName" maxlength="18" placeholder="Ton nom" hidden />
+            <div class="avatar-save-actions">
+              <button type="submit" class="primary-button">Enregistrer l’avatar</button>
+              <button type="button" class="avatar-reset" id="avatarRestore" hidden>Rétablir le portrait d’origine</button>
+            </div>
+            <p id="avatarMessage" class="avatar-message" role="status"></p>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="extras.js?v=town-1"></script>
+    <script src="app.js?v=town-1"></script>
   </body>
 </html>
 
