@@ -3,40 +3,45 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101923" />
+    <meta name="theme-color" content="#172739" />
     <meta name="description" content="Retrouve les épisodes de South Park, choisis ton profil et reprends ta lecture." />
     <title>SouthTV — South Park</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=mountain" />
   </head>
   <body>
-    <div class="snowfall" aria-hidden="true"></div>
-
     <section class="profiles-screen" id="profilesScreen" aria-labelledby="profilesHeading">
-      <header class="brand brand-centered">
-        <span class="brand-emblem" aria-hidden="true">ST</span>
-        <span>SouthTV</span>
+      <header class="topbar profile-topbar">
+        <span class="brand"><span class="brand-emblem" aria-hidden="true"></span>SouthTV</span>
       </header>
-      <div class="profile-heading">
-        <p class="eyebrow">Une petite ville. Beaucoup d’histoires.</p>
-        <h1 id="profilesHeading">Qui regarde&nbsp;?</h1>
-        <p>Choisis ton profil pour retrouver ta lecture.</p>
+      <div class="site-width">
+        <div class="profile-banner mountain-scene">
+          <div class="welcome-sign">
+            <p>Bienvenue à</p>
+            <strong>South Park</strong>
+            <span>Colorado</span>
+          </div>
+        </div>
+        <div class="profile-heading">
+          <div>
+            <h1 id="profilesHeading">Qui regarde&nbsp;?</h1>
+            <p>Choisis ton personnage pour retrouver tes épisodes.</p>
+          </div>
+          <button class="outline-button" id="addProfileButton" type="button">＋ Ajouter un profil</button>
+        </div>
+        <div class="profiles-grid" id="profilesGrid"></div>
       </div>
-      <div class="profiles-grid" id="profilesGrid"></div>
-      <button class="outline-button" id="addProfileButton" type="button">＋ Ajouter un profil</button>
-      <p class="profile-note">Clique un personnage pour entendre sa réplique VF. Les profils et la reprise sont enregistrés sur cet appareil.</p>
     </section>
 
     <div class="app-shell" id="appShell" hidden>
       <header class="topbar">
         <a class="brand" href="#home" aria-label="SouthTV, accueil">
-          <span class="brand-emblem" aria-hidden="true">ST</span>
+          <span class="brand-emblem" aria-hidden="true"></span>
           <span>SouthTV</span>
         </a>
         <nav class="main-nav" aria-label="Navigation principale">
-          <a class="active" href="#home">Accueil</a>
-          <a href="#episodes">Épisodes</a>
-          <a href="#seasons">Saisons</a>
-          <button type="button" id="favoritesToggle" aria-pressed="false">♡ Mes favoris</button>
+          <a href="#home">Accueil</a>
+          <a href="#episodes">Saisons</a>
+          <button type="button" id="favoritesToggle" aria-pressed="false">♡ Favoris</button>
         </nav>
         <div class="topbar-actions">
           <label class="search-box" for="searchInput">
@@ -47,42 +52,46 @@
         </div>
       </header>
 
-      <main id="home">
-        <section class="hero" aria-labelledby="heroTitle">
-          <img class="hero-image" id="heroImage" alt="" />
-          <div class="hero-shade"></div>
+      <main class="site-width" id="home">
+        <section class="hero mountain-scene" aria-labelledby="heroTitle">
           <div class="hero-copy">
-            <p class="hero-kicker"><span class="live-dot"></span> L’intégrale · saisons 1 à 29</p>
+            <p class="hero-kicker">L’intégrale en VF</p>
             <h1 id="heroTitle">South Park</h1>
-            <p class="hero-description" id="heroDescription">Retrouve la bande du Colorado, des premiers épisodes aux dernières histoires.</p>
-            <p class="hero-episode" id="heroEpisode">Dernier épisode · saison 29</p>
+            <p class="hero-description">Retrouve Cartman, Kenny, Stan et Kyle dans les 29 saisons de la série.</p>
             <div class="hero-actions">
-              <button class="primary-button" id="heroPlayButton" type="button"><span aria-hidden="true">▶</span> Regarder</button>
-              <a class="secondary-button" href="#episodes"><span aria-hidden="true">▤</span> Explorer les épisodes</a>
+              <button class="primary-button" id="heroPlayButton" type="button"><span aria-hidden="true">▶</span> Dernier épisode</button>
+              <a class="secondary-button" href="#episodes">Voir les saisons</a>
             </div>
           </div>
-          <div class="hero-season-tag" id="heroSeasonTag">S29 · E06</div>
+          <figure class="hero-feature">
+            <img id="heroImage" alt="" />
+            <figcaption>
+              <span class="hero-season-tag" id="heroSeasonTag">S29 · E06</span>
+              <strong id="heroEpisode">Extinction des feux</strong>
+            </figcaption>
+          </figure>
         </section>
-
-        <div class="catalog-status" id="catalogStatus" role="status" aria-live="polite"></div>
 
         <section class="content-section" id="continueSection" hidden>
           <div class="section-heading">
-            <div><p class="eyebrow">Reprends là où tu t’es arrêté</p><h2>Continuer à regarder</h2></div>
+            <h2>Continuer à regarder</h2>
           </div>
           <div class="episode-row" id="continueRow"></div>
         </section>
 
         <section class="content-section" id="favoritesSection" hidden>
           <div class="section-heading">
-            <div><p class="eyebrow">À garder sous le coude</p><h2>Mes favoris</h2></div>
+            <h2>Mes favoris</h2>
           </div>
           <div class="episode-row" id="favoritesRow"></div>
         </section>
 
         <section class="content-section" id="episodes">
-          <div class="section-heading season-heading" id="seasons">
-            <div><p class="eyebrow">La série complète</p><h2 id="episodeSectionTitle">Derniers épisodes</h2></div>
+          <div class="section-heading season-heading">
+            <div>
+              <h2 id="episodeSectionTitle">Derniers épisodes</h2>
+              <p class="catalog-status" id="catalogStatus" role="status"></p>
+            </div>
             <label class="season-select-wrap">
               <span>Saison</span>
               <select id="seasonSelect" aria-label="Choisir une saison">
@@ -92,9 +101,7 @@
           </div>
           <div class="episode-row" id="episodeRow"></div>
           <div class="empty-state" id="emptyState" hidden>
-            <div class="empty-snow">✳</div>
-            <h3>Le catalogue est prêt.</h3>
-            <p id="emptyMessage">Choisis un profil pour parcourir les épisodes des 29 saisons.</p>
+            <p id="emptyMessage">Aucun épisode ne correspond à cette sélection.</p>
             <a class="secondary-button" href="https://southtv.fr/episodes.php" target="_blank" rel="noreferrer">Ouvrir le catalogue actuel</a>
           </div>
           <div class="catalog-footer" id="catalogFooter" hidden>
@@ -102,17 +109,11 @@
           </div>
         </section>
 
-        <section class="town-strip" aria-label="À propos de la série">
-          <div class="town-mark">✦</div>
-          <div><p class="eyebrow">À South Park, tout peut arriver</p><h2>Un épisode pour chaque humeur.</h2></div>
-          <p>Retrouve les épisodes par saison, garde tes favoris et reprends ta lecture depuis ton profil.</p>
-        </section>
       </main>
 
-      <footer class="site-footer">
-        <span>SouthTV</span>
-        <span>Le catalogue South Park · saisons 1 à 29</span>
-        <a href="https://southtv.fr/" target="_blank" rel="noreferrer">Site actuel ↗</a>
+      <footer class="site-footer site-width">
+        <span class="brand"><span class="brand-emblem" aria-hidden="true"></span>SouthTV</span>
+        <a href="https://southtv.fr/" target="_blank" rel="noreferrer">southtv.fr ↗</a>
       </footer>
     </div>
 
@@ -150,7 +151,7 @@
       </form>
     </dialog>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=mountain"></script>
   </body>
 </html>
 

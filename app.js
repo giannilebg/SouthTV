@@ -111,6 +111,7 @@
   function profileCard(profile) {
     const button = document.createElement("button");
     button.className = "profile-card";
+    button.dataset.character = profile.character;
     button.type = "button";
     button.setAttribute("aria-label", `Continuer avec ${profile.name} et écouter sa réplique`);
     const avatar = document.createElement("span");
@@ -121,8 +122,10 @@
     image.loading = "lazy";
     const initial = document.createElement("span");
     initial.className = "avatar-initial";
+    initial.setAttribute("aria-hidden", "true");
     initial.textContent = profile.name.slice(0, 1).toUpperCase();
-    avatar.append(image, initial);
+    image.addEventListener("error", () => { image.hidden = true; }, { once: true });
+    avatar.append(initial, image);
     const label = document.createElement("span");
     label.className = "profile-name";
     label.textContent = profile.name;
@@ -184,6 +187,14 @@
     localStorage.setItem(ACTIVE_PROFILE_KEY, profile.id);
     profilesScreen.hidden = true;
     appShell.hidden = false;
+    clearTimeout(searchTimer);
+    $("#searchInput").value = "";
+    $("#favoritesToggle").setAttribute("aria-pressed", "false");
+    favoritesMode = false;
+    allView = false;
+    activeSeason = TOTAL_SEASONS;
+    seasonSelect.value = String(activeSeason);
+    window.scrollTo(0, 0);
     const activeButton = $("#activeProfileButton");
     activeButton.replaceChildren();
     const activeImage = document.createElement("img");
@@ -192,12 +203,13 @@
     activeButton.append(activeImage);
     activeButton.setAttribute("aria-label", `Profil ${profile.name}. Changer de profil`);
     loadSeason(29).then((episodes) => {
+      if (activeProfile !== profile) return;
       if (episodes.length) {
         const latest = episodes[episodes.length - 1];
         setHeroEpisode(latest);
         visibleEpisodes = [...episodes].reverse();
         renderEpisodeCards(visibleEpisodes);
-        catalogStatus.textContent = `${episodes.length} épisodes chargés pour la saison 29.`;
+        catalogStatus.textContent = `${episodes.length} épisodes · Saison 29`;
       } else {
         visibleEpisodes = [...demoEpisodes];
         renderEpisodeCards(visibleEpisodes);
@@ -219,8 +231,7 @@
   function setHeroEpisode(episode) {
     if (!episode) return;
     $("#heroImage").src = episode.poster || demoEpisodes[0].poster;
-    $("#heroImage").alt = `Image de l’épisode ${episode.title}`;
-    $("#heroEpisode").textContent = `Dernier épisode · S${episode.season} E${episode.episode} · ${episode.title}`;
+    $("#heroEpisode").textContent = episode.title;
     $("#heroSeasonTag").textContent = `S${episode.season} · E${String(episode.episode).padStart(2, "0")}`;
     $("#heroPlayButton").onclick = () => openPlayer(episode);
   }
@@ -377,6 +388,7 @@
   }
 
   function openPlayer(episode) {
+    stopProfileSound();
     videoPlayer.pause();
     currentEpisode = episode;
     $("#playerEpisodeLabel").textContent = formatEpisodeLabel(episode);
@@ -425,6 +437,9 @@
 
   async function onSeasonChange() {
     favoritesMode = false;
+    $("#favoritesToggle").setAttribute("aria-pressed", "false");
+    $("#searchInput").value = "";
+    clearTimeout(searchTimer);
     const value = seasonSelect.value;
     if (value === "all") {
       allView = true;
@@ -463,6 +478,7 @@
     }
     if (query.length < 2) return;
     favoritesMode = false;
+    $("#favoritesToggle").setAttribute("aria-pressed", "false");
     seasonSelect.value = "all";
     allView = true;
     catalogStatus.textContent = "Recherche dans les saisons…";
@@ -474,9 +490,12 @@
 
   function showProfilePicker() {
     closePlayer();
+    stopProfileSound();
     appShell.hidden = true;
     profilesScreen.hidden = false;
     renderProfiles();
+    window.scrollTo(0, 0);
+    profilesGrid.querySelector("button")?.focus({ preventScroll: true });
   }
 
   function createProfile() {
@@ -544,6 +563,8 @@
     $("#episodes").scrollIntoView({ behavior: "smooth" });
   });
   $("#favoritesToggle").addEventListener("click", async (event) => {
+    clearTimeout(searchTimer);
+    $("#searchInput").value = "";
     favoritesMode = !favoritesMode;
     event.currentTarget.setAttribute("aria-pressed", String(favoritesMode));
     if (favoritesMode) {
@@ -553,6 +574,7 @@
       catalogStatus.textContent = `${favorites.length} épisode${favorites.length === 1 ? "" : "s"} en favori${favorites.length === 1 ? "" : "s"}.`;
       allView = true;
       renderEpisodeCards(favorites, "Mes favoris", { grid: true });
+      $("#episodes").scrollIntoView();
     } else {
       seasonSelect.value = String(activeSeason);
       allView = false;
@@ -562,7 +584,10 @@
   $("#searchInput").addEventListener("input", (event) => {
     clearTimeout(searchTimer);
     const value = event.currentTarget.value;
-    searchTimer = window.setTimeout(() => onSearch(value), 280);
+    searchTimer = window.setTimeout(() => {
+      onSearch(value);
+      if (value.trim().length >= 2) $("#episodes").scrollIntoView();
+    }, 280);
   });
   playerDialog.addEventListener("click", (event) => {
     if (event.target === playerDialog) closePlayer();
