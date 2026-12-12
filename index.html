@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101923" />
+    <meta name="description" content="Retrouve les épisodes de South Park, choisis ton profil et reprends ta lecture." />
+    <title>SouthTV — South Park</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="snowfall" aria-hidden="true"></div>
+
+    <section class="profiles-screen" id="profilesScreen" aria-labelledby="profilesHeading">
+      <header class="brand brand-centered">
+        <img src="https://southtv.fr/lagu.png" alt="" />
+        <span>SouthTV</span>
+      </header>
+      <div class="profile-heading">
+        <p class="eyebrow">Une petite ville. Beaucoup d’histoires.</p>
+        <h1 id="profilesHeading">Qui regarde&nbsp;?</h1>
+        <p>Choisis ton profil pour retrouver ta lecture.</p>
+      </div>
+      <div class="profiles-grid" id="profilesGrid"></div>
+      <button class="outline-button" id="addProfileButton" type="button">＋ Ajouter un profil</button>
+      <p class="profile-note">Les profils et la reprise sont enregistrés sur cet appareil.</p>
+    </section>
+
+    <div class="app-shell" id="appShell" hidden>
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="SouthTV, accueil">
+          <img src="https://southtv.fr/lagu.png" alt="" />
+          <span>SouthTV</span>
+        </a>
+        <nav class="main-nav" aria-label="Navigation principale">
+          <a class="active" href="#home">Accueil</a>
+          <a href="#episodes">Épisodes</a>
+          <a href="#seasons">Saisons</a>
+          <button type="button" id="favoritesToggle" aria-pressed="false">♡ Mes favoris</button>
+        </nav>
+        <div class="topbar-actions">
+          <label class="search-box" for="searchInput">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Épisode, saison…" autocomplete="off" />
+          </label>
+          <button class="active-profile" id="activeProfileButton" type="button" aria-label="Changer de profil"></button>
+        </div>
+      </header>
+
+      <main id="home">
+        <section class="hero" aria-labelledby="heroTitle">
+          <img class="hero-image" id="heroImage" alt="" />
+          <div class="hero-shade"></div>
+          <div class="hero-copy">
+            <p class="hero-kicker"><span class="live-dot"></span> L’intégrale · saisons 1 à 29</p>
+            <h1 id="heroTitle">South Park</h1>
+            <p class="hero-description" id="heroDescription">Retrouve la bande du Colorado, des premiers épisodes aux dernières histoires.</p>
+            <p class="hero-episode" id="heroEpisode">Dernier épisode · saison 29</p>
+            <div class="hero-actions">
+              <button class="primary-button" id="heroPlayButton" type="button"><span aria-hidden="true">▶</span> Regarder</button>
+              <a class="secondary-button" href="#episodes"><span aria-hidden="true">▤</span> Explorer les épisodes</a>
+            </div>
+          </div>
+          <div class="hero-season-tag" id="heroSeasonTag">S29 · E06</div>
+        </section>
+
+        <div class="catalog-status" id="catalogStatus" role="status" aria-live="polite"></div>
+
+        <section class="content-section" id="continueSection" hidden>
+          <div class="section-heading">
+            <div><p class="eyebrow">Reprends là où tu t’es arrêté</p><h2>Continuer à regarder</h2></div>
+          </div>
+          <div class="episode-row" id="continueRow"></div>
+        </section>
+
+        <section class="content-section" id="favoritesSection" hidden>
+          <div class="section-heading">
+            <div><p class="eyebrow">À garder sous le coude</p><h2>Mes favoris</h2></div>
+          </div>
+          <div class="episode-row" id="favoritesRow"></div>
+        </section>
+
+        <section class="content-section" id="episodes">
+          <div class="section-heading season-heading" id="seasons">
+            <div><p class="eyebrow">La série complète</p><h2 id="episodeSectionTitle">Derniers épisodes</h2></div>
+            <label class="season-select-wrap">
+              <span>Saison</span>
+              <select id="seasonSelect" aria-label="Choisir une saison">
+                <option value="29">Saison 29</option>
+              </select>
+            </label>
+          </div>
+          <div class="episode-row" id="episodeRow"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-snow">✳</div>
+            <h3>Le catalogue attend son retour au Colorado.</h3>
+            <p id="emptyMessage">Les fiches complètes se chargent quand ce site est servi depuis southtv.fr.</p>
+            <a class="secondary-button" href="https://southtv.fr/episodes.php" target="_blank" rel="noreferrer">Ouvrir le catalogue actuel</a>
+          </div>
+          <div class="catalog-footer" id="catalogFooter" hidden>
+            <button class="outline-button" id="loadAllButton" type="button">Voir les 29 saisons</button>
+          </div>
+        </section>
+
+        <section class="town-strip" aria-label="À propos de la série">
+          <div class="town-mark">✦</div>
+          <div><p class="eyebrow">À South Park, tout peut arriver</p><h2>Un épisode pour chaque humeur.</h2></div>
+          <p>Retrouve les épisodes par saison, garde tes favoris et reprends ta lecture depuis ton profil.</p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>SouthTV</span>
+        <span>Le catalogue South Park · saisons 1 à 29</span>
+        <a href="https://southtv.fr/" target="_blank" rel="noreferrer">Site actuel ↗</a>
+      </footer>
+    </div>
+
+    <dialog class="player-dialog" id="playerDialog" aria-label="Lecteur vidéo">
+      <div class="player-topline">
+        <div><p class="eyebrow" id="playerEpisodeLabel">South Park</p><h2 id="playerTitle">Choisis un épisode</h2></div>
+        <button class="icon-button close-player" id="closePlayerButton" type="button" aria-label="Fermer le lecteur">×</button>
+      </div>
+      <div class="video-stage">
+        <video id="videoPlayer" controls playsinline preload="metadata"></video>
+        <div class="video-error" id="videoError" hidden>
+          <strong>La lecture n’a pas démarré.</strong>
+          <span>Vérifie que la source de cet épisode est toujours disponible.</span>
+          <a id="originalEpisodeLink" href="https://southtv.fr/episodes.php" target="_blank" rel="noreferrer">Ouvrir la fiche sur SouthTV ↗</a>
+        </div>
+      </div>
+      <div class="player-controls-row">
+        <p id="playerMeta"></p>
+        <button class="secondary-button compact-button" id="nextEpisodeButton" type="button">Épisode suivant <span aria-hidden="true">→</span></button>
+      </div>
+    </dialog>
+
+    <dialog class="profile-dialog" id="profileDialog" aria-labelledby="profileDialogTitle">
+      <form method="dialog" id="profileForm">
+        <button class="icon-button close-profile" id="closeProfileButton" type="button" aria-label="Fermer">×</button>
+        <p class="eyebrow">Nouveau profil</p>
+        <h2 id="profileDialogTitle">Comment tu t’appelles&nbsp;?</h2>
+        <label class="profile-name-label" for="profileNameInput">Nom du profil</label>
+        <input id="profileNameInput" maxlength="18" required placeholder="Ex. Chef" />
+        <label class="profile-name-label" for="profileCharacterSelect">Personnage</label>
+        <select id="profileCharacterSelect">
+          <option value="cartman">Cartman</option><option value="stan">Stan</option><option value="kyle">Kyle</option><option value="kenny">Kenny</option>
+        </select>
+        <button class="primary-button form-submit" id="saveProfileButton" type="submit">Créer le profil</button>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
