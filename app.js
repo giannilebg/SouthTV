@@ -39,7 +39,7 @@
   const sourceOrigin = window.SOUTHTV_SOURCE_ORIGIN || (location.hostname.endsWith("southtv.fr") ? location.origin : SOUTH_TV_ORIGIN);
 
   const profileSoundUrls = new Map(defaults.map(({ character }) => [
-    character, `assets/profile-audio/${character}.mp3`,
+    character, `assets/profile-audio/${character}.mp3?v=2`,
   ]));
   const profileSoundBuffers = new Map();
   const fallbackProfileSounds = new Map();
