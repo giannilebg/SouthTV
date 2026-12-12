@@ -4,14 +4,18 @@
   const places = [
     { id: "bus", name: "Arrêt de bus", x: 13, y: 38, episode: [1, 1], copy: "Le début de bien des histoires. Aujourd’hui, le bus est en retard et Cartman a quelque chose d’étrange à raconter." },
     { id: "school", name: "École", x: 38, y: 36, episode: [14, 10], copy: "Le bureau de Mr Mackey est au bout du couloir. On y parle de casiers encombrés et de rêves un peu trop réalistes, m’voyez." },
+    { id: "marsh", name: "Chez les Marsh", x: 24, y: 24, episode: [10, 8], copy: "Stan a laissé son ordinateur allumé. Randy est sur le point de découvrir qu’un jeu en ligne exige parfois une discipline de fer." },
+    { id: "kyle", name: "Chez Kyle", x: 52, y: 34, episode: [6, 13], copy: "La bande a promis de rapporter un DVD. Ça devait être un simple aller-retour au vidéoclub." },
     { id: "cartman", name: "Chez Cartman", x: 67, y: 37, episode: [3, 7], copy: "Eric est rentré à sa maison. Si le chat file vers la cuisine, mieux vaut surveiller les Cheesy Poofs." },
     { id: "planetarium", name: "Planétarium", x: 87, y: 37, episode: [2, 11], copy: "Une projection d’étoiles, un fauteuil confortable et une irrépressible envie de revenir demain." },
     { id: "tweek", name: "Tweek Bros.", x: 13, y: 70, episode: [2, 17], copy: "Un café bien serré chez les parents de Tweek. Le service de nuit attire des clients qui ont un drôle de plan en trois phases." },
     { id: "wok", name: "City Wok", x: 30, y: 69, episode: [6, 11], copy: "Le restaurant est ouvert. Pour les questions de muraille, demande directement à M. Lu Kim." },
     { id: "casa", name: "Casa Bonita", x: 50, y: 71, episode: [7, 11], copy: "Des grottes, des plongeurs et des sopapillas. Cartman ferait vraiment beaucoup de choses pour avoir une invitation." },
+    { id: "townhall", name: "Mairie", x: 64, y: 67, episode: [25, 3], copy: "La ville passe au journal du soir. Aujourd’hui, on débat de réputation, de déménagement et d’image publique." },
     { id: "pond", name: "Étang de Stark", x: 72, y: 84, episode: [1, 9], copy: "La glace recouvre l’étang. En hiver, les garçons s’y retrouvent et la ville prépare ses chants de Noël." },
     { id: "farm", name: "Ferme Tégrité", x: 89, y: 70, episode: [22, 4], copy: "Randy a troqué la ville pour la campagne. Son idée de la vie tranquille n’a pas duré très longtemps." },
     { id: "pitch", name: "Terrain de baseball", x: 11, y: 94, episode: [9, 5], copy: "Les enfants veulent perdre pour profiter de leurs vacances. Sur les gradins, Randy a une stratégie très différente." },
+    { id: "center", name: "Salle polyvalente", x: 43, y: 91, episode: [16, 8], copy: "Une réunion publique sur le sport tourne à la démonstration de Sarcastaball. Ça va forcément très bien se passer." },
   ];
 
   const secrets = [
@@ -23,6 +27,13 @@
     { id: "mysterion", name: "Badge de Mystérion", x: 80, y: 44, color: "#918bd7", mark: "?", hint: "Scrute l’ombre entre la maison et le planétarium.", episode: [13, 2], copy: "Un point d’interrogation violet. Le nom de son propriétaire reste un mystère… pour presque tout le monde." },
     { id: "ticket", name: "Ticket de la grotte", x: 57, y: 64, color: "#f5c46a", mark: "★", hint: "Fouille la neige à droite de Casa Bonita.", episode: [7, 11], copy: "Un ticket donne accès à la grotte. Les sopapillas se demandent séparément." },
     { id: "ball", name: "Balle de baseball", x: 19, y: 84, color: "#fff5db", mark: "●", hint: "Une balle a dépassé la clôture du terrain.", episode: [9, 5], copy: "Un souvenir du championnat. Elle a sans doute volé plus loin que prévu." },
+    { id: "doorbell", name: "Sonnette de Cartman", x: 71, y: 42, color: "#e18365", mark: "!", hint: "Regarde à droite de la porte de Cartman.", episode: [3, 7], copy: "Une sonnette bricolée. Elle conduit à un screamer avec la voix VF de Cartman quand tu l’actives.", action: "screamer" },
+    { id: "intercom", name: "Interphone de l’école", x: 34, y: 44, color: "#8fc5cf", mark: "▣", hint: "Cherche un petit boîtier à gauche des marches de l’école.", episode: [14, 10], copy: "Le micro du bureau de Mr Mackey est resté branché. Il reste une annonce à écouter.", action: "mackey" },
+    { id: "kenny-message", name: "Talkie-walkie de Kenny", x: 8, y: 46, color: "#f0a255", mark: "◉", hint: "Un talkie-walkie orange traîne sous la pancarte de l’arrêt de bus.", episode: [1, 1], copy: "La réception est mauvaise, mais tu reconnaîtras ce rire sans difficulté.", action: "kenny" },
+    { id: "randy-radio", name: "Radio du terrain", x: 10, y: 83, color: "#d5a5a9", mark: "♪", hint: "Fouille au bord du terrain de baseball, côté rue.", episode: [9, 5], copy: "L’arbitre a rayé la dernière annonce. Randy a laissé sa version de l’incident sur la bande.", action: "randy" },
+    { id: "remote", name: "Télécommande perdue", x: 55, y: 48, color: "#d9c3a3", mark: "▤", hint: "Cherche une télécommande sur le trottoir entre les maisons et le centre-ville.", episode: [6, 13], copy: "Cette télécommande capte toutes les saisons. Chaque pression propose un autre épisode du catalogue.", action: "random" },
+    { id: "night-switch", name: "Interrupteur municipal", x: 90, y: 83, color: "#bac5e3", mark: "☾", hint: "Une borne près de la ferme contrôle l’éclairage de la ville.", episode: [9, 8], copy: "Personne n’a expliqué pourquoi cet interrupteur agit sur tout le Colorado. Il est toujours sous tension.", action: "night" },
+    { id: "signal", name: "Balise inconnue", x: 53, y: 19, color: "#a7cf91", mark: "◈", hint: "Au-dessus de la maison de Kyle, un point vert clignote dans la neige.", episode: [1, 1], copy: "Elle capte un signal bizarre venu de la ville. Son radar peut te donner un autre indice.", action: "radar" },
   ];
 
   const choices = {
@@ -133,6 +144,8 @@
     house(ctx, 310, 135, 142, 81, "#b96e5c", "#763e35", "flat");
     rect(ctx, "#e9c868", 361, 156, 43, 12);
     house(ctx, 618, 138, 106, 79, "#d7a862", "#884943");
+    house(ctx, 205, 87, 67, 55, "#799caa", "#635169");
+    house(ctx, 482, 133, 87, 67, "#a9ae74", "#667a5b");
     house(ctx, 818, 151, 110, 67, "#8eacbf", "#587486", "flat");
     ellipse(ctx, "#597d99", 873, 163, 46, 37);
     polygon(ctx, "#e3eeee", [830, 155], [846, 134], [873, 126], [902, 134], [918, 151], [889, 140], [861, 139]);
@@ -144,6 +157,9 @@
     house(ctx, 451, 320, 99, 75, "#e08368", "#b25349", "flat");
     rect(ctx, "#e9b46b", 523, 292, 27, 86);
     polygon(ctx, "#a84d4f", [520, 301], [536, 278], [553, 301]);
+    house(ctx, 605, 311, 100, 61, "#b5b79e", "#6a8495");
+    for (let x = 618; x < 691; x += 16) rect(ctx, "#eef0db", x, 342, 4, 25);
+    house(ctx, 388, 446, 90, 62, "#81a7a5", "#5b687c", "flat");
     house(ctx, 838, 322, 106, 65, "#ad594b", "#714238");
     rect(ctx, "#e4caa2", 876, 351, 25, 5);
     for (let x = 833; x < 944; x += 19) rect(ctx, "#a78a6f", x, 407, 4, 17);
@@ -303,11 +319,27 @@
     const list = $("#townLandmarks");
     const collection = $("#townCollection");
     const watch = $("#townWatch");
+    const episodeCard = $("#townEpisodeCard");
+    const poster = $("#townEpisodePoster");
+    const action = $("#townAction");
     const hint = $("#townHint");
     const hintText = $("#townHintText");
+    const screamer = $("#cartmanDialog");
+    const cartman = $("#cartmanPortrait");
+    const actionLabels = {
+      screamer: "Sonner · sursaut et son",
+      mackey: "Écouter l’annonce",
+      kenny: "Mettre le talkie en marche",
+      randy: "Écouter la bande",
+      random: "Zapper",
+      night: "Basculer l’éclairage",
+      radar: "Activer la balise",
+    };
     const foundButtons = new Map();
     const placeButtons = [];
     let activePoint = null;
+    let activeEpisode = null;
+    let episodeRequest = 0;
     let storageKey;
     let found = new Set();
     let mapDrawn = false;
@@ -317,7 +349,9 @@
       hint.disabled = found.size === secrets.length;
       const items = secrets.map((secret) => {
         const discovered = found.has(secret.id);
-        foundButtons.get(secret.id).dataset.found = String(discovered);
+        const marker = foundButtons.get(secret.id);
+        marker.dataset.found = String(discovered);
+        marker.setAttribute("aria-label", discovered ? secret.name : "Inspecter un indice. " + secret.hint);
         const item = document.createElement("li");
         item.textContent = discovered ? secret.name : "Objet à découvrir";
         item.dataset.found = String(discovered);
@@ -326,21 +360,46 @@
       collection.replaceChildren(...items);
     }
 
+    function showHint(copy) {
+      hintText.textContent = copy;
+      hintText.hidden = false;
+    }
+
+    async function showEpisode(reply) {
+      const request = ++episodeRequest;
+      activeEpisode = null;
+      episodeCard.hidden = true;
+      watch.hidden = true;
+      const episode = await reply;
+      if (!dialog.open || request !== episodeRequest) return;
+      if (!episode) {
+        showHint("Cet épisode est indisponible pour le moment.");
+        return;
+      }
+      activeEpisode = episode;
+      $("#townEpisodeCode").textContent = "Saison " + episode.season + " · Épisode " + episode.episode;
+      $("#townEpisodeName").textContent = episode.title;
+      poster.hidden = !episode.poster;
+      if (episode.poster) poster.src = episode.poster;
+      episodeCard.hidden = false;
+      watch.hidden = false;
+    }
+
     function selectPoint(point, secret) {
       if (secret) {
         found.add(point.id);
         try { localStorage.setItem(storageKey, JSON.stringify([...found])); } catch { /* Still keep this visit's discoveries. */ }
         renderCollection();
-        hintText.hidden = true;
       }
+      hintText.hidden = true;
       activePoint = point;
       for (const [button, id] of placeButtons) button.setAttribute("aria-pressed", String(id === point.id));
       $("#townDetailType").textContent = secret ? "Objet découvert" : "Lieu";
       $("#townDetailTitle").textContent = point.name;
       $("#townDetailCopy").textContent = point.copy;
-      watch.textContent = "▶ Épisode S" + point.episode[0] + " · E" + point.episode[1];
-      watch.disabled = false;
-      watch.hidden = false;
+      action.hidden = !point.action;
+      action.textContent = actionLabels[point.action] || "";
+      showEpisode(api.findEpisode(...point.episode));
       $("#townDetailTitle").focus();
     }
 
@@ -368,6 +427,10 @@
       markers.append(marker);
     }
 
+    poster.addEventListener("error", () => { poster.hidden = true; });
+    cartman.addEventListener("error", () => { cartman.hidden = true; });
+    screamer.addEventListener("close", api.stopClip);
+
     document.querySelectorAll("[data-open-town]").forEach((button) => button.addEventListener("click", () => {
       storageKey = "southtv.town.v1." + (api.activeProfile()?.id || "guest");
       try {
@@ -377,8 +440,12 @@
         found = new Set();
       }
       activePoint = null;
+      activeEpisode = null;
+      ++episodeRequest;
       hintText.hidden = true;
       watch.hidden = true;
+      action.hidden = true;
+      episodeCard.hidden = true;
       for (const [pin] of placeButtons) pin.setAttribute("aria-pressed", "false");
       $("#townDetailType").textContent = "Explorer";
       $("#townDetailTitle").textContent = "Bienvenue en ville";
@@ -387,33 +454,41 @@
       if (!mapDrawn) {
         const ctx = $("#townCanvas").getContext("2d");
         if (ctx) drawTown(ctx);
+        cartman.src = api.getPortrait("cartman");
         mapDrawn = true;
       }
       dialog.showModal();
       viewport.scrollLeft = 0;
     }));
 
-    hint.addEventListener("click", () => {
+    function giveHint() {
       const remaining = secrets.find(({ id }) => !found.has(id));
-      if (!remaining) return;
-      hintText.textContent = remaining.hint;
-      hintText.hidden = false;
+      showHint(remaining?.hint || "Tous les objets ont été trouvés.");
+    }
+    hint.addEventListener("click", giveHint);
+
+    action.addEventListener("click", () => {
+      const effect = activePoint?.action;
+      if (effect === "screamer") {
+        screamer.showModal();
+        api.playClip("cartman");
+      } else if (effect === "random") {
+        const current = activeEpisode;
+        showEpisode(api.randomEpisode(current ? "s" + current.season + "e" + current.episode : ""));
+      } else if (effect === "night") {
+        const night = viewport.classList.toggle("town-night");
+        action.textContent = night ? "Rallumer la ville" : "Éteindre les lumières";
+      } else if (effect === "radar") {
+        giveHint();
+      } else if (effect) {
+        api.playClip(effect);
+      }
     });
 
-    watch.addEventListener("click", async () => {
-      const point = activePoint;
-      if (!point) return;
-      watch.disabled = true;
-      const episode = await api.findEpisode(...point.episode);
-      if (!dialog.open || activePoint !== point) return;
-      watch.disabled = false;
-      if (!episode) {
-        hintText.textContent = "Cet épisode est indisponible pour le moment.";
-        hintText.hidden = false;
-        return;
-      }
+    watch.addEventListener("click", () => {
+      if (!activeEpisode) return;
       dialog.close();
-      api.openEpisode(episode);
+      api.openEpisode(activeEpisode);
     });
   }
 
@@ -426,21 +501,67 @@
     const nameLabel = $("#avatarNameLabel");
     const message = $("#avatarMessage");
     const restore = $("#avatarRestore");
+    const upload = $("#avatarImport");
+    const uploaded = $("#avatarImported");
+    const editorFields = $("#avatarFields");
+    const shuffle = $("#avatarShuffle");
     const fields = new Map();
     let design = { ...defaultDesign };
+    let imported = null;
+    let importedDraft = false;
+    let importJob = 0;
+    let renderJob = 0;
+
+    function readImage(source) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = reject;
+        image.src = source;
+      });
+    }
+
+    function fitImage(canvas, image) {
+      const ctx = canvas.getContext("2d");
+      const ratio = Math.min(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
+      const width = Math.round(image.naturalWidth * ratio);
+      const height = Math.round(image.naturalHeight * ratio);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+    }
 
     function render() {
-      drawAvatar(preview, design);
+      const job = ++renderJob;
+      uploaded.hidden = !imported;
+      editorFields.hidden = Boolean(imported);
+      shuffle.hidden = Boolean(imported);
+      if (imported) {
+        readImage(imported).then((image) => {
+          if (job === renderJob) fitImage(preview, image);
+        }).catch(() => {
+          if (job !== renderJob) return;
+          imported = null;
+          importedDraft = false;
+          render();
+          message.textContent = "Le portrait importé n’a pas pu être affiché.";
+        });
+      } else {
+        drawAvatar(preview, design);
+      }
       for (const [key, field] of fields) field.value = String(design[key]);
     }
 
-    function loadTarget() {
+    function loadTarget(keepImported = false) {
       const profile = api.profiles().find(({ id }) => id === target.value);
       name.hidden = nameLabel.hidden = Boolean(profile);
       name.required = !profile;
-      restore.hidden = !profile?.avatarDesign || !profile?.avatar;
+      restore.hidden = !profile?.avatar || !(profile.avatarDesign || profile.avatarImport);
       message.textContent = "";
-      design = normalizeDesign(profile?.avatarDesign);
+      if (!keepImported) {
+        design = normalizeDesign(profile?.avatarDesign);
+        imported = profile?.avatarImport || null;
+        importedDraft = false;
+      }
       render();
     }
 
@@ -451,7 +572,7 @@
       field.name = key;
       field.replaceChildren(...options.map(([caption], index) => new Option(caption, String(index))));
       label.append(field);
-      $("#avatarFields").append(label);
+      editorFields.append(label);
       fields.set(key, field);
       field.addEventListener("change", () => {
         design[key] = Number(field.value);
@@ -462,6 +583,7 @@
 
     document.querySelectorAll("[data-open-avatar]").forEach((button) => button.addEventListener("click", () => {
       const active = api.activeProfile();
+      ++importJob;
       target.replaceChildren(new Option("Nouveau profil", ""), ...api.profiles().map((profile) => new Option(profile.name, profile.id)));
       target.value = active?.id || "";
       name.value = "";
@@ -469,9 +591,58 @@
       dialog.showModal();
     }));
 
-    target.addEventListener("change", loadTarget);
-    $("#avatarShuffle").addEventListener("click", () => {
+    target.addEventListener("change", () => loadTarget(importedDraft));
+    shuffle.addEventListener("click", () => {
       for (const [key, [, items]] of Object.entries(choices)) design[key] = Math.floor(Math.random() * items.length);
+      message.textContent = "";
+      render();
+    });
+
+    upload.addEventListener("change", async () => {
+      const file = upload.files[0];
+      upload.value = "";
+      if (!file) return;
+      if (file.size > 12 * 1024 * 1024 || !["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+        message.textContent = "Choisis une image PNG, JPG ou WebP de moins de 12 Mo.";
+        return;
+      }
+      const job = ++importJob;
+      const objectUrl = URL.createObjectURL(file);
+      try {
+        const image = await readImage(objectUrl);
+        if (job !== importJob || !dialog.open) return;
+        if (!image.naturalWidth || !image.naturalHeight || image.naturalWidth * image.naturalHeight > 25000000) {
+          throw new Error("Dimensions non prises en charge");
+        }
+        if (file.type === "image/png" && file.size <= 320000) {
+          const png = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          });
+          if (job !== importJob || !dialog.open) return;
+          imported = png;
+        } else {
+          const canvas = document.createElement("canvas");
+          canvas.width = canvas.height = 280;
+          fitImage(canvas, image);
+          imported = canvas.toDataURL("image/png");
+        }
+        importedDraft = true;
+        render();
+        message.textContent = "Portrait importé. Choisis un profil puis enregistre-le.";
+      } catch {
+        if (job === importJob) message.textContent = "Cette image n’a pas pu être lue.";
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
+    });
+
+    $("#avatarUseDrawing").addEventListener("click", () => {
+      ++importJob;
+      imported = null;
+      importedDraft = false;
       message.textContent = "";
       render();
     });
@@ -501,7 +672,7 @@
         return;
       }
       try {
-        const profile = api.saveAvatar(target.value, name.value.trim(), { ...design });
+        const profile = api.saveAvatar(target.value, name.value.trim(), { ...design }, imported);
         if (!target.value) {
           target.add(new Option(profile.name, profile.id));
           target.value = profile.id;

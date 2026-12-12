@@ -60,14 +60,17 @@
 
   const builtInProfileIds = new Set(defaults.map((profile) => profile.id));
   const savedProfiles = readJson(localStorage.getItem(PROFILE_KEY), []);
-  const savedAvatarDesigns = new Map(Array.isArray(savedProfiles)
-    ? savedProfiles.filter((profile) => profile?.avatarDesign).map((profile) => [profile.id, profile.avatarDesign])
+  const savedPortraits = new Map(Array.isArray(savedProfiles)
+    ? savedProfiles.filter((profile) => profile?.avatarDesign || profile?.avatarImport).map((profile) => [profile.id, {
+        avatarDesign: profile.avatarDesign,
+        avatarImport: validImportedAvatar(profile.avatarImport),
+      }])
     : []);
   const customProfiles = Array.isArray(savedProfiles)
     ? savedProfiles.filter((profile) => profile && !builtInProfileIds.has(profile.id))
     : [];
   const profiles = [
-    ...defaults.map((profile) => ({ ...profile, avatarDesign: savedAvatarDesigns.get(profile.id) })),
+    ...defaults.map((profile) => ({ ...profile, ...savedPortraits.get(profile.id) })),
     ...customProfiles,
   ];
   localStorage.setItem(PROFILE_KEY, JSON.stringify(profiles));
@@ -95,24 +98,34 @@
   }
 
   function avatarFor(profile) {
+    const imported = validImportedAvatar(profile.avatarImport);
+    if (imported) return imported;
     if (profile.avatarDesign && window.SouthTVExtras) {
       return window.SouthTVExtras.avatarImage(profile.avatarDesign);
     }
     return profile.avatar || avatarArt[profile.character] || avatarArt.cartman;
   }
 
-  function saveAvatar(profileId, name, design) {
+  function validImportedAvatar(value) {
+    return typeof value === "string" && value.length <= 450000
+      && /^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(value) ? value : undefined;
+  }
+
+  function saveAvatar(profileId, name, design, imported = null) {
+    const avatarImport = validImportedAvatar(imported);
+    if (imported && !avatarImport) throw new Error("Image non prise en charge");
+    const avatarDesign = avatarImport ? undefined : design || undefined;
     let profile = profiles.find((item) => item.id === profileId);
     if (!profile) {
       if (profileId || !name) throw new Error("Profil indisponible");
-      profile = { id: "profile-" + crypto.randomUUID(), name, character: "", avatarDesign: design };
+      profile = { id: "profile-" + crypto.randomUUID(), name, character: "", avatarDesign, avatarImport };
       localStorage.setItem(PROFILE_KEY, JSON.stringify([...profiles, profile]));
       profiles.push(profile);
     } else {
-      const avatarDesign = design || undefined;
-      const next = profiles.map((item) => item === profile ? { ...item, avatarDesign } : item);
+      const next = profiles.map((item) => item === profile ? { ...item, avatarDesign, avatarImport } : item);
       localStorage.setItem(PROFILE_KEY, JSON.stringify(next));
       profile.avatarDesign = avatarDesign;
+      profile.avatarImport = avatarImport;
     }
     renderProfiles();
     if (profile === activeProfile) updateActiveProfileButton(profile);
@@ -688,9 +701,17 @@
       profiles: () => profiles,
       saveAvatar,
       openEpisode: openTownEpisode,
+      getPortrait: (character) => avatarArt[character],
+      playClip: (character) => playProfileSound({ character, id: character }),
+      stopClip: stopProfileSound,
       findEpisode: async (season, number) => {
         const catalog = await loadAllSeasons();
         return catalog.find((episode) => episode.season === season && episode.episode === number);
+      },
+      randomEpisode: async (exclude) => {
+        const catalog = await loadAllSeasons();
+        const options = catalog.filter((episode) => episodeKey(episode) !== exclude);
+        return options[Math.floor(Math.random() * options.length)];
       },
     });
   }

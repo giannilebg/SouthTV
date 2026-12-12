@@ -7,7 +7,7 @@
     <meta name="description" content="Retrouve les épisodes de South Park, choisis ton profil et reprends ta lecture." />
     <title>SouthTV — South Park</title>
     <link rel="stylesheet" href="styles.css?v=mountain" />
-    <link rel="stylesheet" href="extras.css?v=town-1" />
+    <link rel="stylesheet" href="extras.css?v=town-2" />
   </head>
   <body>
     <section class="profiles-screen" id="profilesScreen" aria-labelledby="profilesHeading">
@@ -167,6 +167,10 @@
         </div>
         <button class="icon-button" type="button" data-close-extra aria-label="Fermer la carte">×</button>
       </header>
+      <div class="town-reference">
+        <span>Le Bâton de la Vérité</span>
+        <a class="secondary-button" href="https://mapgenie.io/south-park-the-stick-of-truth/maps/south-park" target="_blank" rel="noopener noreferrer">Carte du jeu sur MapGenie ↗</a>
+      </div>
       <div class="town-toolbar">
         <p>Visite les lieux et inspecte la carte pour trouver les objets cachés.</p>
         <strong class="town-stamp" id="townProgress" aria-live="polite"></strong>
@@ -188,7 +192,17 @@
           <h3 id="townDetailTitle" tabindex="-1">Bienvenue en ville</h3>
           <p id="townDetailCopy">Choisis un lieu sur la carte ou dans la liste.</p>
         </div>
-        <button class="primary-button" id="townWatch" type="button" hidden>▶ Voir l’épisode</button>
+        <div class="town-reward">
+          <button class="secondary-button" id="townAction" type="button" hidden></button>
+          <article class="town-episode-card" id="townEpisodeCard" hidden>
+            <img id="townEpisodePoster" alt="" />
+            <div>
+              <span id="townEpisodeCode"></span>
+              <strong id="townEpisodeName"></strong>
+              <button class="primary-button" id="townWatch" type="button" hidden>▶ Voir l’épisode</button>
+            </div>
+          </article>
+        </div>
       </section>
       <details class="town-collection">
         <summary>Objets découverts</summary>
@@ -196,11 +210,28 @@
       </details>
     </dialog>
 
+    <dialog class="extras-dialog cartman-dialog" id="cartmanDialog" aria-labelledby="cartmanTitle">
+      <header class="extras-header">
+        <h2 id="cartmanTitle">Cartman ouvre la porte</h2>
+        <button class="icon-button" type="button" data-close-extra autofocus aria-label="Fermer le screamer">×</button>
+      </header>
+      <img id="cartmanPortrait" alt="Eric Cartman" />
+    </dialog>
+
     <dialog class="extras-dialog avatar-dialog" id="avatarDialog" aria-labelledby="avatarTitle">
       <header class="extras-header">
         <h2 id="avatarTitle">Atelier avatar</h2>
         <button class="icon-button" type="button" data-close-extra aria-label="Fermer l’atelier">×</button>
       </header>
+      <div class="avatar-source">
+        <div>
+          <strong>Avatar SP-Studio</strong>
+          <p>Crée ton personnage dans SP-Studio, télécharge son PNG, puis importe ce fichier ici.</p>
+        </div>
+        <a class="outline-button" href="https://www.sp-studio.de/" target="_blank" rel="noopener noreferrer">Ouvrir SP-Studio ↗</a>
+        <label class="secondary-button avatar-upload" for="avatarImport">Importer le PNG</label>
+        <input id="avatarImport" class="visually-hidden-extra" type="file" accept="image/png,image/jpeg,image/webp" />
+      </div>
       <form class="avatar-workbench" id="avatarForm">
         <div class="avatar-preview">
           <canvas id="avatarPreview" width="320" height="320" role="img" aria-label="Aperçu de ton avatar"></canvas>
@@ -210,6 +241,10 @@
           </div>
         </div>
         <div class="avatar-editor">
+          <div class="avatar-imported" id="avatarImported" hidden>
+            <p>Portrait importé. Enregistre-le sur le profil de ton choix.</p>
+            <button type="button" class="outline-button" id="avatarUseDrawing">Revenir au dessin</button>
+          </div>
           <div class="avatar-fields" id="avatarFields"></div>
           <div class="avatar-save">
             <label for="avatarTarget">Enregistrer sur</label>
@@ -226,8 +261,8 @@
       </form>
     </dialog>
 
-    <script src="extras.js?v=town-1"></script>
-    <script src="app.js?v=town-1"></script>
+    <script src="extras.js?v=town-2"></script>
+    <script src="app.js?v=town-2"></script>
   </body>
 </html>
 

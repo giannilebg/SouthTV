@@ -32,6 +32,8 @@
   margin: 13px 0 11px;
 }
 .town-toolbar p { margin: 0; color: var(--muted); font-size: .86rem; }
+.town-reference { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 13px 0 0; color: var(--muted); font-size: .82rem; }
+.town-reference .secondary-button { min-height: 35px; font-size: .81rem; }
 .town-stamp {
   flex: 0 0 auto;
   padding: 5px 8px;
@@ -52,7 +54,8 @@
   scrollbar-width: thin;
 }
 .town-map { position: relative; min-width: 720px; aspect-ratio: 1000 / 552; }
-.town-map canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.town-map canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: filter .3s ease; }
+.town-night .town-map canvas { filter: brightness(.58) saturate(.72) hue-rotate(16deg); }
 .town-markers { position: absolute; inset: 0; }
 .town-pin, .town-secret {
   position: absolute;
@@ -139,6 +142,43 @@
 .town-detail h3 { margin: 0; font-size: 1.22rem; }
 .town-detail p:not(.eyebrow) { margin: 6px 0 0; font-size: .87rem; line-height: 1.5; }
 .town-detail .primary-button { flex: 0 0 auto; }
+.town-reward { display: grid; width: min(100%, 340px); flex: 0 0 auto; justify-items: end; gap: 8px; }
+.town-reward:has(> :not([hidden])) { padding-left: 3px; }
+.town-reward:not(:has(> :not([hidden]))) { display: none; }
+.town-episode-card {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  align-items: stretch;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.town-episode-card:has(img[hidden]) { grid-template-columns: 1fr; }
+.town-episode-card img { width: 100%; height: 100%; min-height: 92px; object-fit: cover; background: var(--sky); }
+.town-episode-card div { display: grid; align-content: center; gap: 3px; padding: 8px; }
+.town-episode-card span { color: var(--red); font-size: .65rem; font-weight: 850; text-transform: uppercase; }
+.town-episode-card strong { font-size: .79rem; line-height: 1.2; }
+.town-episode-card button { justify-self: start; min-height: 29px; margin-top: 3px; padding: 3px 6px; font-size: .72rem; }
+.cartman-dialog { width: min(520px, calc(100vw - 28px)); background: #f7dd82; }
+.cartman-dialog::backdrop { background: #210f16ed; }
+.cartman-dialog img {
+  display: block;
+  width: min(100%, 320px);
+  max-height: min(54dvh, 380px);
+  margin: 12px auto 0;
+  border: 3px solid var(--ink);
+  border-radius: 5px;
+  object-fit: cover;
+  object-position: center 27%;
+}
+.cartman-dialog[open] img { animation: cartman-arrival .27s cubic-bezier(.15, .95, .25, 1) both; }
+@keyframes cartman-arrival {
+  0% { transform: scale(.67) rotate(-6deg); }
+  60% { transform: scale(1.07) rotate(2deg); }
+  100% { transform: scale(1); }
+}
 .town-collection { margin-top: 12px; }
 .town-collection summary { width: fit-content; padding: 4px 0; font-size: .88rem; font-weight: 850; cursor: pointer; }
 .town-collection ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 0; padding: 0; list-style: none; }
@@ -146,6 +186,39 @@
 .town-collection li[data-found="true"] { background: #c3e3b9; color: #244b3a; font-weight: 750; }
 
 .avatar-dialog { width: min(855px, calc(100vw - 28px)); }
+.avatar-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 13px 0 0;
+  padding: 10px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #e3edef;
+}
+.avatar-source > div { flex: 1 1 270px; }
+.avatar-source strong { font-size: .91rem; }
+.avatar-source p { margin: 4px 0 0; color: var(--muted); font-size: .8rem; }
+.avatar-source a, .avatar-upload { min-height: 34px; padding-inline: 8px; font-size: .78rem; box-shadow: none; }
+.avatar-upload { cursor: pointer; }
+.avatar-source:has(#avatarImport:focus-visible) .avatar-upload { outline: 3px solid #006da1; outline-offset: 3px; }
+.visually-hidden-extra {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.avatar-imported {
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border-left: 4px solid var(--red);
+  background: #ffebba;
+}
+.avatar-imported p { margin: 0 0 7px; font-size: .85rem; }
+.avatar-imported button { min-height: 32px; box-shadow: none; }
 .avatar-workbench {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
@@ -194,8 +267,12 @@
   .profile-tools { width: auto; gap: 13px; }
   .main-nav button[data-open-avatar], .main-nav button[data-open-town] { font-size: .79rem; }
   .town-detail { align-items: flex-start; flex-direction: column; }
+  .town-reward { justify-items: start; }
   .town-controls { align-items: stretch; flex-direction: column; }
   .town-controls .outline-button { align-self: flex-start; }
   .avatar-workbench { grid-template-columns: 1fr; }
   .avatar-preview canvas { max-width: min(100%, 236px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cartman-dialog[open] img { animation: none; }
 }
