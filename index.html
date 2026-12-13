@@ -9,9 +9,9 @@
     <link rel="stylesheet" href="styles.css?v=mountain" />
     <link rel="stylesheet" href="extras.css?v=town-2" />
     <link rel="preload" href="assets/barlow-condensed-800.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="station.css?v=1" />
-    <link rel="stylesheet" href="town-atlas.css?v=1" />
-    <link rel="stylesheet" href="avatar-studio.css?v=1" />
+    <link rel="stylesheet" href="station.css?v=2" />
+    <link rel="stylesheet" href="town-atlas.css?v=2" />
+    <link rel="stylesheet" href="avatar-studio.css?v=2" />
     <link rel="stylesheet" href="town-games.css?v=1" />
   </head>
   <body>
@@ -26,9 +26,12 @@
       <div class="site-width">
         <div class="broadcast-banner">
           <div class="broadcast-title">
-            <p>Bienvenue à</p>
-            <strong>South <span>Park</span></strong>
-            <div class="broadcast-formats"><span>29 saisons</span><span>Version française</span></div>
+            <div class="town-welcome-sign">
+              <p>Bienvenue à</p>
+              <strong>South Park</strong>
+              <span>Colorado</span>
+            </div>
+            <p class="broadcast-formats">29 saisons en version française</p>
           </div>
           <button class="pilot-frame" data-open-town data-town-place="bus" type="button" aria-label="Explorer l’arrêt de bus du premier épisode sur la carte">
             <img src="assets/bus-stop.webp" alt="" fetchpriority="high" />
@@ -88,17 +91,16 @@
       </header>
 
       <main class="site-width" id="home">
-        <section class="hero mountain-scene" aria-labelledby="heroTitle">
+        <section class="hero" aria-labelledby="heroTitle">
           <div class="hero-copy">
-            <p class="hero-kicker">L’intégrale en VF</p>
+            <p class="hero-kicker">29 saisons en VF</p>
             <h1 id="heroTitle">South Park</h1>
-            <p class="hero-description">Retrouve Cartman, Kenny, Stan et Kyle dans les 29 saisons de la série.</p>
             <div class="hero-actions">
               <button class="primary-button" id="heroPlayButton" type="button"><span aria-hidden="true">▶</span> Dernier épisode</button>
               <a class="secondary-button" href="#episodes">Voir les saisons</a>
             </div>
           </div>
-          <figure class="hero-feature">
+          <figure class="hero-feature" aria-label="Dernier épisode">
             <img id="heroImage" alt="" />
             <figcaption>
               <span class="hero-season-tag" id="heroSeasonTag">S29 · E06</span>
@@ -190,8 +192,7 @@
     <dialog class="extras-dialog town-dialog" id="townDialog" aria-labelledby="townTitle">
       <header class="extras-header atlas-mast">
         <div class="atlas-mast-title">
-          <span class="atlas-compass" aria-hidden="true">✷</span>
-          <div><p>Plan des épisodes</p><h2 id="townTitle">South Park</h2></div>
+          <div><p>Colorado</p><h2 id="townTitle">Plan de South Park</h2></div>
         </div>
         <button class="icon-button" type="button" data-close-extra aria-label="Fermer la carte" autofocus>×</button>
       </header>
@@ -208,12 +209,12 @@
           </div>
           <div class="town-view" tabindex="0" aria-label="Plan de la ville. Déplace la carte pour explorer les lieux." id="townViewport">
             <div class="town-map">
-              <canvas id="townCanvas" width="1600" height="883" aria-hidden="true"></canvas>
+              <canvas id="townCanvas" width="2400" height="1325" aria-hidden="true"></canvas>
               <div class="town-markers" id="townMarkers" role="group" aria-label="Lieux et indices"></div>
             </div>
           </div>
           <div class="atlas-legend">
-            <span><b aria-hidden="true">1</b> Lieu associé à un épisode</span>
+            <button type="button" class="atlas-pins-toggle" id="townPinsToggle" aria-pressed="true">Repères sur le plan</button>
             <button type="button" id="townHint">⌖ &nbsp; Chercher un indice</button>
           </div>
           <p class="town-hint" id="townHintText" role="status" hidden></p>
@@ -224,6 +225,10 @@
             <h3 id="townDetailTitle" tabindex="-1">Arrêt de bus</h3>
             <p id="townDetailCopy"></p>
           </div>
+          <figure class="atlas-facade" id="townFacade" hidden>
+            <img id="townFacadeImage" alt="" />
+            <figcaption>Décor de la série · South Park Studios</figcaption>
+          </figure>
           <button class="secondary-button" id="townAction" type="button" hidden></button>
           <article class="town-episode-card" id="townEpisodeCard" hidden>
             <div class="atlas-still"><img id="townEpisodePoster" alt="" /><span id="townEpisodeCode"></span></div>
@@ -255,7 +260,7 @@
         <div class="studio-lettermark" aria-hidden="true">SP</div>
         <div>
           <p>South Park Elementary</p>
-          <h2 id="avatarTitle">Photo de classe</h2>
+          <h2 id="avatarTitle">Crée ton personnage</h2>
         </div>
         <button class="icon-button" type="button" data-close-extra aria-label="Fermer l’atelier">×</button>
       </header>
@@ -304,7 +309,7 @@
     </dialog>
 
     <script src="town-games.js?v=1"></script>
-    <script src="extras.js?v=atlas-3"></script>
+    <script src="extras.js?v=fan-4"></script>
     <script src="app.js?v=atlas-3"></script>
   </body>
 </html>

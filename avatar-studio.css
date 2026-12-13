@@ -1,8 +1,8 @@
 #avatarDialog {
   --studio-ink: #292b2e;
-  --studio-paper: #faf4e5;
-  --studio-red: #963f38;
-  width: min(940px, calc(100vw - 28px));
+  --studio-paper: #fbf3dc;
+  --studio-red: #974339;
+  width: min(980px, calc(100vw - 28px));
   padding: 0;
   border: 2px solid #292b2e;
   border-radius: 6px;
@@ -14,8 +14,8 @@
   align-items: center;
   gap: 13px;
   padding: 15px clamp(14px, 3vw, 29px);
-  border-bottom: 5px double #283e43;
-  background: #eabe68;
+  border-bottom: 4px solid #293e3d;
+  background: #eccc73;
 }
 .studio-header p {
   margin: 0 0 3px;
@@ -24,9 +24,9 @@
   text-transform: uppercase;
 }
 .studio-header h2 {
-  font: 900 clamp(1.7rem, 3.3vw, 2.7rem)/.98 Georgia, serif;
-  letter-spacing: -.055em;
-  text-transform: none;
+  font: 800 clamp(1.75rem, 3.4vw, 2.8rem)/.98 var(--display);
+  letter-spacing: -.015em;
+  text-transform: uppercase;
 }
 .studio-lettermark {
   display: grid;
@@ -36,11 +36,11 @@
   place-items: center;
   padding-bottom: 4px;
   clip-path: polygon(0 0,100% 0,98% 62%,90% 78%,52% 100%,11% 78%,2% 63%);
-  background: #903e36;
+  background: #355a4d;
   color: #fff0c7;
   font: 900 24px/1 Georgia,serif;
   letter-spacing: -.11em;
-  text-shadow: 1px 2px #532e2b;
+  text-shadow: 1px 2px #203930;
 }
 .studio-header .icon-button { margin-left: auto; }
 .avatar-dialog .avatar-workbench {
@@ -51,14 +51,16 @@
 }
 .avatar-dialog .avatar-preview {
   position: relative;
-  align-content: center;
+  align-content: start;
   gap: 22px;
   overflow: hidden;
-  padding: 35px clamp(17px, 3.6vw, 45px);
+  padding: 38px clamp(17px, 3.6vw, 45px);
   border: 0;
   border-right: 2px solid #49372e;
   border-radius: 0;
-  background: repeating-linear-gradient(91deg, #823e3a 0 13px, #873f3b 15px, #72322f 19px, #8f433c 22px, #994a41 33px, #8a413b 42px);
+  background:
+    radial-gradient(ellipse at 60% 20%, #eda47830, #38232259),
+    repeating-linear-gradient(93deg, #843b39 0 15px, #913e3e 17px, #72322f 20px, #984740 24px, #a05247 34px, #8c423e 43px);
   box-shadow: inset 0 9px 16px -12px #291b19;
 }
 .studio-print {
@@ -91,7 +93,7 @@
   height: auto;
   border: 1px solid #8e8879;
   border-radius: 0;
-  background: #e8dfce;
+  background: conic-gradient(#f6efe0 25%, #e8dfce 0 50%, #f6efe0 0 75%, #e8dfce 0) 0 0 / 16px 16px;
 }
 .studio-print figcaption {
   overflow: hidden;
@@ -185,6 +187,12 @@
   content: "✓";
 }
 .studio-pieces canvas { display: block; width: 100%; height: 49px; object-fit: contain; }
+.studio-models { grid-template-columns: repeat(6,minmax(0,1fr)); }
+.studio-models canvas { height: auto; aspect-ratio: 1; }
+.studio-models button { transform: rotate(-1deg); }
+.studio-models button:nth-child(even) { transform: rotate(1deg); }
+.studio-models button:hover { transform: translateY(-2px); }
+.studio-models button[aria-pressed="true"] { transform: none; }
 .studio-pieces span {
   display: grid;
   min-height: 24px;
@@ -198,8 +206,8 @@
 }
 .studio-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
 .studio-swatches button {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 1px solid #6c6259;
   border-radius: 50%;
@@ -224,6 +232,7 @@
 @media (max-width: 720px) and (min-width: 561px) {
   .avatar-dialog .avatar-workbench { grid-template-columns: minmax(0,.69fr) minmax(0,1.1fr); }
   .avatar-dialog .avatar-preview { padding-inline: 16px; }
+  .studio-models { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (max-width: 560px) {
   #avatarDialog { width: min(100% - 14px, 465px); max-height: calc(100dvh - 14px); }
@@ -236,7 +245,12 @@
   .studio-print::before { top: -7px; height: 13px; }
   .studio-print figcaption { padding: 5px 0 6px; font-size: .91rem; }
   .avatar-dialog .avatar-preview-actions { align-items: stretch; flex-direction: column; }
-  .studio-tabs { padding-bottom: 9px; }
+  .studio-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding-bottom: 9px; }
   .studio-tabs button { padding: 5px; font-size: .73rem; }
   .studio-pieces { grid-template-columns: repeat(auto-fit,minmax(64px,1fr)); }
+  .studio-models { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .studio-models span { font-size: .59rem; }
+}
+@media (max-width: 360px) {
+  .studio-models { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }

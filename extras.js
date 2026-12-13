@@ -2,54 +2,72 @@
   "use strict";
 
   const places = [
-    { id: "bus", name: "Arrêt de bus", x: 13, y: 38, episode: [1, 1], copy: "Le début de bien des histoires. Aujourd’hui, le bus est en retard et Cartman a quelque chose d’étrange à raconter." },
-    { id: "school", name: "École", x: 38, y: 36, episode: [14, 10], copy: "Le bureau de Mr Mackey est au bout du couloir. On y parle de casiers encombrés et de rêves un peu trop réalistes, m’voyez." },
-    { id: "marsh", name: "Chez les Marsh", x: 24, y: 24, episode: [10, 8], copy: "Stan a laissé son ordinateur allumé. Randy est sur le point de découvrir qu’un jeu en ligne exige parfois une discipline de fer." },
-    { id: "kyle", name: "Chez Kyle", x: 52, y: 34, episode: [6, 13], copy: "La bande a promis de rapporter un DVD. Ça devait être un simple aller-retour au vidéoclub." },
-    { id: "cartman", name: "Chez Cartman", x: 67, y: 37, episode: [3, 7], copy: "Eric est rentré à sa maison. Si le chat file vers la cuisine, mieux vaut surveiller les Cheesy Poofs." },
-    { id: "planetarium", name: "Planétarium", x: 87, y: 37, episode: [2, 11], copy: "Une projection d’étoiles, un fauteuil confortable et une irrépressible envie de revenir demain." },
-    { id: "tweek", name: "Tweek Bros.", x: 13, y: 70, episode: [2, 17], copy: "Un café bien serré chez les parents de Tweek. Le service de nuit attire des clients qui ont un drôle de plan en trois phases." },
-    { id: "wok", name: "City Wok", x: 30, y: 69, episode: [6, 11], copy: "Le restaurant est ouvert. Pour les questions de muraille, demande directement à M. Lu Kim." },
-    { id: "casa", name: "Casa Bonita", x: 50, y: 71, episode: [7, 11], copy: "Des grottes, des plongeurs et des sopapillas. Cartman ferait vraiment beaucoup de choses pour avoir une invitation." },
-    { id: "townhall", name: "Mairie", x: 64, y: 67, episode: [25, 3], copy: "La ville passe au journal du soir. Aujourd’hui, on débat de réputation, de déménagement et d’image publique." },
-    { id: "pond", name: "Étang de Stark", x: 72, y: 84, episode: [1, 9], copy: "La glace recouvre l’étang. En hiver, les garçons s’y retrouvent et la ville prépare ses chants de Noël." },
-    { id: "farm", name: "Ferme Tégrité", x: 89, y: 70, episode: [22, 4], copy: "Randy a troqué la ville pour la campagne. Son idée de la vie tranquille n’a pas duré très longtemps." },
-    { id: "pitch", name: "Terrain de baseball", x: 11, y: 94, episode: [9, 5], copy: "Les enfants veulent perdre pour profiter de leurs vacances. Sur les gradins, Randy a une stratégie très différente." },
-    { id: "center", name: "Salle polyvalente", x: 43, y: 91, episode: [16, 8], copy: "Une réunion publique sur le sport tourne à la démonstration de Sarcastaball. Ça va forcément très bien se passer." },
+    { id: "bus", name: "Arrêt de bus", x: 27, y: 73, district: "Quartier des garçons", still: "busstop", episode: [1, 1], copy: "Sous le panneau jaune, Stan, Kyle, Cartman et Kenny attendent le bus. C’est ici que commence le tout premier épisode." },
+    { id: "butters", name: "Chez les Stotch", x: 37, y: 73, district: "Quartier des garçons", still: "stotch-house", episode: [6, 6], copy: "La maison de Butters est la première depuis l’arrêt. À l’intérieur, une nouvelle identité se prépare. Place au professeur Chaos." },
+    { id: "cartman", name: "Chez Cartman", x: 48, y: 73, district: "Quartier des garçons", still: "cartman-house", episode: [3, 7], copy: "La maison d’Eric et de Liane, au 28201 E. Bonanza Street. Garde un œil sur le chat et regarde près de la porte." },
+    { id: "marsh", name: "Chez les Marsh", x: 59, y: 73, district: "Quartier des garçons", still: "marsh-house", episode: [1, 4], copy: "La maison verte de Stan, Sharon, Shelly et Randy. Dans leur premier épisode, Stan vient d’adopter un chien qui s’appelle Sparky." },
+    { id: "kyle", name: "Chez les Broflovski", x: 74, y: 73, district: "Quartier des garçons", still: "broflovski-house", episode: [6, 13], copy: "Juste avant les rails, chez Kyle et Ike. Les garçons ont pour mission de rendre un DVD au vidéoclub." },
+    { id: "kenny-house", name: "Chez les McCormick", x: 88, y: 73, district: "Quartier des garçons", still: "mccormick-house", episode: [2, 10], copy: "De l’autre côté du chemin de fer, la maison de Kenny est un petit pavillon isolé. Dans cet épisode, les parents organisent une soirée pyjama chez lui." },
+    { id: "school", name: "École élémentaire", x: 12, y: 49, district: "Centre-ville", still: "school", episode: [14, 10], copy: "Le bureau de Mr Mackey est au bout du couloir. On y parle de casiers encombrés et de rêves un peu trop réalistes, m’voyez." },
+    { id: "tweek", name: "Tweek Bros.", x: 39, y: 45, district: "Centre-ville", still: "tweek-bros", episode: [2, 17], copy: "Prends un café chez les parents de Tweek, puis cherche ce que les gnomes ont laissé derrière la boutique." },
+    { id: "tom", name: "Tom’s Rhinoplasty", x: 50, y: 45, district: "Centre-ville", still: "downtown", episode: [1, 11], copy: "Pousse la porte du cabinet de chirurgie esthétique de Main Street. Mr Garrison en ressortira avec une tout autre tête." },
+    { id: "townhall", name: "Mairie", x: 61, y: 45, district: "Centre-ville", still: "city-hall", episode: [25, 3], copy: "Sous le grand dôme, la maire s’occupe de la réputation de South Park. Aujourd’hui, il est question de déménagement et d’image publique." },
+    { id: "wok", name: "City Wok", x: 56, y: 23, district: "Centre-ville", still: "city-wok", episode: [6, 11], copy: "Enseigne rouge, tuiles bleues et deux lions à l’entrée. Pour les questions de muraille, demande à M. Lu Kim." },
+    { id: "planetarium", name: "Planétarium", x: 91, y: 39, district: "Centre-ville", episode: [2, 11], copy: "Une projection d’étoiles, un fauteuil confortable et une irrépressible envie de revenir demain." },
+    { id: "pond", name: "Étang de Stark", x: 15, y: 30, district: "Alentours", episode: [1, 9], copy: "La glace recouvre l’étang. En hiver, les garçons s’y retrouvent et la ville prépare ses chants de Noël." },
+    { id: "pitch", name: "Terrain de baseball", x: 11, y: 67, district: "Alentours", episode: [9, 5], copy: "Les enfants veulent perdre pour profiter de leurs vacances. Sur les gradins, Randy a une stratégie très différente." },
+    { id: "center", name: "Salle polyvalente", x: 39, y: 90, district: "Alentours", episode: [16, 8], copy: "Une réunion publique sur le sport tourne à la démonstration de Sarcastaball." },
+    { id: "farm", name: "Ferme Tégrité", x: 61, y: 91, district: "Alentours", episode: [22, 4], copy: "Randy a troqué la ville pour la campagne. Son idée de la vie tranquille n’a pas duré très longtemps." },
+    { id: "casa", name: "Casa Bonita", x: 94, y: 93, district: "Excursion à Lakewood", still: "casa-bonita", episode: [7, 11], copy: "Direction Lakewood, près de Denver. Cartman est prêt à tout pour les grottes, les plongeurs et les sopapillas." },
   ];
 
   const secrets = [
-    { id: "snack", name: "Paquet de Cheesy Poofs", x: 61, y: 43, color: "#e18b3b", mark: "◆", hint: "Inspecte le bord de l’allée près de chez Cartman.", episode: [2, 11], copy: "Le goûter préféré de Cartman. Sur le paquet, un casting pour la prochaine publicité." },
-    { id: "toque", name: "Toque de laine", x: 7, y: 29, color: "#d85c41", mark: "●", hint: "Quelqu’un a laissé tomber quelque chose près du banc de l’arrêt de bus.", episode: [1, 1], copy: "Une petite toque abandonnée. Avec le froid du Colorado, son propriétaire ne devrait pas tarder à revenir." },
-    { id: "note", name: "Note de Mr Mackey", x: 43, y: 46, color: "#fff1bd", mark: "▣", hint: "Cherche un papier près des marches de l’école.", episode: [14, 10], copy: "Sur ce petit papier, on lit seulement « M’voyez ». Pas besoin de signature." },
-    { id: "gnomes", name: "Plan des gnomes", x: 20, y: 61, color: "#d99ec2", mark: "▤", hint: "Regarde derrière le marchand de café.", episode: [2, 17], copy: "Phase 1 : récupérer les slips. Phase 2 : … Le plan s’arrête pile là où ça devient intéressant." },
-    { id: "towel", name: "Serviette mauve", x: 76, y: 72, color: "#bca2e1", mark: "▰", hint: "Un objet mauve traîne sur le chemin au nord de l’étang.", episode: [5, 8], copy: "Une serviette que tu pourrais emporter partout. Curieusement, elle a l’air de très bien s’en sortir toute seule." },
-    { id: "mysterion", name: "Badge de Mystérion", x: 80, y: 44, color: "#918bd7", mark: "?", hint: "Scrute l’ombre entre la maison et le planétarium.", episode: [13, 2], copy: "Un point d’interrogation violet. Le nom de son propriétaire reste un mystère… pour presque tout le monde." },
-    { id: "ticket", name: "Ticket de la grotte", x: 57, y: 64, color: "#f5c46a", mark: "★", hint: "Fouille la neige à droite de Casa Bonita.", episode: [7, 11], copy: "Un ticket donne accès à la grotte. Les sopapillas se demandent séparément." },
-    { id: "ball", name: "Balle de baseball", x: 19, y: 84, color: "#fff5db", mark: "●", hint: "Une balle a dépassé la clôture du terrain.", episode: [9, 5], copy: "Un souvenir du championnat. Elle a sans doute volé plus loin que prévu." },
-    { id: "doorbell", name: "Sonnette de Cartman", x: 71, y: 42, color: "#e18365", mark: "!", hint: "Regarde à droite de la porte de Cartman.", episode: [3, 7], copy: "Une sonnette bricolée. Elle conduit à un screamer avec la voix VF de Cartman quand tu l’actives.", action: "screamer" },
-    { id: "intercom", name: "Interphone de l’école", x: 34, y: 44, color: "#8fc5cf", mark: "▣", hint: "Cherche un petit boîtier à gauche des marches de l’école.", episode: [14, 10], copy: "Le micro du bureau de Mr Mackey est resté branché. Il reste une annonce à écouter.", action: "mackey" },
-    { id: "kenny-message", name: "Talkie-walkie de Kenny", x: 8, y: 46, color: "#f0a255", mark: "◉", hint: "Un talkie-walkie orange traîne sous la pancarte de l’arrêt de bus.", episode: [1, 1], copy: "La réception est mauvaise, mais tu reconnaîtras ce rire sans difficulté.", action: "kenny" },
-    { id: "randy-radio", name: "Radio du terrain", x: 10, y: 83, color: "#d5a5a9", mark: "♪", hint: "Fouille au bord du terrain de baseball, côté rue.", episode: [9, 5], copy: "L’arbitre a rayé la dernière annonce. Randy a laissé sa version de l’incident sur la bande.", action: "randy" },
-    { id: "remote", name: "Télécommande perdue", x: 55, y: 48, color: "#d9c3a3", mark: "▤", hint: "Cherche une télécommande sur le trottoir entre les maisons et le centre-ville.", episode: [6, 13], copy: "Cette télécommande capte toutes les saisons. Chaque pression propose un autre épisode du catalogue.", action: "random" },
-    { id: "night-switch", name: "Interrupteur municipal", x: 90, y: 83, color: "#bac5e3", mark: "☾", hint: "Une borne près de la ferme contrôle l’éclairage de la ville.", episode: [9, 8], copy: "Personne n’a expliqué pourquoi cet interrupteur agit sur tout le Colorado. Il est toujours sous tension.", action: "night" },
-    { id: "signal", name: "Balise inconnue", x: 53, y: 19, color: "#a7cf91", mark: "◈", hint: "Au-dessus de la maison de Kyle, un point vert clignote dans la neige.", episode: [1, 1], copy: "Elle capte un signal bizarre venu de la ville. Son radar peut te donner un autre indice.", action: "radar" },
+    { id: "snack", name: "Paquet de Cheesy Poofs", x: 43, y: 70, color: "#e18b3b", mark: "◆", hint: "Inspecte le bord de l’allée près de chez Cartman.", episode: [2, 11], copy: "Le goûter préféré de Cartman. Sur le paquet, un casting pour la prochaine publicité." },
+    { id: "toque", name: "Toque de laine", x: 24.7, y: 66.8, color: "#d85c41", mark: "●", hint: "Quelqu’un a laissé tomber quelque chose dans la neige à gauche de l’arrêt de bus.", episode: [1, 1], copy: "Une petite toque abandonnée. Avec le froid du Colorado, son propriétaire ne devrait pas tarder à revenir." },
+    { id: "note", name: "Note de Mr Mackey", x: 15.7, y: 46.2, color: "#fff1bd", mark: "▣", hint: "Cherche un papier près des marches de l’école.", episode: [14, 10], copy: "Sur ce petit papier, on lit seulement « M’voyez ». Pas besoin de signature." },
+    { id: "gnomes", name: "Plan des gnomes", x: 43.5, y: 37, color: "#d99ec2", mark: "▤", hint: "Regarde derrière le marchand de café.", episode: [2, 17], copy: "Phase 1 : récupérer les slips. Phase 2 : … Le plan s’arrête pile là où ça devient intéressant." },
+    { id: "towel", name: "Serviette mauve", x: 20.4, y: 25.8, color: "#bca2e1", mark: "▰", hint: "Un objet mauve traîne au bord de l’étang de Stark.", episode: [5, 8], copy: "Une serviette que tu pourrais emporter partout. Curieusement, elle a l’air de très bien s’en sortir toute seule." },
+    { id: "mysterion", name: "Badge de Mystérion", x: 86, y: 45, color: "#918bd7", mark: "?", hint: "Scrute l’ombre entre la maison et le planétarium.", episode: [13, 2], copy: "Un point d’interrogation violet. Le nom de son propriétaire reste un mystère… pour presque tout le monde." },
+    { id: "ticket", name: "Ticket de la grotte", x: 81, y: 93, color: "#f5c46a", mark: "★", hint: "Fouille la neige à droite de Casa Bonita.", episode: [7, 11], copy: "Un ticket donne accès à la grotte. Les sopapillas se demandent séparément." },
+    { id: "ball", name: "Balle de baseball", x: 16.4, y: 63.4, color: "#fff5db", mark: "●", hint: "Une balle a dépassé la clôture du terrain.", episode: [9, 5], copy: "Un souvenir du championnat. Elle a sans doute volé plus loin que prévu." },
+    { id: "doorbell", name: "Sonnette de Cartman", x: 49.3, y: 67.2, color: "#e18365", mark: "!", hint: "Regarde à droite de la porte de Cartman.", episode: [3, 7], copy: "Une sonnette bricolée. Elle conduit à un screamer avec la voix VF de Cartman quand tu l’actives.", action: "screamer" },
+    { id: "intercom", name: "Interphone de l’école", x: 10.5, y: 42.8, color: "#8fc5cf", mark: "▣", hint: "Cherche un petit boîtier à gauche des marches de l’école.", episode: [14, 10], copy: "Le micro du bureau de Mr Mackey est resté branché. Il reste une annonce à écouter.", action: "mackey" },
+    { id: "kenny-message", name: "Talkie-walkie de Kenny", x: 28.8, y: 68.3, color: "#f0a255", mark: "◉", hint: "Un talkie-walkie orange traîne sous la pancarte de l’arrêt de bus.", episode: [1, 1], copy: "La réception est mauvaise, mais tu reconnaîtras ce rire sans difficulté.", action: "kenny" },
+    { id: "randy-radio", name: "Radio du terrain", x: 6.8, y: 66.8, color: "#d5a5a9", mark: "♪", hint: "Fouille au bord du terrain de baseball, côté rue.", episode: [9, 5], copy: "L’arbitre a rayé la dernière annonce. Randy a laissé sa version de l’incident sur la bande.", action: "randy" },
+    { id: "remote", name: "Télécommande perdue", x: 22.1, y: 61, color: "#d9c3a3", mark: "▤", hint: "Cherche une télécommande sur le trottoir entre les maisons et le centre-ville.", episode: [6, 13], copy: "Cette télécommande capte toutes les saisons. Chaque pression propose un autre épisode du catalogue.", action: "random" },
+    { id: "night-switch", name: "Interrupteur municipal", x: 66.4, y: 87.6, color: "#bac5e3", mark: "☾", hint: "Une borne près de la ferme contrôle l’éclairage de la ville.", episode: [9, 8], copy: "Personne n’a expliqué pourquoi cet interrupteur agit sur tout le Colorado. Il est toujours sous tension.", action: "night" },
+    { id: "signal", name: "Balise inconnue", x: 73.3, y: 54.8, color: "#a7cf91", mark: "◈", hint: "Au-dessus de la maison de Kyle, un point vert clignote dans la neige.", episode: [1, 1], copy: "Elle capte un signal bizarre venu de la ville. Son radar peut te donner un autre indice.", action: "radar" },
   ];
 
+  const hatPalette = [["Comme la tenue", "auto"], ["Bleu nuit", "#124a80"], ["Turquoise", "#259ba6"], ["Vert", "#2f9f35"], ["Orange", "#ef691c"], ["Violet", "#9d64ad"], ["Noir", "#262328"], ["Crème", "#fff1c8"]];
+  const trimPalette = [["Selon la pièce", "auto"], ["Rouge", "#c5223b"], ["Jaune", "#f7d52b"], ["Vert sapin", "#24823e"], ["Brun", "#774324"], ["Rose", "#e75b96"], ["Noir", "#262328"], ["Blanc", "#f8f6e8"]];
   const choices = {
-    background: ["Décor", [["Montagnes", "snow"], ["Nuit étoilée", "night"], ["Rose", "pink"], ["Menthe", "mint"], ["Tournesol", "yellow"], ["Casiers", "lockers"], ["Gymnase", "gym"]]],
-    skin: ["Carnation", [["Beige clair", "#ffdcc1"], ["Beige doré", "#edbc8e"], ["Miel", "#c98c5f"], ["Brun", "#a7654a"], ["Brun foncé", "#724934"]]],
-    hair: ["Coiffure", [["Mèche", "quiff"], ["Boucles", "curls"], ["Carré", "bob"], ["Pointes", "spikes"], ["Rasée", "none"]]],
-    hairColor: ["Couleur des cheveux", [["Châtain", "#593424"], ["Noir", "#263041"], ["Blond", "#efbd58"], ["Roux", "#ae5533"], ["Prune", "#64356e"]]],
-    hat: ["Couvre-chef", [["Aucun", "none"], ["Bonnet", "beanie"], ["Capuche", "hood"], ["Casquette", "cap"], ["Chapka", "earflaps"], ["Couronne", "crown"]]],
+    background: ["Décor", [["Montagnes", "snow"], ["Nuit étoilée", "night"], ["Rose", "pink"], ["Menthe", "mint"], ["Tournesol", "yellow"], ["Casiers", "lockers"], ["Gymnase", "gym"], ["Arrêt de bus", "bus"], ["Image transparente", "transparent"]]],
+    skin: ["Carnation", [["Beige clair", "#ffdcc1"], ["Beige doré", "#edbc8e"], ["Miel", "#c98c5f"], ["Brun", "#a7654a"], ["Brun foncé", "#724934"], ["Pêche", "#f8d3a6"]]],
+    hair: ["Coiffure", [["Mèche", "quiff"], ["Boucles", "curls"], ["Carré", "bob"], ["Pointes", "spikes"], ["Rasée", "none"], ["Méchettes", "tuft"], ["Longs", "long"], ["Deux couettes", "pigtails"]]],
+    hairColor: ["Couleur des cheveux", [["Châtain", "#593424"], ["Noir", "#263041"], ["Blond", "#efbd58"], ["Roux", "#ae5533"], ["Prune", "#64356e"], ["Jaune vif", "#f7df38"], ["Noir charbon", "#252024"]]],
+    hat: ["Couvre-chef", [["Aucun", "none"], ["Bonnet à pompon", "beanie"], ["Capuche", "hood"], ["Casquette", "cap"], ["Chapka", "earflaps"], ["Couronne", "crown"], ["Bonnet à bord fin", "cuff"], ["Béret", "beret"]]],
     eyes: ["Yeux", [["Classiques", "classic"], ["Surpris", "wide"], ["Malicieux", "sly"], ["Fermés", "closed"]]],
     mouth: ["Expression", [["Sourire", "smile"], ["Neutre", "neutral"], ["Surpris", "surprised"], ["Boudeur", "grumpy"]]],
     coat: ["Tenue", [["Manteau", "coat"], ["Parka", "parka"], ["Pull rayé", "sweater"], ["Écharpe", "scarf"], ["Blouson", "varsity"], ["Salopette", "overalls"]]],
-    color: ["Couleur de la tenue", [["Rouge", "#c74339"], ["Orange", "#e98730"], ["Bleu", "#4875ae"], ["Vert", "#54946b"], ["Violet", "#895099"], ["Turquoise", "#2f9295"]]],
+    color: ["Couleur de la tenue", [["Rouge", "#c74339"], ["Orange", "#e98730"], ["Bleu", "#4875ae"], ["Vert", "#54946b"], ["Violet", "#895099"], ["Turquoise", "#2f9295"], ["Carmin", "#c42137"], ["Orange vif", "#ef691c"], ["Marron", "#70452f"], ["Menthe", "#64bcaa"], ["Parme", "#a87bb5"]]],
     extra: ["Accessoire", [["Aucun", "none"], ["Lunettes", "glasses"], ["Taches de rousseur", "freckles"], ["Moustache", "mustache"], ["Pansement", "patch"], ["Cache-œil", "eyepatch"]]],
     prop: ["À la main", [["Rien", "none"], ["Talkie-walkie", "radio"], ["Lait chocolaté", "milk"], ["Ballon", "ball"], ["Drapeau", "flag"], ["Baguette", "wand"]]],
+    build: ["Silhouette", [["Classique", "classic"], ["Ronde", "round"], ["Élancée", "slim"], ["Petite", "small"]]],
+    hatColor: ["Couleur du chapeau", hatPalette],
+    trim: ["Bord du chapeau", trimPalette],
+    gloves: ["Mains et moufles", [["Selon la tenue", "auto"], ["Sans moufles", "skin"], ...trimPalette.slice(1)]],
+    pants: ["Pantalon", [["Bleu ardoise", "#354053"], ["Marron", "#594131"], ["Orange", "#dd5917"], ["Vert forêt", "#2d6243"], ["Bleu nuit", "#27517c"], ["Turquoise", "#477b83"], ["Noir", "#332833"]]],
   };
   const defaultDesign = Object.fromEntries(Object.keys(choices).map((key) => [key, 0]));
+  const avatarPresets = [
+    { name: "Cartman", design: { build: 1, hair: 4, hat: 6, hatColor: 2, trim: 2, gloves: 3, coat: 0, color: 6, pants: 1, mouth: 0, skin: 5 } },
+    { name: "Kenny", design: { build: 3, hair: 4, hat: 2, hatColor: 4, trim: 4, gloves: 5, coat: 1, color: 7, pants: 2, mouth: 1, skin: 5 } },
+    { name: "Stan", design: { hair: 4, hat: 1, hatColor: 1, trim: 1, gloves: 2, coat: 0, color: 8, pants: 4, mouth: 1, skin: 5 } },
+    { name: "Kyle", design: { hair: 1, hairColor: 3, hat: 4, hatColor: 3, trim: 3, gloves: 4, coat: 1, color: 7, pants: 3, mouth: 1, skin: 5 } },
+    { name: "Butters", design: { build: 2, hair: 5, hairColor: 5, hat: 0, gloves: 1, coat: 0, color: 9, pants: 5, mouth: 0, skin: 5 } },
+    { name: "Wendy", design: { build: 2, hair: 6, hairColor: 6, hat: 7, hatColor: 5, trim: 5, gloves: 7, coat: 0, color: 10, pants: 6, mouth: 0, skin: 5 } },
+  ];
   const avatarCache = new Map();
   const $ = (selector) => document.querySelector(selector);
 
@@ -89,276 +107,259 @@
   }
 
   function drawTown(ctx) {
-    const ink = "#2b3935";
-    const snow = "#fff4d8";
-    const green = "#346552";
-    const tile = "#b24a3b";
-    const gold = "#ebb24c";
-    const sky = "#90bdad";
+    const snow = "#fbfaf0";
+    const ink = "#2c2d2a";
+    const glass = "#acd9eb";
     ctx.save();
     ctx.setTransform(ctx.canvas.width / 1000, 0, 0, ctx.canvas.height / 552, 0, 0);
     ctx.lineJoin = "round";
-    ctx.lineCap = "round";
 
-    function shape(d, fill, stroke = null, width = 1.4) {
-      const path = new Path2D(d);
-      if (fill) { ctx.fillStyle = fill; ctx.fill(path); }
-      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(path); }
+    function shape(path, fill, stroke, width = 1) {
+      const outline = new Path2D(path);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(outline); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(outline); }
     }
 
-    function label(value, x, y, size, color = ink, angle = 0, align = "center") {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-      ctx.textAlign = align;
+    function text(value, x, y, size, color = ink) {
+      ctx.textAlign = "center";
       ctx.fillStyle = color;
-      ctx.font = "900 " + size + "px 'Arial Narrow', Arial, sans-serif";
-      ctx.fillText(value, 0, 0);
-      ctx.restore();
+      ctx.font = "800 " + size + "px 'Barlow Condensed', 'Arial Narrow', sans-serif";
+      ctx.fillText(value, x, y, 150);
     }
 
-    function at(x, y, scale, draw) {
+    function at(x, y, callback) {
       ctx.save();
       ctx.translate(x, y);
-      ctx.scale(scale, scale);
-      draw();
+      callback();
       ctx.restore();
-    }
-
-    function fir(x, y, size, tone = green) {
-      at(x, y, size, () => {
-        shape("M-2 0 L6 -2 L13 1 L0 4Z", "#bbccba");
-        rect(ctx, "#654d39", -1.6, -6, 3.2, 8);
-        shape("M0 -32 L8 -19 L5 -20 L13 -7 L8 -8 L15 -2 L0 0 L-13 -2 L-9 -9 L-12 -8 L-5 -19 L-8 -18Z", tone);
-        shape("M0 -32 L7 -21 L3 -23 L1 -22 L-1 -26 L-5 -22Z M-8 -12 L-4 -14 L-2 -12 L1 -13 L-2 -10 L-9 -8Z", snow);
-      });
     }
 
     function road(path, width) {
-      shape(path, null, "#8b9b89", width + 5);
-      shape(path, null, "#d5c4a0", width + 2);
-      shape(path, null, "#718478", width);
-      ctx.setLineDash([12, 12]);
-      shape(path, null, "#ecddb0", 1.8);
+      shape(path, null, snow, width + 10);
+      shape(path, null, "#8d9292", width + 4);
+      shape(path, null, "#777e7e", width);
+      ctx.setLineDash([12, 10]);
+      shape(path, null, "#f1d781", 1.65);
       ctx.setLineDash([]);
     }
 
-    function windows(x, y, count, panes = "#d4e4cb", span = 15) {
-      for (let i = 0; i < count; i++) {
-        const left = x + i * span;
-        rect(ctx, ink, left, y, 10, 11);
-        rect(ctx, panes, left + 1.5, y + 1.5, 7, 7);
-        rect(ctx, "#8d9f90", left + 4.7, y + 1.5, 1, 7);
-        rect(ctx, snow, left - 1, y + 10, 12, 1.8);
+    function treeLine(list) {
+      for (const [x, y, size] of list) {
+        ellipse(ctx, "#bbcfd0", x + size * .08, y - 1, size * .34, size * .095);
+        tree(ctx, x, y, size, true);
       }
     }
 
-    function sign(title, left, top, width, color = snow, lettering = ink) {
-      rect(ctx, ink, left, top, width, 11);
-      rect(ctx, color, left + 1, top + 1, width - 2, 8.5);
-      label(title, left + width / 2, top + 7.7, Math.min(7.5, width / (title.length * .62)), lettering);
+    function windowPane(x, y, width = 16, height = 13, tint = glass) {
+      rect(ctx, "#4e5150", x, y, width, height);
+      rect(ctx, tint, x + 1.5, y + 1.5, width - 3, height - 3);
+      rect(ctx, "#68777b", x + width * .49, y + 1, 1, height - 2);
+      rect(ctx, "#dce8e7", x - 1, y + height, width + 2, 1.5);
     }
 
-    function home(body, roof, garage, trim) {
-      shape("M-51 -6 L28 -11 L63 -3 L51 3 L-42 6Z", "#bbc6ad");
-      shape("M-36 -37 L14 -37 L14 -2 L-36 0Z", body, ink);
-      shape("M14 -37 L32 -46 L32 -9 L14 -2Z", trim, ink);
-      shape("M-45 -35 L-16 -57 L22 -37 L15 -32 L-15 -46 L-38 -31Z", roof, ink);
-      shape("M-16 -57 L6 -63 L40 -45 L22 -37Z", roof, ink);
-      shape("M-44 -37 L-17 -59 L5 -65 L42 -47 L34 -46 L8 -58 L-14 -53 L-36 -37Z", snow);
-      rect(ctx, "#a85c45", -5, -63, 6, 12);
-      rect(ctx, snow, -7, -65, 10, 3);
-      windows(-30, -27, 1);
-      windows(-1, -28, 1);
-      rect(ctx, ink, -17, -19, 10, 18);
-      rect(ctx, roof, -15.5, -17, 7, 16);
-      rect(ctx, gold, -10.6, -10, 1.1, 1.5);
-      if (garage) {
-        shape("M21 -22 L50 -22 L50 -2 L21 -1Z", body, ink);
-        shape("M17 -22 L31 -33 L55 -27 L53 -21Z", roof, ink);
-        shape("M17 -23 L30 -35 L56 -28 L52 -26 L31 -31 L22 -23Z", snow);
-        rect(ctx, "#d8d1b3", 25, -17, 21, 14);
-        for (const y of [-14,-11,-8]) rect(ctx, "#adac92", 26, y, 19, .8);
+    function entrance(x, y, width, height, paint) {
+      rect(ctx, "#554a3e", x - 1.5, y - 1.5, width + 3, height + 1.5);
+      rect(ctx, paint, x, y, width, height);
+      rect(ctx, "#edc66a", x + width - 3.2, y + height * .57, 1.3, 1.4);
+    }
+
+    function home({siding, side, roof, door, type}) {
+      shape("M-54-4L49-8 65 0 49 4-49 5Z", "#bdcaca");
+      const level = type === "cormick" ? -25 : -36;
+      shape("M-40 " + level + "H38V0H-40Z", siding);
+      shape("M38 " + level + "l12 -7V-6L38 0Z", side);
+      shape("M-46 " + (level + 2) + "l28 -20 56 1 17 10-13 9Z", roof);
+      shape("M-48 " + level + "l29 -23 58 2 17 11-11 0-14-6-48-1-26 20Z", snow);
+      rect(ctx, roof, 20, level - 27, 8, 15);
+      rect(ctx, snow, 19, level - 28, 10, 3);
+      for (let y = level + 9; y < -2; y += 6) rect(ctx, side, -39, y, 76, .6);
+      windowPane(-34, level + 8, 20, type === "cormick" ? 11 : 14);
+      entrance(-6, -22, 12, 22, door);
+      if (type === "cartman" || type === "marsh") {
+        shape("M14-23h32v23H14Z", side);
+        shape("M10-24l8-5h26l7 6Z", snow);
+        rect(ctx, "#e1dac6", 18, -18, 24, 17);
+        for (const y of [-14,-10,-6]) rect(ctx, "#9d9c95", 18, y, 24, 1);
+      } else {
+        windowPane(14, level + 8, 17, type === "cormick" ? 11 : 14, type === "cormick" ? "#a4aea7" : glass);
       }
+      rect(ctx, "#9b9f9b", -9, 0, 18, 2.5);
     }
 
-    rect(ctx, sky, 0, 0, 1000, 552);
-    ellipse(ctx, "#f7e5b3", 786, 32, 23, 23);
-    const mountain = "M-12 73 L56 21 L77 41 L124 2 L171 57 L202 34 L246 67 L310 8 L352 55 L393 15 L439 62 L497 24 L531 55 L598 1 L654 57 L705 20 L740 48 L791 3 L852 50 L899 14 L959 61 L998 21 L1012 34 L1012 127 L-12 127Z";
-    shape(mountain, "#668778");
-    shape("M16 53 L56 21 L77 41 L124 2 L155 39 L132 22 L124 26 L116 19 L80 51 L59 34 L49 39 L47 36Z M270 47 L310 8 L344 46 L318 28 L311 32 L305 24Z M353 54 L393 15 L429 51 L401 32 L394 38 L390 30Z M549 45 L598 1 L642 45 L607 18 L600 25 L593 16Z M754 37 L791 3 L836 39 L801 19 L791 25 L785 17Z M862 43 L899 14 L941 47 L901 27 L894 31 L889 27Z", snow);
-    shape("M0 81 Q107 52 165 79 T330 81 Q465 42 580 77 Q691 99 783 62 Q865 53 1000 67 L1000 130 L0 140Z", "#9cad90");
-    for (let i = 0; i < 111; i++) {
-      const x = i * 9.4;
-      fir(x, 101 + 7 * Math.sin(i / 6), .38 + (i * 13 % 15) / 70, "#527765");
+    function shop(label, wall, dark, width, height) {
+      rect(ctx, wall, -width / 2, -height, width, height);
+      shape("M" + width / 2 + " " + -height + "l10-6v" + height + "l-10 6Z", dark);
+      shape("M" + (-width / 2 - 3) + " " + -height + "l10-7h" + (width + 4) + "l-9 7Z", snow);
+      rect(ctx, dark, -width / 2 + 3, -height + 5, width - 6, 12);
+      text(label, 0, -height + 14, Math.min(9, width / (label.length * .48)), snow);
+      windowPane(-width / 2 + 7, -21, width * .23, 16, "#87b6c4");
+      windowPane(width * .21, -21, width * .19, 16, "#87b6c4");
+      entrance(-7, -22, 14, 22, dark);
     }
-    shape("M0 112 Q65 83 145 102 T320 106 Q420 89 498 108 T704 108 Q816 78 892 94 T1000 84 L1000 552 L0 552Z", "#e4e6c9");
-    shape("M0 153 Q99 117 181 139 T408 137 Q522 114 642 147 T849 127 Q924 108 1000 116 L1000 234 Q872 216 781 232 T540 221 Q284 195 0 241Z", "#efebd1");
-    shape("M0 306 Q122 269 271 289 T539 292 Q680 268 807 287 T1000 275 L1000 393 Q816 433 667 398 T398 408 Q203 385 0 414Z", "#f3ecd1");
-    shape("M0 460 Q107 417 185 447 T401 442 Q542 418 664 447 T832 449 Q934 436 1000 415 L1000 552 L0 552Z", "#d4dec3");
-    // Field contours and paths retain a paper-map feel as the viewer zooms in.
-    for (const d of [
-      "M0 146 Q117 115 189 132 T304 133", "M0 150 Q102 122 182 136", "M727 126 Q851 83 1000 105",
-      "M0 333 Q71 299 135 298", "M4 341 Q83 303 112 308", "M752 315 Q846 276 986 299", "M784 318 Q860 286 999 306",
-      "M211 471 Q268 437 331 449 T432 452", "M222 480 Q294 449 355 459", "M856 489 Q926 461 1000 458", "M866 498 Q934 471 1000 467"
-    ]) shape(d, null, "#c2cfb4", 1.1);
-    const rows = [
-      [18,157,.9],[42,151,.73],[63,156,1.05],[169,125,.78],[191,121,.68],[290,121,.8],[308,123,.62],
-      [574,151,.83],[602,144,.93],[740,150,.8],[768,151,.95],[790,141,.62],[958,127,.77],[979,139,.97],
-      [16,246,.83],[46,234,.6],[270,209,.95],[291,202,.65],[566,218,.7],[781,217,.78],[956,205,.7],[978,211,.84],
-      [35,385,1.1],[55,395,.76],[197,371,.69],[206,359,.88],[362,391,.73],[378,377,.64],[560,369,.73],[772,369,.85],[985,367,1.02],
-      [236,492,1],[259,496,.8],[277,485,.65],[285,512,1.02],[305,516,.8],[338,522,.8],[559,489,.9],[582,498,.8],[600,485,.75],
-      [845,510,.8],[863,516,1],[886,518,.73],[920,487,.95],[944,484,.72],[975,496,1.05]
+
+    rect(ctx, "#8dd8e9", 0, 0, 1000, 552);
+    shape("M0 81L58 34 83 48 137 6 177 43 198 30 242 64 302 16 337 39 364 22 427 67 495 13 558 59 602 42 633 51 704 9 768 57 814 25 863 62 926 17 1000 68V159H0Z", "#2c675b");
+    shape("M28 58l30-24 25 14 54-42 41 37-21-9-16-11-8 11-11-6-37 28-24-11Z M251 57l51-41 35 23 27-17 42 30-39-15-6 10-24-1-24-15-13 10-9-7Z M449 50l46-37 42 30-44-13-6 9-9-6Z M651 40l53-31 50 38-41-15-11-12-11 14-10-4Z M888 47l38-30 54 36-51-20-10 9-10-7Z", snow);
+    shape("M0 103Q67 54 142 79T313 77Q404 56 449 81T611 80Q713 55 776 76T1000 64V164H0Z", "#30624e");
+    shape("M0 124Q85 104 144 114Q228 101 276 117T471 111Q545 93 650 112T831 103Q911 116 1000 98V552H0Z", "#e7eeea");
+    shape("M0 187Q104 158 250 172T493 165T750 175T1000 146V243H0Z M0 374Q100 337 258 366T535 367T782 361T1000 337V460H0Z", "#d9e7e5");
+
+    const farTrees = Array.from({length: 42}, (_, i) => [i * 24 - 4, 117 + (i * 7 % 13), 14 + (i * 23 % 27)]);
+    treeLine(farTrees);
+    treeLine([[22,161,53],[51,169,41],[89,147,30],[128,151,35],[208,137,28],[260,161,38],[317,139,32],[689,150,34],[749,151,48],[779,164,37],[960,174,48],[980,175,27],[990,214,44], [19,322,47],[41,310,30],[65,313,39], [912,353,39],[967,331,54],[986,350,34],[444,531,49],[465,520,33],[478,535,41],[24,534,42],[45,545,40]]);
+
+    shape("M107 154Q139 122 199 135Q239 144 240 162Q238 180 173 189Q115 193 84 179Q80 166 107 154Z", "#90c3d5", "#7fa7b4", 2);
+    shape("M102 164l37-14 40 4-11 4-21-3-22 8Z M177 177l25-5 24-12-8 9-14 8Z", "#c5e1e3");
+    shape("M156 171l13-8 10 5 15-2 M116 175l17 4 18-3", null, "#5d9bb4", 1);
+    const roads = [
+      ["M-20 300Q145 270 255 269H710Q804 268 858 239L1020 219", 25],
+      ["M-16 435Q36 402 111 409H754Q826 412 868 405Q928 402 1018 419", 21],
+      ["M235 404Q217 355 223 318L229 272", 16],
+      ["M692 266Q708 317 699 359L697 411", 16],
+      ["M-20 219H279Q365 219 408 153Q440 121 497 129L700 143Q807 153 854 241", 16]
     ];
-    for (const [x,y,size] of rows) fir(x,y,size);
-    shape("M812 551 Q851 527 818 509 T788 475 Q799 454 765 449", null, "#8eb7ab", 12);
-    shape("M812 551 Q851 527 818 509 T788 475 Q799 454 765 449", null, "#c3d8c6", 3);
-    road("M-20 274 Q119 243 234 258 T440 263 Q571 246 712 261 T1020 230", 24);
-    road("M-20 438 Q154 396 298 414 T535 418 Q707 392 840 414 T1020 382", 17);
-    road("M223 115 Q190 164 207 199 T224 254 Q258 289 228 332 T212 414 Q226 440 192 473 T168 561", 10);
-    road("M735 112 Q748 158 755 187 T745 260 Q704 299 728 341 T756 411", 10);
-    label("PARK AVENUE", 418, 266, 7.5, "#f9edc9", -.026);
-    label("MAIN STREET", 373, 421, 7.5, "#f9edc9", .032);
-    for (let i = 0; i < 6; i++) {
-      rect(ctx, "#f0edd4", 251, 245 + i * 4.6, 8, 2.5);
-      rect(ctx, "#f0edd4", 711, 248 + i * 4.6, 8, 2.5);
-    }
+    for (const [path, width] of roads) road(path, width);
+    text("MAIN STREET", 514, 266, 10, snow);
+    text("E. BONANZA ST.", 539, 406, 9.5, snow);
+    text("SOUTH PARK AVE.", 330, 205, 8, "#4b6466");
+    text("STARK’S POND", 155, 198, 10, "#46686e");
 
-    at(117, 207, .95, () => {
-      shape("M-39 0 Q0 -8 48 -2 L46 2 L-40 5Z", "#b8c2ad");
-      rect(ctx, "#7b623e", -23, -35, 4, 36);
-      rect(ctx, "#7b623e", 27, -35, 4, 36);
-      shape("M-29 -48 L36 -48 L35 -29 L-29 -28Z", "#854835", ink);
-      label("SOUTH PARK", 3, -36, 8.3, "#ffdf80");
-      for (const [i,coat,hat] of [[0,"#915238","#466b92"],[1,"#e78631","#438552"],[2,"#b64f43","#4a9eae"],[3,"#d47a31","#da8031"]]) {
-        const x = -17 + i * 13;
-        ellipse(ctx, ink, x, .5, 6, 2.4);
-        shape("M" + (x-4) + " -9 l8 0 2 9 -12 0Z", coat, ink, .6);
-        ellipse(ctx, coat, x, -12, 6.3, 6);
-        ellipse(ctx, "#e5ba8e", x, -12, 4.5, 4);
-        shape("M" + (x-6) + " -13 q0 -11 12 -2 l0 1Z", hat);
+    shape("M841 153L806 555", null, "#c2b9a2", 16);
+    for (let i = 0; i < 53; i++) {
+      const y = 154 + i * 7.7;
+      const x = 840 - i * .67;
+      shape("M" + (x-8) + " " + y + "h15", null, "#726654", 2.5);
+    }
+    shape("M836 153L801 552M844 153L810 552", null, "#696a66", 1.6);
+    for (const [x, y] of [[820,249],[803,403]]) at(x,y,() => {
+      rect(ctx, "#585a57", 0, -25, 2.5, 25);
+      shape("M-6-22l13-10M-5-32l11 11", null, snow, 3);
+      ellipse(ctx, "#b83f38", -3, -16, 2.8, 2.5);
+      ellipse(ctx, "#b83f38", 6, -16, 2.8, 2.5);
+    });
+
+    at(117, 266, () => {
+      shape("M-80-39h156v39H-80Z", "#e7bb67");
+      shape("M-85-39l8-8H77l10 8Z", "#756184");
+      shape("M-82-38l5-8h154l7 8Z", snow);
+      rect(ctx, "#bc8e52", -17, -47, 42, 47);
+      shape("M-22-47l25-14 27 14Z", "#756184");
+      shape("M-22-50l25-14 27 14h-6L3-59-16-49Z", snow);
+      for (const x of [-70, -50, -30, 34, 54]) {
+        windowPane(x, -30, 16, 11, "#8abfc2");
+        windowPane(x, -14, 16, 11, "#8abfc2");
       }
-      rect(ctx, ink, 42, -41, 2, 40);
-      shape("M43 -49 l8 7 -8 7 -8 -7Z", gold, ink);
+      entrance(-5, -24, 17, 24, "#36565c");
+      rect(ctx, "#d9b786", -12, -43, 31, 12);
+      text("SOUTH PARK", 3, -37, 5.2);
+      text("ELEMENTARY", 3, -32, 4.5);
+      rect(ctx, "#374343", -63, -61, 2, 19);
+      shape("M-61-61h24l-4 9-20 1Z", "#b3453d");
+      rect(ctx, "#e9c54c", -38, -40, 2, 12);
     });
-    at(244, 128, .73, () => home("#9aa58d", "#774c43", true, "#757d6a"));
-    at(518, 185, .91, () => home("#b5b283", "#78694c", true, "#98956b"));
-    at(667, 200, 1.02, () => home("#7ab4ad", "#a14c3f", true, "#579589"));
-    at(375, 196, 1, () => {
-      shape("M-69 1 L50 -7 L79 -1 L60 3 L-60 6Z", "#adbea8");
-      shape("M-63 -35 L60 -35 L60 -2 L-63 0Z", "#b46850", ink);
-      shape("M60 -35 L69 -41 L69 -9 L60 -2Z", "#90533f", ink);
-      shape("M-67 -36 L-58 -43 L70 -43 L63 -34Z", snow, ink);
-      windows(-55,-26,3); windows(15,-26,3);
-      rect(ctx, ink, -12, -32, 23, 31); rect(ctx,"#609187",-10,-25,19,23);
-      rect(ctx, ink, -1.4,-24,1.5,22);
-      sign("SOUTH PARK ELEMENTARY", -51,-46,103, "#eaca79");
-      rect(ctx, ink, -60,-70,1.4,29);
-      shape("M-59 -70 q7 -3 13 0 t9 0 v8 q-5 2 -12 -1 t-10 0Z", tile);
+    at(389, 239, () => {
+      shop("TWEEK BROS. COFFEE", "#aaa291", "#567e69", 96, 49);
+      rect(ctx, "#eee1b9", -41, -44, 82, 12);
+      text("TWEEK BROS. COFFEE", 0, -35, 8.6, "#813f4c");
     });
-    at(869, 200, 1, () => {
-      shape("M-42 -23 L41 -23 L41 -2 L-42 -2Z","#b6ba98",ink);
-      shape("M-36 -25 A37 34 0 0 1 36 -25Z","#718f86",ink);
-      shape("M-19 -25 Q-17 -54 0 -59 Q14 -55 18 -25 M-33 -34 Q-4 -43 34 -34",null,"#cad3b6",1.3);
-      rect(ctx,ink,-10,-15,21,13); sign("PLANETARIUM",-32,-26,64);
-      shape("M12 -51 l22 -19 5 5 -23 18Z","#516761",ink);
+    at(502, 240, () => shop("TOM’S RHINOPLASTY", "#a99c77", "#6c5572", 103, 45));
+    at(613, 241, () => {
+      shop("CITY HALL", "#a6aaac", "#5a646e", 93, 42);
+      shape("M-34-44a34 28 0 0 1 68 0Z", "#747e87");
+      shape("M-35-44a35 28 0 0 1 69-2l-15-6-10-12-10-4-15 7-11 13Z", snow);
+      rect(ctx, "#4a575d", -1, -88, 2, 17);
+      shape("M1-88l16 2-1 7-15-2Z", "#b53d46");
+      for (const x of [-38,-23,18,33]) rect(ctx, "#d9d9d0", x, -28, 4, 28);
     });
-    at(130,382,.97,() => {
-      shape("M-45 -41h83v38h-83Z", "#9d7654", ink);
-      shape("M38 -41 l10 -5 v36 l-10 7Z","#75583e",ink);
-      shape("M-48 -42 l11 -8 h85 l-10 9Z",snow,ink);
-      rect(ctx,green,-41,-21,74,16); windows(-34,-18,2); windows(11,-18,1);
-      sign("TWEEK BROS.",-43,-42,78, "#44715d",snow);
-      shape("M-43 -27h78 l5 8h-87Z",snow,ink);
-      for(let x=-38;x<35;x+=14) shape("M"+x+" -27 h6 l3 8 h-8Z",green);
-      shape("M16 -50 l-2 -11 h16 l-2 11Z",snow,ink);
-      shape("M30 -60 q9 0 3 6 l-4 1",null,ink,1.6);
+    at(738, 223, () => {
+      shop("SOUTH PARK CHURCH", "#e1d7bb", "#6b5750", 70, 32);
+      shape("M-9-32v-24H10v24Z", "#9d8b73");
+      shape("M-12-54L0-77 14-54Z", "#5f6267");
+      shape("M0-87v14m-5-9h10", null, "#635443", 1.8);
+      ellipse(ctx, "#d1bb90", .5, -42, 4, 6);
     });
-    at(301,376,1,() => {
-      shape("M-44 -36h81v33h-81Z","#cf9e68",ink);
-      shape("M-52 -34 Q-40 -35 -38 -48 L30 -48 Q33 -38 47 -36 L42 -31H-45Z",tile,ink);
-      shape("M-42 -44 l5 -7 h66 l7 7 -10 -3 h-59Z",snow);
-      sign("CITY WOK",-31,-37,58, "#f1cf77","#742e27");
-      windows(-33,-21,2); rect(ctx,ink,10,-22,14,18);
-      for (const x of [-43,37]) {rect(ctx,ink,x,-31,1,5);ellipse(ctx,tile,x,-22,4.4,5.3);rect(ctx,gold,x-1,-18,2,4);}
-      shape("M-10 -52 l-13 -17 M-6 -52 l-5 -20",null,"#986646",2);
-      shape("M-27 -57 h30 q-2 12 -14 12 t-16 -12Z",snow,ink);
+    at(558, 119, () => {
+      shop("CITY WOK", "#be8d63", "#a7443b", 111, 34);
+      shape("M-61-30Q-49-33-46-50H46Q50-35 60-31l-11 4h-99Z", "#4c6997");
+      shape("M-59-31h116l-8 5h-99Z", "#ac4039");
+      shape("M-50-46l4-7h93l5 8-15-4h-70Z", snow);
+      rect(ctx, "#f2cd7b", -22, -43, 44, 13);
+      text("CITY WOK", 0, -33, 10, "#853330");
+      for (const x of [-37,39]) ellipse(ctx, "#d64936", x, -26, 4, 6);
+      for (const x of [-29,32]) at(x,0,() => {
+        ellipse(ctx, "#a9a8a0", 0, -7, 4, 5);
+        ellipse(ctx, "#c8c3ae", 0, -11, 3.2, 3);
+        rect(ctx, "#8b8b82", -5, -2.5, 10, 2.5);
+      });
     });
-    at(503,391,1.04,() => {
-      shape("M-49 -34 H16 V-3 H-49Z","#dd9a85",ink);
-      shape("M9 -56h24v53H9Z","#d8806c",ink);
-      shape("M8 -56h26l-2 -12h-2v-8h-4v7h-5v-8h-4v10h-5Z","#e3aa84",ink);
-      shape("M14 -69 Q21 -84 28 -69Z",tile);
-      rect(ctx,ink,20,-82,1,10);
-      shape("M4 -57 h34 l-3 5H8Z",snow,ink);
-      shape("M-52 -34 h62v5h-62Z",snow,ink);
-      for (let x = -42; x < 3; x += 15) {shape("M"+x+" -3v-14 q4 -9 9 0 v14Z","#694c42");}
-      shape("M15 -4v-21 q5 -11 11 0 v21Z","#795347");
-      windows(15,-46,1); sign("CASA BONITA",-48,-36,53,"#e9af8a","#823e34");
+    at(683, 119, () => shop("JIMBO’S GUNS", "#a58867", "#695344", 85, 34));
+    at(908, 208, () => {
+      shape("M-55-39h106V0H-55Z", "#986f59");
+      shape("M-41-39a41 42 0 1 1 82 0Z", "#687b91");
+      shape("M-37-52q37-23 74 0m-53 13q0-30 16-42 16 12 16 42", null, "#a9c5d3", 2);
+      windowPane(-43, -21, 21, 16); windowPane(21, -21, 21, 16);
+      entrance(-8, -24, 16, 24, "#435968");
+      rect(ctx, "#e2d7b2", -37, -34, 74, 11);
+      text("PLANETARIUM", 0, -26, 9);
     });
-    at(643,365,.9,() => {
-      shape("M-38 -30h80v28h-80Z","#d7c7a2",ink);
-      windows(-33,-22,5); rect(ctx,ink,-7,-22,15,20);
-      for(const x of [-25,-12,10,23]) {rect(ctx,snow,x,-31,4,29);rect(ctx,ink,x+4,-28,1,26);}
-      shape("M-49 -30 L0 -53 L49 -30Z", "#b9986c",ink);
-      shape("M-49 -33 L0 -55 L51 -32 L46 -31 L0 -51 L-41 -31Z",snow,ink);
-      ellipse(ctx,snow,0,-40,4,4);
-      rect(ctx,ink,-39,-3,81,3);
+
+    at(270, 390, () => {
+      shape("M-54-2Q-10-13 49-7L61 1 42 6h-91Z", snow);
+      treeLine([[-46,1,53],[-29,-8,35],[37,-3,44],[51,0,31]]);
+      rect(ctx, "#6a594b", 14, -25, 2, 26);
+      rect(ctx, "#e6b541", 9, -29, 13, 9);
+      text("BUS", 15.5, -22.5, 5);
+      for (const [x, coat, hat] of [[-25,"#b44b40","#368a9f"],[-13,"#da732e","#498e3b"],[-2,"#e67031","#db6d2e"],[9,"#745443","#4e6897"]]) {
+        ellipse(ctx, ink, x, -1, 5.7, 1.5);
+        ellipse(ctx, coat, x, -5, 5.5, 4.8);
+        ellipse(ctx, hat, x, -12, 5.5, 5.4);
+        ellipse(ctx, "#e5ba8e", x, -11, 4, 3.3);
+      }
     });
-    at(883,383,1,() => {
-      shape("M-43 -40 L-18 -62 L6 -53 L19 -37 V-3H-43Z","#b36149",ink);
-      shape("M-48 -37 L-39 -54 L-18 -65 L7 -56 L23 -38 L16 -36 L3 -50 L-17 -58 L-34 -49 L-41 -36Z","#795a49",ink);
-      shape("M-46 -41 L-38 -56 L-18 -67 L9 -57 L20 -43 L9 -49 L-18 -61 L-32 -54Z",snow);
-      rect(ctx,"#f1d6ad",-27,-26,28,24);rect(ctx,tile,-25,-24,24,21);
-      shape("M-24 -23 l22 19 M-2 -23 l-22 19",null,snow,2);
-      ellipse(ctx,"#bdbda2",40,-49,10,7);rect(ctx,"#a4a991",30,-48,20,45);
-      shape("M30 -38h20 M30 -26h20 M30 -13h20",null,"#758477",1.6);
-      sign("TEGRIDY FARMS",-40,-37,51, "#e1c98b");
+    at(370, 388, () => home({siding:"#b67d72",side:"#995f52",roof:"#764f57",door:"#815950",type:"stotch"}));
+    at(480, 388, () => home({siding:"#6a9c5e",side:"#507b4f",roof:"#6d6359",door:"#73554d",type:"cartman"}));
+    at(591, 388, () => home({siding:"#476358",side:"#344f43",roof:"#575651",door:"#695443",type:"marsh"}));
+    at(735, 386, () => home({siding:"#9b9d7d",side:"#7f836a",roof:"#67695a",door:"#6c5140",type:"kyle"}));
+    at(875, 386, () => {
+      home({siding:"#8b8b66",side:"#676a50",roof:"#83725e",door:"#685849",type:"cormick"});
+      shape("M-35-16l19 5m31-7l15 7m-46 6l-9-3", null, "#765f4f", 1.9);
+      for (const x of [-51,-47,53,60]) rect(ctx, "#907258", x, -11, 3, 13);
+      shape("M-57-2h32v-6l-7-7h-13l-8 6h-4Z", "#863f46");
+      ellipse(ctx, ink, -50, -1.5, 3.2, 3.5);
+      ellipse(ctx, ink, -31, -1.5, 3.2, 3.5);
     });
-    at(707,467,1,() => {
-      shape("M-57 -14 Q-36 -35 10 -30 Q58 -39 83 -18 Q100 1 52 15 Q24 30 -28 19 Q-80 17 -70 2Z","#a6c8bc","#839e90",2);
-      shape("M-52 -10 l24 -6 21 3 10 -5 -12 9 -20 -3Z M16 9 l23 -7 17 2 14 -5 -11 9 -19 -2Z",snow);
-      for(const [x,y] of [[-60,4],[-57,1],[66,-18],[69,-19]]) {shape("M"+x+" "+y+"v-9",null,"#876c46",1.2);}
+
+    at(112, 374, () => {
+      shape("M-69-27Q-46-67 3-66Q44-65 66-34L0 8Z", "#a0b087", "#7e9178");
+      shape("M0 2l-30-26 30-24 31 25Z", "#b78a64", snow, 1.8);
+      shape("M-66-30Q-37-70 5-65Q43-65 66-35", null, "#738a76", 2);
+      for (const x of [-33, 33]) {rect(ctx, "#5d6260", x, -70, 2, 18);rect(ctx, "#ddd9b1", x-4, -71, 10, 3);}
     });
-    at(112,504,.97,() => {
-      shape("M0 15 Q-39 1 -62 -22 Q-44 -58 12 -59 Q44 -58 65 -34Z","#94aa83",ink);
-      shape("M0 11 l-25 -20 26 -18 27 16Z","#b5976c",snow,1.8);
-      shape("M-59 -22 Q-42 -55 11 -55 Q40 -55 63 -33",null,"#6b806b",2);
-      for(const [x,y] of [[-57,-24],[-42,-39],[-20,-51],[6,-54],[29,-51],[52,-41]]) rect(ctx,"#617763",x,y-8,1.5,10);
-      rect(ctx,ink,-42,-51,2,19);rect(ctx,ink,-18,-51,2,14);
-      sign("HOME  0", -48,-58,37,green,snow);
+    at(392, 490, () => shop("COMMUNITY CENTER", "#9487a3", "#5e5e78", 105, 50));
+    at(615, 492, () => {
+      shape("M-42-34h71v34h-71Z", "#ac5348");
+      shape("M-49-33l9-21 25-12 26 10 22 21h-7L5-49l-20-9-21 10-7 15Z", "#754f43");
+      shape("M-46-41l6-15 25-12 27 11 13 14-16-10-24-10-20 11Z", snow);
+      rect(ctx, "#daad7f", -30, -22, 21, 22);
+      shape("M-28-19l17 17m0-17L-28-2", null, "#f1cf9e", 1.4);
+      ellipse(ctx, "#abb3a1", 43, -45, 11, 9);
+      rect(ctx, "#9aa899", 32, -44, 22, 44);
+      text("TEGRIDY FARMS", -7, -29, 8.5, snow);
     });
-    at(431,498,.96,() => {
-      shape("M-48 -27 L0 -48 L48 -28 V-2 H-48Z","#b0bba4",ink);
-      shape("M-53 -27 L-4 -53 L54 -29 L48 -25 L-4 -44 L-47 -24Z", "#668581",ink);
-      shape("M-54 -29 L-4 -55 L54 -31 L49 -29 L-5 -50 L-46 -28Z", snow);
-      windows(-36,-20,2);windows(23,-20,1);
-      rect(ctx,ink,-2,-23,18,21);sign("COMMUNITY HALL",-31,-36,61);
+    shape("M778 443h210v94H778Z", "#f0e2ba", "#95694e", 1.2);
+    shape("M780 445h206v90H780Z", null, "#fff5db", 2);
+    text("EXCURSION · LAKEWOOD", 885, 462, 10.5, "#814a3a");
+    at(877, 511, () => {
+      shape("M-57-25H17V0H-57Z M11-44h25V0H11Z", "#d78576");
+      shape("M8-43q13-19 31 0Z", "#ab635b");
+      shape("M19-52q4-11 10 0Z", "#853e47");
+      for (const x of [-47,-30,-13, 19]) shape("M" + x + " 0v-13q5-10 10 0V0Z", "#795349");
+      text("CASA BONITA", -21, -16, 8, "#fff2cf");
     });
-    // Small local details form the visual clues for their adjacent interactive targets.
-    for(const [x,y] of [[188,213],[577,225],[790,236],[225,378],[602,385],[819,388]]) {
-      rect(ctx,"#735e42",x,y-15,2,16);
-      shape("M"+(x-5)+" "+(y-18)+" h12 l3 4v5h-15Z", "#a55742",ink,.8);
-    }
-    // Light stippling and folds apply to the print itself, behind every interactive control.
-    let seed = 43;
-    for(let i=0;i<6000;i++) {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      const x = seed % 1000;
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      rect(ctx,i % 3 ? "#304c3912" : "#fff8d72a",x,seed % 552,1.1,.9);
-    }
-    for(const x of [248,505,754]) {
-      const fold = ctx.createLinearGradient(x-6,0,x+6,0);
-      fold.addColorStop(0,"#46533c00"); fold.addColorStop(.55,"#46533c19"); fold.addColorStop(.57,"#fffde377"); fold.addColorStop(1,"#fffde300");
-      rect(ctx,fold,x-6,0,12,552);
-    }
-    at(951,56,1,() => {
-      ellipse(ctx,"#f9edca",0,0,18,18);
-      shape("M0 -13 L6 9 L0 5 L-6 9Z", green,ink,1);
-      shape("M0 -13 L0 5 L-6 9Z",tile);
-      label("N",0,-21,9,ink);
-    });
+
+    text("COLORADO", 818, 57, 13, snow);
+    shape("M932 36l-9 20 9-5 9 5Z", snow, "#496862");
+    text("N", 932, 30, 11, snow);
     ctx.restore();
   }
 
@@ -369,7 +370,11 @@
     const background = value("background"), skin = value("skin"), hair = value("hair"), hairColor = value("hairColor");
     const hat = value("hat"), eyes = value("eyes"), mouth = value("mouth"), coat = value("coat");
     const color = value("color"), extra = value("extra"), prop = value("prop");
-    const ink = "#2c2528", cream = "#fff1c8", dark = "#42363d", gold = "#f3bb47";
+    const build = value("build"), pants = value("pants");
+    const hatColor = value("hatColor") === "auto" ? color : value("hatColor");
+    const trimColor = value("trim");
+    const trim = (fallback) => trimColor === "auto" ? fallback : trimColor;
+    const ink = "#241f25", cream = "#fff1c8", dark = "#42363d", gold = "#f3bb47";
     const fill = (paint, path) => { ctx.fillStyle = paint; ctx.fill(new Path2D(path)); };
     const oval = (paint,x,y,rx,ry,angle = 0) => ellipse(ctx,paint,x,y,rx,ry,angle);
     const box = (paint,x,y,w,h) => rect(ctx,paint,x,y,w,h);
@@ -380,33 +385,45 @@
       ctx.fillStyle = paint; ctx.font = "900 " + size + "px Arial, sans-serif"; ctx.textAlign = "center"; ctx.fillText(text,x,y);
     };
     const frame = crop || [0,0,320,320];
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.save();
     ctx.scale(canvas.width / frame[2], canvas.height / frame[3]);
     ctx.translate(-frame[0], -frame[1]);
-    const skies = {snow:"#93c9cb",night:"#253855",pink:"#db9b9f",mint:"#91bda5",yellow:"#e2b55b",lockers:"#8caa9f",gym:"#ab754f"};
-    box(plain ? "#ebe4d6" : skies[background],0,0,320,320);
-    if (!plain) {
-      if (background === "snow" || background === "night") {
+    const skies = {snow:"#8dd1db",night:"#253855",pink:"#db9b9f",mint:"#91bda5",yellow:"#e2b55b",lockers:"#8caa9f",gym:"#ab754f",bus:"#79b4ba"};
+    if (plain || background !== "transparent") box(plain ? "#ebe4d6" : skies[background],0,0,320,320);
+    if (!plain && background !== "transparent") {
+      if (background === "snow" || background === "night" || background === "bus") {
         const night = background === "night";
-        oval(night ? "#ffe7a2" : "#f7e8ba",250,52,22,22);
+        const bus = background === "bus";
+        if (!bus) oval(night ? "#ffe7a2" : "#f7e8ba",250,52,22,22);
         if (night) {
           oval(skies.night,259,45,19,19);
           for (let i=0; i<32; i++) oval("#fff4d2", (i*81+13)%320,(i*31+17)%125,1.1,1.1);
         } else {
           fill("#d6e8df","M-10 48q15-9 27-4 9-16 24-5 15 0 18 9Z M200 30q12-8 22-4 8-13 22-4 12 0 18 9Z");
         }
-        fill(night ? "#445471" : "#658f9e","M0 128 51 84 80 110 133 42 204 117 248 69 320 123V250H0Z");
+        fill(night ? "#445471" : "#467e74","M0 128 51 84 80 110 133 42 204 117 248 69 320 123V250H0Z");
         fill(night ? "#b3c9ce" : "#f2f1e4","M19 111 51 84 67 99 53 94 48 101 40 99Z M93 94 133 42 172 83 152 71 145 77 131 60 124 72 118 68Z M227 92 248 69 276 91 250 81 244 86 241 81Z");
-        fill(night ? "#334e58" : "#527f74","M0 161Q50 131 100 149T194 148Q257 127 320 133V238H0Z");
+        fill(night ? "#334e58" : "#245b49","M0 161Q50 131 100 149T194 148Q257 127 320 133V238H0Z");
         for (let i=0; i<17; i++) {
           const x=i*21-4, base=185+(i*19)%28, h=24+(i*17)%47;
           ctx.save(); ctx.translate(x,base); ctx.scale(h/50,h/50);
-          fill(night ? "#253f43" : (i%2 ? "#365f54" : "#427363"),"M-3 0v-7h-13l9-13h-5l9-13h-4L0-50l9 18H5l9 12H9L18-7H4v7Z");
+          fill(night ? "#253f43" : (i%2 ? "#214d3d" : "#196744"),"M-3 0v-7h-13l9-13h-5l9-13h-4L0-50l9 18H5l9 12H9L18-7H4v7Z");
+          fill(night ? "#9db6ba" : "#f3f1de","M0-50l4 14-4-3-4 3Z M-4-30l3 2 7-2 2 7-6-2-4 4-6-2Z M-9-17l6 3 6-4 8 4 3 5-7 1-4-4-7 4-8-4Z");
           ctx.restore();
         }
-        fill(night ? "#9abac1" : "#e4ece1","M0 207q64-11 138-3t182-8v124H0Z");
+        fill(night ? "#9abac1" : "#f3f1de","M0 207q64-11 138-3t182-8v124H0Z");
         fill(night ? "#87abb6" : "#cddee0","M0 277q74-16 129-9t191-9v61H0Z");
         for (let i=0;i<13;i++) line(night ? "#b5cfd1" : "#f7f4e9",2,"M"+((i*57)%308)+" "+(235+(i*19)%70)+"l7 -1");
+        if (bus) {
+          fill("#4a4b43","M0 288q144 9 320-12v44H0Z");
+          fill("#fcf8de","M0 278q111 8 320-10v9Q150 297 0 288Z");
+          box("#6f6960",269,152,5,92);
+          box("#f9ce48",252,137,40,25);
+          box("#3d4039",255,140,34,19);
+          box("#f9ce48",256,141,32,17);
+          label("BUS",272,153,10,"#252724");
+        }
       } else if (background === "lockers") {
         box("#547b71",0,16,320,5);
         for (let i=-1;i<5;i++) {
@@ -431,13 +448,24 @@
       }
     }
 
-    oval("#332d352e",160,280,72,8);
-    fill("#354053","M111 241q48-7 98 0l-2 37-41 1-6-16-5 16-43-1Z");
+    const bodyWidth = { classic: 1, round: 1.37, slim: .89, small: .87 }[build];
+    const headWidth = { classic: 1.09, round: 1.28, slim: 1, small: .93 }[build];
+    const bodyHeight = build === "round" ? .75 : .8;
+    const body = () => {
+      ctx.save();
+      ctx.translate(160, 200);
+      ctx.scale(bodyWidth, bodyHeight);
+      ctx.translate(-160, -200);
+    };
+    const handColor = value("gloves");
+    const mitts = handColor === "skin" ? skin : handColor === "auto" ? (coat === "parka" ? gold : skin) : handColor;
+    body();
+    if (background !== "transparent") oval("#332d352e",160,281,70,6);
+    fill(pants,"M109 243q46-6 101 0l-1 35-43 1-6-10-4 10-46-1Z");
     fill(ink,"M111 267q20-5 41 2l4 10q-26 5-54-1 0-5 9-11Z M166 269q22-7 42-1 10 5 10 11-27 4-52 0Z");
-    fill(color,"M113 181q-19 6-37 47l17 12 14-13-3 21q55 15 112-1l-5-21 17 12 15-12q-19-36-38-44Z");
-    fill("#24242b24","M105 214l-10 25-16-9 14 2Z M217 215l14 15 9-5-9 13Z M104 244q57 10 110-2l2 5q-49 14-112 1Z");
+    fill(color,"M113 181q-24 6-37 44-3 9 10 14l15-3 1 11q1 7 11 8 48 7 93-1 10-1 10-8l-1-12 15 5q16-2 12-14-13-34-37-43Z");
     if (coat === "varsity") {
-      fill(cream,"M112 182q-18 6-37 45l18 11 19-31Z M207 183q18 5 37 43l-16 12-24-36Z");
+      fill(cream,"M112 182q-24 7-36 43-3 9 10 14l15-3 11-29Z M207 183q22 6 35 42 4 12-12 14l-15-5-11-32Z");
       line(cream,2,"M158 196v53"); label("S",187,228,23,cream);
       line("#5b492d",3,"M82 220l17 10 M222 229l15-10");
       line(cream,3,"M111 244q47 10 96-1");
@@ -449,8 +477,8 @@
       line("#c7b992",1.3,"M144 215h29l-2 14q-12 8-25 0Z");
       oval(gold,126,207,2.4,2.4); oval(gold,193,207,2.4,2.4);
     } else {
-      line("#382e3880",2,"M158 196v55");
-      for (const y of [213,226,240]) oval(ink,165,y,2,2);
+      line("#251f2080",1.3,"M159 198v54");
+      for (const y of [213,226,240]) oval(ink,164,y,1.8,1.8);
       if (coat === "parka") {
         fill("#382e382d","M115 226l25 1-2 14-22-2Z M178 227l24-2-2 14-21 2Z");
         line(cream,1,"M116 227l11 6 12-4 M179 228l12 4 10-6");
@@ -460,18 +488,30 @@
         line("#b95343",4,"M187 224l13-4 M190 235l13-4");
       }
     }
-    const mitts = coat === "parka" ? gold : skin;
-    oval(mitts,83,234,12,12,-.2); oval(mitts,93,231,5,7,.35);
-    oval(mitts,235,234,12,12,.2); oval(mitts,226,231,5,7,-.35);
+    oval(mitts,82,233,12,11,-.2); oval(mitts,92,230,5,6,.35);
+    oval(mitts,236,233,12,11,.2); oval(mitts,226,230,5,6,-.35);
+    ctx.restore();
 
-    if (hair === "bob" && hat !== "hood") {
-      fill(hairColor,"M85 145q-7-78 74-82 83 2 77 84l7 32-22 12-7-32-109 4-4 26-23-8Z");
+    ctx.save();
+    ctx.translate(160, 2);
+    ctx.scale(headWidth, 1);
+    ctx.translate(-160, 0);
+
+    if (hat !== "hood") {
+      if (hair === "bob") fill(hairColor,"M85 145q-7-78 74-82 83 2 77 84l7 32-22 12-7-32-109 4-4 26-23-8Z");
+      if (hair === "long") fill(hairColor,"M74 202q12-42 10-83-2-52 57-63 87-9 94 71 0 52 15 80l-27-5-7 14-11-14-19 6-73-1-15 5Z");
+      if (hair === "pigtails") {
+        fill(hairColor,"M97 105q-32-27-50 13l-11 65 26-20 1 11 13-25 16-13Z M223 105q32-27 50 13l11 65-26-20-1 11-13-25-16-13Z");
+        oval(trim("#d64753"),91,120,7,9); oval(trim("#d64753"),229,120,7,9);
+      }
     }
     if (hat === "hood") {
-      oval(color,160,135,86,83);
-      oval("#513c35",160,139,71,68);
+      oval(hatColor,160,131,84,82);
+      oval(trim("#54372a"),160,132,57,60);
+      fill(skin,"M160 73Q128 94 115 131q8 35 45 60 37-25 45-60-13-37-45-58Z");
+    } else {
+      oval(skin,160,135,76,68);
     }
-    oval(skin,160,135,72,68);
     if (hat !== "hood") {
       if (hair === "quiff") {
         fill(hairColor,"M87 129q0-61 62-65 25-13 53-7l-6 10 23 1-9 10q15 9 19 29l-14-6-5 14-13-25q-23 14-47 8l3 7-25-3 4 5-21 9-10-2-7 24Z");
@@ -481,43 +521,60 @@
         fill(hairColor,"M88 128l1-32 10 2-2-24 14 7 3-24 17 15 17-28 10 26 22-19-1 18 27-10-6 18 22-2-9 13 19 9-6 30-12-19q-52-23-115 4Z");
       } else if (hair === "bob") {
         fill(hairColor,"M87 126q1-65 70-67 70-1 77 66l-17-10-8-19-4 13-29-8-7-18-1 16-60 12-10 14Z");
+      } else if (hair === "tuft") {
+        fill(hairColor,"M111 76l2-18-12 2 13-10-14-11 22 3-2-18 17 16 6-21 8 18 12-11 1 16 15-5-8 13 19 2-17 10 24 6-17 5 5 8-21-3-12 6-13-8-9 5-9-10Z");
+      } else if (hair === "long" || hair === "pigtails") {
+        fill(hairColor,"M83 146q-9-76 51-83 70-17 100 53l2 32-11-20q-36-12-55-39-29 28-53 34l-19 26 1-18Z");
       }
     }
-    if (hat === "beanie") {
-      fill(color,"M83 115Q87 59 147 55q61-7 83 54l2 10q-73-19-149 4Z");
-      fill(gold,"M81 112q79-22 151-3l1 14q-76-17-151 6Z");
-      fill(gold,"M136 57l-6-4 5-3-3-6 7 1 4-7 4 4 5-7 3 7 7-3v7l6 1-4 5 4 4q-16 8-32 1Z");
+    if (hat === "beanie" || hat === "cuff") {
+      fill(hatColor,"M83 115Q87 59 147 61q61-7 83 48l6 14q-77-19-153 4Z");
+      if (hat === "beanie") {
+        fill(trim(gold),"M81 112q79-22 155 0l1 14q-77-18-155 3Z");
+        fill(trim(gold),"M140 62l-8-4 7-4-7-7 8 1 1-10 7 6 4-9 5 9 7-6 3 9 7-3-1 8 6 3-6 4 5 5q-17 9-35 2Z");
+      } else {
+        fill(trim(gold),"M82 112q78-25 154 1l1 5q-75-22-155 0Z");
+        fill(trim(gold),"M139 61q-4-6 7-9l7 2q6-10 14-1 10-1 12 8l-11 3-11-2-11 2Z");
+      }
     } else if (hat === "earflaps") {
-      fill(color,"M83 118l1-41q4-11 24-12l98-2q22 1 26 16l2 40-17 3-6-13-103 2-11 22Z");
-      fill("#ffffff2b","M92 80q59-14 129-4l-2 23q-62-9-124 2Z");
-      fill(color,"M84 105l17-2 3 46-19 8-7-5Z M218 105l15 3 8 45-6 5-18-9Z");
+      fill(hatColor,"M84 121V74q1-12 13-13l124 1q12 0 14 11l1 51-23-3-3-11-104 1-7 23Z");
+      fill(trim("#ffffff2b"),"M97 82q58-3 126 0l-2 27q-63-4-125 2Z");
+      fill(hatColor,"M86 100l14 1q-2 29-8 49-6 11-16 7-11-4 2-37Z M222 101l13-1 12 31q9 24-1 26-9 4-16-7-8-20-8-49Z");
     } else if (hat === "cap") {
-      fill(color,"M89 111q4-46 56-55 54-7 80 50Z");
-      fill(dark,"M87 111q61-12 120-10 33-4 51 4-5 12-44 14-53-5-127 4Z");
+      fill(hatColor,"M89 111q4-46 56-55 54-7 80 50Z");
+      fill(trim(dark),"M87 111q61-12 120-10 33-4 51 4-5 12-44 14-53-5-127 4Z");
       oval(cream,160,83,12,10); label("S",160,88,13,dark);
     } else if (hat === "crown") {
       fill(gold,"M95 101l-5-38 27 16 11-28 25 23 19-34 14 34 32-20-4 42Z");
       fill("#cc7f37","M94 97q47-12 120-7l-2 10q-66-3-116 8Z");
       oval("#a74b49",161,86,5,8); oval("#5d879a",119,92,3.8,5.5); oval("#5d879a",195,84,3.8,5.5);
+    } else if (hat === "beret") {
+      fill(hatColor,"M76 102q-8-16 14-23 13-28 68-23 43-3 66 22 27 5 23 22-4 12-37 7-52-11-112 3Z");
+      fill(trim("#d55185"),"M82 104q70-17 150-3l-2 8q-79-11-146 4Z");
+      line(hatColor,4,"M159 58l-5-11");
     }
     if (eyes === "closed") {
-      line(ink,2.5,"M123 138q10-11 25-1 M170 137q13-10 25 0");
+      line(ink,2,"M121 133q13-9 33-1 M166 132q17-9 33 0");
     } else {
-      const ry=eyes === "wide" ? 27 : 23;
-      oval("#fffdf4",141,133,19,ry,.35); oval("#fffdf4",178,133,19,ry,-.35);
-      oval(ink,147,134,3.2,3.2); oval(ink,172,134,3.2,3.2);
+      const ry = eyes === "wide" ? 26 : 22;
+      const side = hat === "hood" ? 16.5 : 18.5;
+      oval("#fffefa",160-side,132,18,ry,.34); oval("#fffefa",160+side,132,18,ry,-.34);
+      oval(ink,160-side+4,133,2.4,2.4); oval(ink,160+side-4,133,2.4,2.4);
       if (eyes === "sly") {
         fill(skin,"M116 109l43 18 1-17-35-9Z M160 127l43-16-7-11-34 11Z");
         line(ink,2,"M126 116l29 10 M165 126l29-10");
       }
     }
-    if (mouth === "surprised") oval(ink,159,165,7.3,9);
-    else if (mouth === "smile") {
-      fill(ink,"M146 162q13 4 29-1-12 18-29 1Z");
-      fill("#fffbeb","M150 164q11 1 20-1l-3 3-14 1Z");
-    } else line(ink,2.1,mouth === "grumpy" ? "M148 168q10-9 22-3" : "M150 164q9 2 20-1");
+    if (hat !== "hood") {
+      if (mouth === "surprised") oval(ink,159,171,6.6,8.5);
+      else if (mouth === "smile") {
+        fill(ink,"M145 169q15-4 30 0-5 12-16 13-9-3-14-13Z");
+        fill("#fffbeb","M149 170q14-3 22 0l-4 3-14-1Z");
+      } else line(ink,1.8,mouth === "grumpy" ? "M150 176q9-9 20-4" : "M152 171q8 2 17 0");
+    }
+    if (build === "round" && hat !== "hood") line("#9b664c",1,"M108 170q49 56 105 0");
     if (hat === "hood") {
-      line("#714c37",2,"M103 106q-20 45 7 66t48 18 M218 107q15 43-6 61t-46 22 M158 189l-5 14 M164 189l4 14");
+      line("#743f2c",1.4,"M104 108q-19 45 6 68t44 18 M216 108q15 43-5 62t-45 24 M158 194l-5 15 M164 194l4 12");
     }
     if (extra === "freckles") {
       for (const [x,y] of [[119,151],[126,154],[131,150],[186,151],[193,154],[199,149]]) oval("#a96648",x,y,1.8,1.5);
@@ -531,7 +588,9 @@
     } else if (extra === "eyepatch") {
       line(ink,2.6,"M99 118l116 33"); oval(ink,179,135,17,14,-.2);
     }
+    ctx.restore();
     if (prop !== "none") {
+      body();
       ctx.save(); ctx.translate(237,235); ctx.rotate(.13);
       if (prop === "radio") {
         fill(ink,"M-9-14h20v35h-22v-33Z M2-14l1-21h4l-1 21Z");
@@ -551,6 +610,7 @@
         fill(gold,"M13-44l3 8 9 1-7 5 2 9-7-5-7 4 2-9-6-5 8-1Z");
       }
       oval(mitts,-8,2,4.6,5.5);
+      ctx.restore();
       ctx.restore();
     }
     ctx.restore();
@@ -575,6 +635,9 @@
     const scene = viewport.querySelector(".town-map");
     const markers = $("#townMarkers");
     const list = $("#townLandmarks");
+    const pinsToggle = $("#townPinsToggle");
+    const facade = $("#townFacade");
+    const facadeImage = $("#townFacadeImage");
     const collection = $("#townCollection");
     const watch = $("#townWatch");
     const card = $("#townEpisodeCard");
@@ -673,11 +736,17 @@
       clearClue();
       activePoint = point;
       for (const [id, button] of buttons) button.setAttribute("aria-pressed", String(id === point.id));
-      const number = places.indexOf(point) + 1;
       list.value = secret ? "" : point.id;
-      $("#townDetailType").textContent = secret ? "Objet découvert" : "Lieu " + String(number).padStart(2,"0") + " / " + places.length;
+      $("#townDetailType").textContent = secret ? "Objet découvert" : point.district;
       title.textContent = point.name;
       $("#townDetailCopy").textContent = point.copy;
+      facade.hidden = !point.still;
+      if (point.still) {
+        facadeImage.alt = "Décor de la série pour « " + point.name + " »";
+        facadeImage.src = "assets/location-" + point.still + ".webp";
+      } else {
+        facadeImage.removeAttribute("src");
+      }
       action.textContent = window.SouthTVTownGames?.label(point.id) || actionLabels[point.action] || "";
       action.hidden = !action.textContent;
       showEpisode(api.findEpisode(...point.episode));
@@ -708,6 +777,12 @@
     const prompt = new Option("Choisir un lieu…","");
     prompt.disabled = true;
     list.add(prompt);
+    const districts = new Map([...new Set(places.map((point) => point.district))].map((district) => {
+      const group = document.createElement("optgroup");
+      group.label = district;
+      list.append(group);
+      return [district, group];
+    }));
     for (const point of points) {
       const secret = Boolean(point.mark);
       const marker = document.createElement("button");
@@ -726,7 +801,7 @@
         marker.setAttribute("aria-label",point.name);
         marker.title = point.name;
         marker.dataset.name = point.name;
-        list.add(new Option(String(number).padStart(2,"0") + " · " + point.name,point.id));
+        districts.get(point.district).append(new Option(point.name, point.id));
       }
       marker.addEventListener("click",() => selectPoint(point,true));
       buttons.set(point.id,marker);
@@ -755,6 +830,12 @@
       viewport.scrollIntoView({block:"start"});
     });
     poster.addEventListener("error",() => { poster.hidden = true; });
+    facadeImage.addEventListener("error", () => { facade.hidden = true; });
+    pinsToggle.addEventListener("click", () => {
+      const visible = pinsToggle.getAttribute("aria-pressed") !== "true";
+      pinsToggle.setAttribute("aria-pressed", String(visible));
+      scene.classList.toggle("atlas-hide-pins", !visible);
+    });
     cartman.addEventListener("error",() => { cartman.hidden = true; });
     screamer.addEventListener("close", api.stopClip);
 
@@ -783,6 +864,7 @@
 
     function giveHint() {
       clearClue();
+      if (pinsToggle.getAttribute("aria-pressed") !== "true") pinsToggle.click();
       const nearby = secrets.filter(({id}) => !found.has(id)).sort((a,b) => {
         const dist = (p) => Math.hypot((p.x-activePoint.x)*1.8,p.y-activePoint.y);
         return dist(a)-dist(b);
@@ -846,15 +928,18 @@
     const tray = $("#avatarTray");
     const caption = $("#avatarCaption");
     const groups = [
-      ["Tenue", ["coat", "color"]], ["Coiffure", ["hat", "hair", "hairColor"]],
+      ["Modèles", ["build"]], ["Tenue", ["coat", "color", "pants", "gloves"]],
+      ["Coiffure", ["hat", "hatColor", "trim", "hair", "hairColor"]],
       ["Visage", ["skin", "eyes", "mouth"]], ["Accessoires", ["extra", "prop"]], ["Décor", ["background"]]
     ];
     const crops = {
-      coat: [74,166,171,105], hat: [66,27,191,126], hair: [69,39,180,118],
-      eyes: [106,101,107,66], mouth: [118,137,84,53], extra: [95,103,127,82],
-      prop: [198,178,78,78], background: [0,0,320,262]
+      build: [36,26,248,249], coat: [42,166,236,107], hat: [51,22,223,135], hair: [42,20,236,133],
+      eyes: [102,104,116,60], mouth: [112,149,96,53], extra: [90,103,140,86],
+      prop: [183,169,116,89], background: [0,0,320,275]
     };
+    const paletteKeys = new Set(["skin", "color", "hairColor", "hatColor", "trim", "gloves", "pants"]);
     const tiles = [];
+    const presetTiles = [];
     let category = 0;
     let design = { ...defaultDesign };
     let imported = null;
@@ -885,6 +970,10 @@
     }
 
     function paintTiles() {
+      for (const {button, preset} of presetTiles) {
+        const selected = Object.keys(defaultDesign).every((key) => key === "background" || design[key] === preset[key]);
+        button.setAttribute("aria-pressed", String(selected));
+      }
       for (const {key, index, button, canvas} of tiles) {
         button.setAttribute("aria-pressed", String(design[key] === index));
         if (!canvas) continue;
@@ -895,14 +984,47 @@
       }
     }
 
+    function modelChooser() {
+      const field = document.createElement("fieldset");
+      const legend = document.createElement("legend");
+      legend.textContent = "Les élèves de South Park";
+      const grid = document.createElement("div");
+      grid.className = "studio-pieces studio-models";
+      field.append(legend, grid);
+      for (const {name: character, design: recipe} of avatarPresets) {
+        const preset = normalizeDesign(recipe);
+        const tile = document.createElement("button");
+        tile.type = "button";
+        const thumbnail = document.createElement("canvas");
+        thumbnail.width = 160;
+        thumbnail.height = 160;
+        thumbnail.setAttribute("aria-hidden", "true");
+        const label = document.createElement("span");
+        label.textContent = character;
+        tile.append(thumbnail, label);
+        drawAvatar(thumbnail, preset, crops.build);
+        tile.addEventListener("click", () => {
+          design = { ...preset, background: design.background };
+          modified = true;
+          message.textContent = "";
+          render();
+        });
+        grid.append(tile);
+        presetTiles.push({button: tile, preset});
+      }
+      return field;
+    }
+
     function showCategory(index) {
       category = index;
       [...categoryBar.children].forEach((tab, i) => tab.setAttribute("aria-pressed", String(i === category)));
       const fragment = document.createDocumentFragment();
       tiles.length = 0;
+      presetTiles.length = 0;
+      if (category === 0) fragment.append(modelChooser());
       for (const key of groups[category][1]) {
         const [title, options] = choices[key];
-        const isPalette = ["skin", "color", "hairColor"].includes(key);
+        const isPalette = paletteKeys.has(key);
         const group = document.createElement("fieldset");
         const legend = document.createElement("legend");
         legend.textContent = title;
@@ -917,7 +1039,9 @@
           button.setAttribute("aria-label", text);
           let canvas = null;
           if (isPalette) {
-            button.style.setProperty("--swatch", value);
+            button.style.setProperty("--swatch", value === "auto"
+              ? "linear-gradient(135deg,#d86f46 0 33%,#f3c04b 33% 66%,#557a6a 66%)"
+              : value === "skin" ? choices.skin[1][design.skin][1] : value);
           } else {
             canvas = document.createElement("canvas");
             canvas.width = 140;
@@ -979,7 +1103,9 @@
       restore.hidden = !profile?.avatar || !(profile.avatarDesign || profile.avatarImport);
       message.textContent = "";
       if (!keepDraft) {
-        design = normalizeDesign(profile?.avatarDesign || { hat: 1, coat: 4, color: 2 });
+        design = normalizeDesign(profile?.avatarDesign || {
+          hat: 1, hatColor: 5, trim: 2, hair: 1, coat: 3, color: 5, gloves: 3, background: 7
+        });
         imported = profile?.avatarImport || null;
         modified = false;
       }
