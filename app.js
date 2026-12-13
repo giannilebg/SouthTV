@@ -8,13 +8,13 @@
   const STATE_KEY = "southtv.watch-state.v1";
 
   const avatarArt = {
-    cartman: "https://static.tvmaze.com/uploads/images/medium_portrait/21/54631.jpg",
-    kenny: "https://static.tvmaze.com/uploads/images/medium_portrait/0/1061.jpg",
-    mackey: "https://static.tvmaze.com/uploads/images/medium_portrait/90/227348.jpg",
-    butters: "https://static.tvmaze.com/uploads/images/medium_portrait/90/227355.jpg",
-    stan: "https://static.tvmaze.com/uploads/images/medium_portrait/402/1006725.jpg",
-    kyle: "https://static.tvmaze.com/uploads/images/medium_portrait/0/1060.jpg",
-    randy: "https://static.tvmaze.com/uploads/images/medium_portrait/402/1006705.jpg",
+    cartman: "assets/portraits/cartman.webp",
+    kenny: "assets/portraits/kenny.webp",
+    mackey: "assets/portraits/mackey.webp",
+    butters: "assets/portraits/butters.webp",
+    stan: "assets/portraits/stan.webp",
+    kyle: "assets/portraits/kyle.webp",
+    randy: "assets/portraits/randy.webp",
   };
 
   const demoEpisodes = [
@@ -266,6 +266,7 @@
     localStorage.setItem(ACTIVE_PROFILE_KEY, profile.id);
     profilesScreen.hidden = true;
     appShell.hidden = false;
+    $("#homeDiscovery").append($("#discoveryShelf"));
     clearTimeout(searchTimer);
     $("#searchInput").value = "";
     $("#favoritesToggle").setAttribute("aria-pressed", "false");
@@ -574,6 +575,7 @@
     stopProfileSound();
     appShell.hidden = true;
     profilesScreen.hidden = false;
+    $("#profileDiscovery").append($("#discoveryShelf"));
     renderProfiles();
     window.scrollTo(0, 0);
     profilesGrid.querySelector("button")?.focus({ preventScroll: true });

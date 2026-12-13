@@ -3,47 +3,74 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#172739" />
+    <meta name="theme-color" content="#171915" />
     <meta name="description" content="Retrouve les épisodes de South Park, choisis ton profil et reprends ta lecture." />
     <title>SouthTV — South Park</title>
     <link rel="stylesheet" href="styles.css?v=mountain" />
     <link rel="stylesheet" href="extras.css?v=town-2" />
+    <link rel="preload" href="assets/barlow-condensed-800.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="station.css?v=1" />
+    <link rel="stylesheet" href="town-atlas.css?v=1" />
+    <link rel="stylesheet" href="avatar-studio.css?v=1" />
+    <link rel="stylesheet" href="town-games.css?v=1" />
   </head>
   <body>
     <section class="profiles-screen" id="profilesScreen" aria-labelledby="profilesHeading">
       <header class="topbar profile-topbar">
-        <span class="brand"><span class="brand-emblem" aria-hidden="true"></span>SouthTV</span>
+        <a class="station-logo" href="#profilesHeading" aria-label="SouthTV, choix du profil">South<span>TV</span></a>
         <nav class="main-nav profile-tools" aria-label="Explorer SouthTV">
-          <button type="button" data-open-town>Carte</button>
+          <button type="button" data-open-town>Plan de la ville</button>
           <button type="button" data-open-avatar>Atelier avatar</button>
         </nav>
       </header>
       <div class="site-width">
-        <div class="profile-banner mountain-scene">
-          <div class="welcome-sign">
+        <div class="broadcast-banner">
+          <div class="broadcast-title">
             <p>Bienvenue à</p>
-            <strong>South Park</strong>
-            <span>Colorado</span>
+            <strong>South <span>Park</span></strong>
+            <div class="broadcast-formats"><span>29 saisons</span><span>Version française</span></div>
           </div>
+          <button class="pilot-frame" data-open-town data-town-place="bus" type="button" aria-label="Explorer l’arrêt de bus du premier épisode sur la carte">
+            <img src="assets/bus-stop.webp" alt="" fetchpriority="high" />
+            <span class="frame-caption"><span><small>S01 · E01</small> L’arrêt de bus</span><b aria-hidden="true">↗</b></span>
+          </button>
         </div>
         <div class="profile-heading">
           <div>
             <h1 id="profilesHeading">Qui regarde&nbsp;?</h1>
-            <p>Choisis ton personnage pour retrouver tes épisodes.</p>
             <p id="pendingTownEpisode" role="status" hidden></p>
           </div>
           <button class="outline-button" id="addProfileButton" type="button">＋ Ajouter un profil</button>
         </div>
         <div class="profiles-grid" id="profilesGrid"></div>
+        <div id="profileDiscovery">
+          <section class="discovery-shelf" id="discoveryShelf" aria-labelledby="discoveryHeading">
+            <div class="discovery-heading">
+              <h2 id="discoveryHeading">Secrets de la ville</h2>
+              <button type="button" data-open-town>Ouvrir la carte <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="discovery-grid">
+              <button class="discovery-card" data-open-town data-town-place="doorbell" type="button">
+                <img src="assets/doorstep.webp" alt="" loading="lazy" />
+                <span><small>S03 · E07</small><strong>La sonnette de Cartman</strong></span><i aria-hidden="true">↗</i>
+              </button>
+              <button class="discovery-card" data-open-town data-town-place="gnomes" type="button">
+                <img src="assets/gnomes.webp" alt="" loading="lazy" />
+                <span><small>S02 · E17</small><strong>Le plan des gnomes</strong></span><i aria-hidden="true">↗</i>
+              </button>
+              <button class="discovery-card" data-open-town data-town-place="signal" type="button">
+                <img src="assets/visitors.webp" alt="" loading="lazy" />
+                <span><small>S01 · E01</small><strong>Le signal des visiteurs</strong></span><i aria-hidden="true">↗</i>
+              </button>
+            </div>
+          </section>
+        </div>
       </div>
     </section>
 
     <div class="app-shell" id="appShell" hidden>
       <header class="topbar">
-        <a class="brand" href="#home" aria-label="SouthTV, accueil">
-          <span class="brand-emblem" aria-hidden="true"></span>
-          <span>SouthTV</span>
-        </a>
+        <a class="station-logo" href="#home" aria-label="SouthTV, accueil">South<span>TV</span></a>
         <nav class="main-nav" aria-label="Navigation principale">
           <a href="#home">Accueil</a>
           <a href="#episodes">Saisons</a>
@@ -117,10 +144,11 @@
           </div>
         </section>
 
+        <div id="homeDiscovery"></div>
       </main>
 
       <footer class="site-footer site-width">
-        <span class="brand"><span class="brand-emblem" aria-hidden="true"></span>SouthTV</span>
+        <span class="station-logo">South<span>TV</span></span>
         <a href="https://southtv.fr/" target="_blank" rel="noreferrer">southtv.fr ↗</a>
       </footer>
     </div>
@@ -160,54 +188,58 @@
     </dialog>
 
     <dialog class="extras-dialog town-dialog" id="townDialog" aria-labelledby="townTitle">
-      <header class="extras-header">
-        <div>
-          <p class="eyebrow">Colorado</p>
-          <h2 id="townTitle">Carte de South Park</h2>
+      <header class="extras-header atlas-mast">
+        <div class="atlas-mast-title">
+          <span class="atlas-compass" aria-hidden="true">✷</span>
+          <div><p>Plan des épisodes</p><h2 id="townTitle">South Park</h2></div>
         </div>
-        <button class="icon-button" type="button" data-close-extra aria-label="Fermer la carte">×</button>
+        <button class="icon-button" type="button" data-close-extra aria-label="Fermer la carte" autofocus>×</button>
       </header>
-      <div class="town-reference">
-        <span>Le Bâton de la Vérité</span>
-        <a class="secondary-button" href="https://mapgenie.io/south-park-the-stick-of-truth/maps/south-park" target="_blank" rel="noopener noreferrer">Carte du jeu sur MapGenie ↗</a>
-      </div>
-      <div class="town-toolbar">
-        <p>Visite les lieux et inspecte la carte pour trouver les objets cachés.</p>
-        <strong class="town-stamp" id="townProgress" aria-live="polite"></strong>
-      </div>
-      <div class="town-view" tabindex="0" aria-label="Carte illustrée. Fais défiler pour voir toute la ville." id="townViewport">
-        <div class="town-map">
-          <canvas id="townCanvas" width="1000" height="552" aria-hidden="true"></canvas>
-          <div class="town-markers" id="townMarkers" role="group" aria-label="Points sur la carte"></div>
+      <div class="atlas-body">
+        <div class="atlas-main">
+          <div class="atlas-toolbar">
+            <label for="townLandmarks">Aller à</label>
+            <select id="townLandmarks"></select>
+            <div class="atlas-zoom" role="group" aria-label="Zoom de la carte">
+              <button id="townZoomOut" type="button" aria-label="Dézoomer">−</button>
+              <output id="townScale" aria-live="polite"></output>
+              <button id="townZoomIn" type="button" aria-label="Zoomer">+</button>
+            </div>
+          </div>
+          <div class="town-view" tabindex="0" aria-label="Plan de la ville. Déplace la carte pour explorer les lieux." id="townViewport">
+            <div class="town-map">
+              <canvas id="townCanvas" width="1600" height="883" aria-hidden="true"></canvas>
+              <div class="town-markers" id="townMarkers" role="group" aria-label="Lieux et indices"></div>
+            </div>
+          </div>
+          <div class="atlas-legend">
+            <span><b aria-hidden="true">1</b> Lieu associé à un épisode</span>
+            <button type="button" id="townHint">⌖ &nbsp; Chercher un indice</button>
+          </div>
+          <p class="town-hint" id="townHintText" role="status" hidden></p>
         </div>
-      </div>
-      <div class="town-controls">
-        <div class="town-landmarks" id="townLandmarks" aria-label="Accès rapide aux lieux"></div>
-        <button class="outline-button" type="button" id="townHint">Un indice</button>
-      </div>
-      <p class="town-hint" id="townHintText" role="status" hidden></p>
-      <section class="town-detail" aria-labelledby="townDetailTitle">
-        <div>
-          <p class="eyebrow" id="townDetailType">Explorer</p>
-          <h3 id="townDetailTitle" tabindex="-1">Bienvenue en ville</h3>
-          <p id="townDetailCopy">Choisis un lieu sur la carte ou dans la liste.</p>
-        </div>
-        <div class="town-reward">
+        <section class="town-detail" aria-labelledby="townDetailTitle">
+          <div class="atlas-location">
+            <p class="eyebrow" id="townDetailType">Lieu</p>
+            <h3 id="townDetailTitle" tabindex="-1">Arrêt de bus</h3>
+            <p id="townDetailCopy"></p>
+          </div>
           <button class="secondary-button" id="townAction" type="button" hidden></button>
           <article class="town-episode-card" id="townEpisodeCard" hidden>
-            <img id="townEpisodePoster" alt="" />
-            <div>
-              <span id="townEpisodeCode"></span>
-              <strong id="townEpisodeName"></strong>
-              <button class="primary-button" id="townWatch" type="button" hidden>▶ Voir l’épisode</button>
-            </div>
+            <div class="atlas-still"><img id="townEpisodePoster" alt="" /><span id="townEpisodeCode"></span></div>
+            <strong id="townEpisodeName"></strong>
+            <button class="primary-button" id="townWatch" type="button" hidden>▶ &nbsp; Voir l’épisode</button>
           </article>
-        </div>
-      </section>
-      <details class="town-collection">
-        <summary>Objets découverts</summary>
-        <ul id="townCollection"></ul>
-      </details>
+          <button class="atlas-back" id="townBackToMap" type="button">↑ Revenir à la carte</button>
+        </section>
+      </div>
+      <footer class="atlas-foot">
+        <details class="town-collection">
+          <summary>Carnet de trouvailles <span id="townProgress" aria-live="polite"></span></summary>
+          <ul id="townCollection"></ul>
+        </details>
+        <a href="https://mapgenie.io/south-park-the-stick-of-truth/maps/south-park" target="_blank" rel="noopener noreferrer">Plan du Bâton de la Vérité sur MapGenie ↗</a>
+      </footer>
     </dialog>
 
     <dialog class="extras-dialog cartman-dialog" id="cartmanDialog" aria-labelledby="cartmanTitle">
@@ -219,50 +251,61 @@
     </dialog>
 
     <dialog class="extras-dialog avatar-dialog" id="avatarDialog" aria-labelledby="avatarTitle">
-      <header class="extras-header">
-        <h2 id="avatarTitle">Atelier avatar</h2>
+      <header class="extras-header studio-header">
+        <div class="studio-lettermark" aria-hidden="true">SP</div>
+        <div>
+          <p>South Park Elementary</p>
+          <h2 id="avatarTitle">Photo de classe</h2>
+        </div>
         <button class="icon-button" type="button" data-close-extra aria-label="Fermer l’atelier">×</button>
       </header>
-      <div class="avatar-source">
-        <div>
-          <strong>Avatar SP-Studio</strong>
-          <p>Crée ton personnage dans SP-Studio, télécharge son PNG, puis importe ce fichier ici.</p>
-        </div>
-        <a class="outline-button" href="https://www.sp-studio.de/" target="_blank" rel="noopener noreferrer">Ouvrir SP-Studio ↗</a>
-        <label class="secondary-button avatar-upload" for="avatarImport">Importer le PNG</label>
-        <input id="avatarImport" class="visually-hidden-extra" type="file" accept="image/png,image/jpeg,image/webp" />
-      </div>
       <form class="avatar-workbench" id="avatarForm">
         <div class="avatar-preview">
-          <canvas id="avatarPreview" width="320" height="320" role="img" aria-label="Aperçu de ton avatar"></canvas>
+          <figure class="studio-print">
+            <canvas id="avatarPreview" width="640" height="640" role="img" aria-label="Aperçu de ton avatar"></canvas>
+            <figcaption id="avatarCaption">Ton personnage</figcaption>
+          </figure>
           <div class="avatar-preview-actions">
-            <button type="button" class="outline-button" id="avatarShuffle">Au hasard</button>
-            <button type="button" class="secondary-button" id="avatarDownload">Télécharger PNG</button>
+            <button type="button" id="avatarShuffle"><span aria-hidden="true">⤨</span> Au hasard</button>
+            <button type="button" id="avatarDownload"><span aria-hidden="true">↓</span> Exporter en PNG</button>
           </div>
         </div>
         <div class="avatar-editor">
           <div class="avatar-imported" id="avatarImported" hidden>
-            <p>Portrait importé. Enregistre-le sur le profil de ton choix.</p>
+            <p>Ta photo importée</p>
             <button type="button" class="outline-button" id="avatarUseDrawing">Revenir au dessin</button>
           </div>
-          <div class="avatar-fields" id="avatarFields"></div>
+          <div id="avatarFields">
+            <div class="studio-tabs" role="group" aria-label="Catégories de pièces" id="avatarCategories"></div>
+            <div class="studio-tray" id="avatarTray"></div>
+          </div>
           <div class="avatar-save">
-            <label for="avatarTarget">Enregistrer sur</label>
-            <select id="avatarTarget" name="profile"></select>
-            <label id="avatarNameLabel" for="avatarName" hidden>Nom du nouveau profil</label>
-            <input id="avatarName" name="profileName" maxlength="18" placeholder="Ton nom" hidden />
+            <div class="studio-save-fields">
+              <div><label for="avatarTarget">Profil</label><select id="avatarTarget" name="profile"></select></div>
+              <div id="avatarNameLabel"><label for="avatarName">Nom du nouveau profil</label><input id="avatarName" name="profileName" maxlength="18" placeholder="Ton nom" /></div>
+            </div>
             <div class="avatar-save-actions">
               <button type="submit" class="primary-button">Enregistrer l’avatar</button>
               <button type="button" class="avatar-reset" id="avatarRestore" hidden>Rétablir le portrait d’origine</button>
             </div>
             <p id="avatarMessage" class="avatar-message" role="status"></p>
           </div>
+          <details class="studio-import">
+            <summary>Utiliser mon portrait SP-Studio</summary>
+            <div class="avatar-source">
+              <p>Enregistre ton personnage dans SP-Studio, puis importe son image ici.</p>
+              <a class="outline-button" href="https://www.sp-studio.de/" target="_blank" rel="noopener noreferrer">Ouvrir SP-Studio ↗</a>
+              <label class="secondary-button avatar-upload" for="avatarImport">Importer une image</label>
+              <input id="avatarImport" class="visually-hidden-extra" type="file" accept="image/png,image/jpeg,image/webp" />
+            </div>
+          </details>
         </div>
       </form>
     </dialog>
 
-    <script src="extras.js?v=town-2"></script>
-    <script src="app.js?v=town-2"></script>
+    <script src="town-games.js?v=1"></script>
+    <script src="extras.js?v=atlas-3"></script>
+    <script src="app.js?v=atlas-3"></script>
   </body>
 </html>
 

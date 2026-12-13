@@ -37,16 +37,17 @@
   ];
 
   const choices = {
-    background: ["Décor", [["Rue enneigée", "snow"], ["Nuit au Colorado", "night"], ["Fond rose", "pink"], ["Fond menthe", "mint"], ["Fond jaune", "yellow"]]],
+    background: ["Décor", [["Montagnes", "snow"], ["Nuit étoilée", "night"], ["Rose", "pink"], ["Menthe", "mint"], ["Tournesol", "yellow"], ["Casiers", "lockers"], ["Gymnase", "gym"]]],
     skin: ["Carnation", [["Beige clair", "#ffdcc1"], ["Beige doré", "#edbc8e"], ["Miel", "#c98c5f"], ["Brun", "#a7654a"], ["Brun foncé", "#724934"]]],
     hair: ["Coiffure", [["Mèche", "quiff"], ["Boucles", "curls"], ["Carré", "bob"], ["Pointes", "spikes"], ["Rasée", "none"]]],
     hairColor: ["Couleur des cheveux", [["Châtain", "#593424"], ["Noir", "#263041"], ["Blond", "#efbd58"], ["Roux", "#ae5533"], ["Prune", "#64356e"]]],
-    hat: ["Couvre-chef", [["Aucun", "none"], ["Bonnet", "beanie"], ["Capuche", "hood"], ["Casquette", "cap"], ["Chapka", "earflaps"]]],
+    hat: ["Couvre-chef", [["Aucun", "none"], ["Bonnet", "beanie"], ["Capuche", "hood"], ["Casquette", "cap"], ["Chapka", "earflaps"], ["Couronne", "crown"]]],
     eyes: ["Yeux", [["Classiques", "classic"], ["Surpris", "wide"], ["Malicieux", "sly"], ["Fermés", "closed"]]],
     mouth: ["Expression", [["Sourire", "smile"], ["Neutre", "neutral"], ["Surpris", "surprised"], ["Boudeur", "grumpy"]]],
-    coat: ["Tenue", [["Manteau", "coat"], ["Parka", "parka"], ["Sweat", "sweater"], ["Écharpe", "scarf"]]],
+    coat: ["Tenue", [["Manteau", "coat"], ["Parka", "parka"], ["Pull rayé", "sweater"], ["Écharpe", "scarf"], ["Blouson", "varsity"], ["Salopette", "overalls"]]],
     color: ["Couleur de la tenue", [["Rouge", "#c74339"], ["Orange", "#e98730"], ["Bleu", "#4875ae"], ["Vert", "#54946b"], ["Violet", "#895099"], ["Turquoise", "#2f9295"]]],
     extra: ["Accessoire", [["Aucun", "none"], ["Lunettes", "glasses"], ["Taches de rousseur", "freckles"], ["Moustache", "mustache"], ["Pansement", "patch"], ["Cache-œil", "eyepatch"]]],
+    prop: ["À la main", [["Rien", "none"], ["Talkie-walkie", "radio"], ["Lait chocolaté", "milk"], ["Ballon", "ball"], ["Drapeau", "flag"], ["Baguette", "wand"]]],
   };
   const defaultDesign = Object.fromEntries(Object.keys(choices).map((key) => [key, 0]));
   const avatarCache = new Map();
@@ -87,214 +88,470 @@
     polygon(ctx, "#e5f1ee", [x, y - size], [x + size * .15, y - size * .75], [x - size * .13, y - size * .78]);
   }
 
-  function house(ctx, x, y, w, h, color, roof, kind = "roof") {
-    ellipse(ctx, "#abc6cc", x + w * .5, y + h, w * .64, h * .12);
-    rect(ctx, color, x, y + h * .27, w, h * .73);
-    rect(ctx, "#5d7281", x + w * .44, y + h * .61, w * .15, h * .39);
-    for (const windowX of [.13, .69]) {
-      rect(ctx, "#f5dfa4", x + w * windowX, y + h * .49, w * .18, h * .25);
-      rect(ctx, "#879d9c", x + w * (windowX + .078), y + h * .49, w * .018, h * .25);
-    }
-    if (kind === "roof") {
-      polygon(ctx, roof, [x - 8, y + h * .33], [x + w * .5, y - 4], [x + w + 8, y + h * .33]);
-      polygon(ctx, "#f7fbf6", [x - 9, y + h * .3], [x + w * .5, y - 7], [x + w + 9, y + h * .3],
-        [x + w * .77, y + h * .21], [x + w * .54, y + h * .06], [x + w * .3, y + h * .2]);
-    } else {
-      rect(ctx, roof, x - 5, y + h * .21, w + 10, h * .24);
-      rect(ctx, "#f6fbf3", x - 5, y + h * .2, w + 10, h * .08);
-    }
-    polygon(ctx, "#e3eeee", [x - 6, y + h], [x + w * .3, y + h - 4], [x + w * .72, y + h + 2], [x + w + 8, y + h - 2], [x + w, y + h + 6], [x, y + h + 6]);
-  }
-
   function drawTown(ctx) {
-    rect(ctx, "#b2dde6", 0, 0, 1000, 552);
-    ellipse(ctx, "#fff2cf", 846, 61, 43, 43);
-    polygon(ctx, "#a2b9cb", [0, 131], [117, 48], [177, 82], [252, 22], [351, 117], [457, 52], [499, 88],
-      [649, 37], [711, 93], [788, 41], [907, 125], [1000, 59], [1000, 214], [0, 214]);
-    polygon(ctx, "#dce9ec", [32, 113], [117, 48], [177, 82], [252, 22], [316, 82], [265, 55], [244, 67],
-      [230, 57], [178, 101], [116, 68], [85, 99]);
-    polygon(ctx, "#e5f2f1", [554, 72], [649, 37], [711, 93], [788, 41], [858, 92], [795, 62], [778, 74],
-      [763, 70], [723, 111], [679, 73], [644, 54]);
-    polygon(ctx, "#91b8bd", [0, 154], [128, 117], [210, 135], [336, 125], [493, 144], [573, 110],
-      [694, 146], [825, 116], [1000, 128], [1000, 225], [0, 225]);
-    polygon(ctx, "#edf5f2", [0, 179], [131, 146], [264, 176], [387, 145], [558, 174], [696, 149],
-      [803, 158], [1000, 130], [1000, 552], [0, 552]);
-    polygon(ctx, "#d9e8e7", [0, 433], [93, 419], [202, 454], [359, 419], [488, 441], [610, 415], [773, 434], [1000, 387], [1000, 552], [0, 552]);
-    [[33,179,45],[55,169,32],[172,163,36],[201,181,54],[259,176,35],[517,168,45],[555,183,60],
-      [595,178,38],[747,174,52],[778,171,37],[940,147,36],[973,168,58],[992,161,39],
-      [32,404,58],[51,414,33],[582,429,48],[608,419,41],[956,486,65],[990,479,43]]
-      .forEach(([x,y,size]) => tree(ctx,x,y,size));
+    const ink = "#2b3935";
+    const snow = "#fff4d8";
+    const green = "#346552";
+    const tile = "#b24a3b";
+    const gold = "#ebb24c";
+    const sky = "#90bdad";
+    ctx.save();
+    ctx.setTransform(ctx.canvas.width / 1000, 0, 0, ctx.canvas.height / 552, 0, 0);
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
 
-    polygon(ctx, "#cedadf", [0, 241], [132, 229], [300, 240], [515, 241], [726, 231], [1000, 215],
-      [1000, 295], [724, 301], [518, 311], [302, 307], [131, 298], [0, 308]);
-    polygon(ctx, "#687e8b", [0, 249], [132, 236], [300, 248], [515, 249], [725, 238], [1000, 224],
-      [1000, 284], [727, 291], [519, 301], [302, 297], [132, 289], [0, 299]);
-    polygon(ctx, "#677e8b", [591, 272], [638, 270], [828, 370], [1000, 386], [1000, 428], [815, 412], [761, 389]);
-    for (let x = 14; x < 980; x += 54) {
-      rect(ctx, "#f3d880", x, 274 - Math.round(x / 54), 25, 3);
+    function shape(d, fill, stroke = null, width = 1.4) {
+      const path = new Path2D(d);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(path); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(path); }
     }
-    polygon(ctx, "#a9c5cb", [102, 207], [158, 200], [190, 208], [182, 221], [92, 224]);
-    rect(ctx, "#3b5967", 108, 169, 5, 49);
-    rect(ctx, "#3b5967", 153, 170, 5, 48);
-    polygon(ctx, "#477482", [101, 173], [107, 159], [154, 156], [165, 171]);
-    rect(ctx, "#997855", 114, 198, 36, 5);
-    rect(ctx, "#ad543e", 171, 178, 5, 40);
-    rect(ctx, "#eebd4c", 164, 173, 21, 12);
 
-    house(ctx, 310, 135, 142, 81, "#b96e5c", "#763e35", "flat");
-    rect(ctx, "#e9c868", 361, 156, 43, 12);
-    house(ctx, 618, 138, 106, 79, "#d7a862", "#884943");
-    house(ctx, 205, 87, 67, 55, "#799caa", "#635169");
-    house(ctx, 482, 133, 87, 67, "#a9ae74", "#667a5b");
-    house(ctx, 818, 151, 110, 67, "#8eacbf", "#587486", "flat");
-    ellipse(ctx, "#597d99", 873, 163, 46, 37);
-    polygon(ctx, "#e3eeee", [830, 155], [846, 134], [873, 126], [902, 134], [918, 151], [889, 140], [861, 139]);
-
-    house(ctx, 80, 321, 99, 73, "#76997a", "#34564e", "flat");
-    for (let x = 81; x < 172; x += 13) rect(ctx, x % 2 ? "#f5ede2" : "#b74b4b", x, 350, 8, 8);
-    house(ctx, 246, 317, 103, 73, "#cd8057", "#934544", "flat");
-    rect(ctx, "#f3d57d", 274, 340, 46, 9);
-    house(ctx, 451, 320, 99, 75, "#e08368", "#b25349", "flat");
-    rect(ctx, "#e9b46b", 523, 292, 27, 86);
-    polygon(ctx, "#a84d4f", [520, 301], [536, 278], [553, 301]);
-    house(ctx, 605, 311, 100, 61, "#b5b79e", "#6a8495");
-    for (let x = 618; x < 691; x += 16) rect(ctx, "#eef0db", x, 342, 4, 25);
-    house(ctx, 388, 446, 90, 62, "#81a7a5", "#5b687c", "flat");
-    house(ctx, 838, 322, 106, 65, "#ad594b", "#714238");
-    rect(ctx, "#e4caa2", 876, 351, 25, 5);
-    for (let x = 833; x < 944; x += 19) rect(ctx, "#a78a6f", x, 407, 4, 17);
-    rect(ctx, "#a78a6f", 831, 411, 113, 3);
-
-    ellipse(ctx, "#adcdd0", 716, 469, 99, 45, -.1);
-    ellipse(ctx, "#8dbbc7", 720, 467, 83, 33, -.1);
-    polygon(ctx, "#c2dae0", [646, 467], [682, 453], [721, 455], [736, 446], [800, 454], [813, 467], [770, 462], [716, 472]);
-    polygon(ctx, "#8c9f81", [15, 454], [112, 440], [201, 467], [173, 524], [62, 543]);
-    polygon(ctx, "#b99373", [80, 498], [110, 467], [145, 486], [115, 519]);
-    polygon(ctx, "#eee1b0", [77, 498], [111, 465], [148, 486], [114, 521], [110, 518], [141, 487], [111, 472], [84, 498], [113, 516]);
-    [[248,506,46],[284,492,38],[325,520,59],[556,514,59],[593,518,45],[882,519,52]].forEach(([x,y,size]) => tree(ctx,x,y,size));
-    for (const [x, y] of [[219,215],[232,218],[246,222],[575,231],[585,225],[595,219],[410,371],[424,375],[438,377],[789,475],[806,482]]) {
-      ellipse(ctx, "#c9dade", x, y, 4, 2, -.25);
+    function label(value, x, y, size, color = ink, angle = 0, align = "center") {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.textAlign = align;
+      ctx.fillStyle = color;
+      ctx.font = "900 " + size + "px 'Arial Narrow', Arial, sans-serif";
+      ctx.fillText(value, 0, 0);
+      ctx.restore();
     }
+
+    function at(x, y, scale, draw) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      draw();
+      ctx.restore();
+    }
+
+    function fir(x, y, size, tone = green) {
+      at(x, y, size, () => {
+        shape("M-2 0 L6 -2 L13 1 L0 4Z", "#bbccba");
+        rect(ctx, "#654d39", -1.6, -6, 3.2, 8);
+        shape("M0 -32 L8 -19 L5 -20 L13 -7 L8 -8 L15 -2 L0 0 L-13 -2 L-9 -9 L-12 -8 L-5 -19 L-8 -18Z", tone);
+        shape("M0 -32 L7 -21 L3 -23 L1 -22 L-1 -26 L-5 -22Z M-8 -12 L-4 -14 L-2 -12 L1 -13 L-2 -10 L-9 -8Z", snow);
+      });
+    }
+
+    function road(path, width) {
+      shape(path, null, "#8b9b89", width + 5);
+      shape(path, null, "#d5c4a0", width + 2);
+      shape(path, null, "#718478", width);
+      ctx.setLineDash([12, 12]);
+      shape(path, null, "#ecddb0", 1.8);
+      ctx.setLineDash([]);
+    }
+
+    function windows(x, y, count, panes = "#d4e4cb", span = 15) {
+      for (let i = 0; i < count; i++) {
+        const left = x + i * span;
+        rect(ctx, ink, left, y, 10, 11);
+        rect(ctx, panes, left + 1.5, y + 1.5, 7, 7);
+        rect(ctx, "#8d9f90", left + 4.7, y + 1.5, 1, 7);
+        rect(ctx, snow, left - 1, y + 10, 12, 1.8);
+      }
+    }
+
+    function sign(title, left, top, width, color = snow, lettering = ink) {
+      rect(ctx, ink, left, top, width, 11);
+      rect(ctx, color, left + 1, top + 1, width - 2, 8.5);
+      label(title, left + width / 2, top + 7.7, Math.min(7.5, width / (title.length * .62)), lettering);
+    }
+
+    function home(body, roof, garage, trim) {
+      shape("M-51 -6 L28 -11 L63 -3 L51 3 L-42 6Z", "#bbc6ad");
+      shape("M-36 -37 L14 -37 L14 -2 L-36 0Z", body, ink);
+      shape("M14 -37 L32 -46 L32 -9 L14 -2Z", trim, ink);
+      shape("M-45 -35 L-16 -57 L22 -37 L15 -32 L-15 -46 L-38 -31Z", roof, ink);
+      shape("M-16 -57 L6 -63 L40 -45 L22 -37Z", roof, ink);
+      shape("M-44 -37 L-17 -59 L5 -65 L42 -47 L34 -46 L8 -58 L-14 -53 L-36 -37Z", snow);
+      rect(ctx, "#a85c45", -5, -63, 6, 12);
+      rect(ctx, snow, -7, -65, 10, 3);
+      windows(-30, -27, 1);
+      windows(-1, -28, 1);
+      rect(ctx, ink, -17, -19, 10, 18);
+      rect(ctx, roof, -15.5, -17, 7, 16);
+      rect(ctx, gold, -10.6, -10, 1.1, 1.5);
+      if (garage) {
+        shape("M21 -22 L50 -22 L50 -2 L21 -1Z", body, ink);
+        shape("M17 -22 L31 -33 L55 -27 L53 -21Z", roof, ink);
+        shape("M17 -23 L30 -35 L56 -28 L52 -26 L31 -31 L22 -23Z", snow);
+        rect(ctx, "#d8d1b3", 25, -17, 21, 14);
+        for (const y of [-14,-11,-8]) rect(ctx, "#adac92", 26, y, 19, .8);
+      }
+    }
+
+    rect(ctx, sky, 0, 0, 1000, 552);
+    ellipse(ctx, "#f7e5b3", 786, 32, 23, 23);
+    const mountain = "M-12 73 L56 21 L77 41 L124 2 L171 57 L202 34 L246 67 L310 8 L352 55 L393 15 L439 62 L497 24 L531 55 L598 1 L654 57 L705 20 L740 48 L791 3 L852 50 L899 14 L959 61 L998 21 L1012 34 L1012 127 L-12 127Z";
+    shape(mountain, "#668778");
+    shape("M16 53 L56 21 L77 41 L124 2 L155 39 L132 22 L124 26 L116 19 L80 51 L59 34 L49 39 L47 36Z M270 47 L310 8 L344 46 L318 28 L311 32 L305 24Z M353 54 L393 15 L429 51 L401 32 L394 38 L390 30Z M549 45 L598 1 L642 45 L607 18 L600 25 L593 16Z M754 37 L791 3 L836 39 L801 19 L791 25 L785 17Z M862 43 L899 14 L941 47 L901 27 L894 31 L889 27Z", snow);
+    shape("M0 81 Q107 52 165 79 T330 81 Q465 42 580 77 Q691 99 783 62 Q865 53 1000 67 L1000 130 L0 140Z", "#9cad90");
+    for (let i = 0; i < 111; i++) {
+      const x = i * 9.4;
+      fir(x, 101 + 7 * Math.sin(i / 6), .38 + (i * 13 % 15) / 70, "#527765");
+    }
+    shape("M0 112 Q65 83 145 102 T320 106 Q420 89 498 108 T704 108 Q816 78 892 94 T1000 84 L1000 552 L0 552Z", "#e4e6c9");
+    shape("M0 153 Q99 117 181 139 T408 137 Q522 114 642 147 T849 127 Q924 108 1000 116 L1000 234 Q872 216 781 232 T540 221 Q284 195 0 241Z", "#efebd1");
+    shape("M0 306 Q122 269 271 289 T539 292 Q680 268 807 287 T1000 275 L1000 393 Q816 433 667 398 T398 408 Q203 385 0 414Z", "#f3ecd1");
+    shape("M0 460 Q107 417 185 447 T401 442 Q542 418 664 447 T832 449 Q934 436 1000 415 L1000 552 L0 552Z", "#d4dec3");
+    // Field contours and paths retain a paper-map feel as the viewer zooms in.
+    for (const d of [
+      "M0 146 Q117 115 189 132 T304 133", "M0 150 Q102 122 182 136", "M727 126 Q851 83 1000 105",
+      "M0 333 Q71 299 135 298", "M4 341 Q83 303 112 308", "M752 315 Q846 276 986 299", "M784 318 Q860 286 999 306",
+      "M211 471 Q268 437 331 449 T432 452", "M222 480 Q294 449 355 459", "M856 489 Q926 461 1000 458", "M866 498 Q934 471 1000 467"
+    ]) shape(d, null, "#c2cfb4", 1.1);
+    const rows = [
+      [18,157,.9],[42,151,.73],[63,156,1.05],[169,125,.78],[191,121,.68],[290,121,.8],[308,123,.62],
+      [574,151,.83],[602,144,.93],[740,150,.8],[768,151,.95],[790,141,.62],[958,127,.77],[979,139,.97],
+      [16,246,.83],[46,234,.6],[270,209,.95],[291,202,.65],[566,218,.7],[781,217,.78],[956,205,.7],[978,211,.84],
+      [35,385,1.1],[55,395,.76],[197,371,.69],[206,359,.88],[362,391,.73],[378,377,.64],[560,369,.73],[772,369,.85],[985,367,1.02],
+      [236,492,1],[259,496,.8],[277,485,.65],[285,512,1.02],[305,516,.8],[338,522,.8],[559,489,.9],[582,498,.8],[600,485,.75],
+      [845,510,.8],[863,516,1],[886,518,.73],[920,487,.95],[944,484,.72],[975,496,1.05]
+    ];
+    for (const [x,y,size] of rows) fir(x,y,size);
+    shape("M812 551 Q851 527 818 509 T788 475 Q799 454 765 449", null, "#8eb7ab", 12);
+    shape("M812 551 Q851 527 818 509 T788 475 Q799 454 765 449", null, "#c3d8c6", 3);
+    road("M-20 274 Q119 243 234 258 T440 263 Q571 246 712 261 T1020 230", 24);
+    road("M-20 438 Q154 396 298 414 T535 418 Q707 392 840 414 T1020 382", 17);
+    road("M223 115 Q190 164 207 199 T224 254 Q258 289 228 332 T212 414 Q226 440 192 473 T168 561", 10);
+    road("M735 112 Q748 158 755 187 T745 260 Q704 299 728 341 T756 411", 10);
+    label("PARK AVENUE", 418, 266, 7.5, "#f9edc9", -.026);
+    label("MAIN STREET", 373, 421, 7.5, "#f9edc9", .032);
+    for (let i = 0; i < 6; i++) {
+      rect(ctx, "#f0edd4", 251, 245 + i * 4.6, 8, 2.5);
+      rect(ctx, "#f0edd4", 711, 248 + i * 4.6, 8, 2.5);
+    }
+
+    at(117, 207, .95, () => {
+      shape("M-39 0 Q0 -8 48 -2 L46 2 L-40 5Z", "#b8c2ad");
+      rect(ctx, "#7b623e", -23, -35, 4, 36);
+      rect(ctx, "#7b623e", 27, -35, 4, 36);
+      shape("M-29 -48 L36 -48 L35 -29 L-29 -28Z", "#854835", ink);
+      label("SOUTH PARK", 3, -36, 8.3, "#ffdf80");
+      for (const [i,coat,hat] of [[0,"#915238","#466b92"],[1,"#e78631","#438552"],[2,"#b64f43","#4a9eae"],[3,"#d47a31","#da8031"]]) {
+        const x = -17 + i * 13;
+        ellipse(ctx, ink, x, .5, 6, 2.4);
+        shape("M" + (x-4) + " -9 l8 0 2 9 -12 0Z", coat, ink, .6);
+        ellipse(ctx, coat, x, -12, 6.3, 6);
+        ellipse(ctx, "#e5ba8e", x, -12, 4.5, 4);
+        shape("M" + (x-6) + " -13 q0 -11 12 -2 l0 1Z", hat);
+      }
+      rect(ctx, ink, 42, -41, 2, 40);
+      shape("M43 -49 l8 7 -8 7 -8 -7Z", gold, ink);
+    });
+    at(244, 128, .73, () => home("#9aa58d", "#774c43", true, "#757d6a"));
+    at(518, 185, .91, () => home("#b5b283", "#78694c", true, "#98956b"));
+    at(667, 200, 1.02, () => home("#7ab4ad", "#a14c3f", true, "#579589"));
+    at(375, 196, 1, () => {
+      shape("M-69 1 L50 -7 L79 -1 L60 3 L-60 6Z", "#adbea8");
+      shape("M-63 -35 L60 -35 L60 -2 L-63 0Z", "#b46850", ink);
+      shape("M60 -35 L69 -41 L69 -9 L60 -2Z", "#90533f", ink);
+      shape("M-67 -36 L-58 -43 L70 -43 L63 -34Z", snow, ink);
+      windows(-55,-26,3); windows(15,-26,3);
+      rect(ctx, ink, -12, -32, 23, 31); rect(ctx,"#609187",-10,-25,19,23);
+      rect(ctx, ink, -1.4,-24,1.5,22);
+      sign("SOUTH PARK ELEMENTARY", -51,-46,103, "#eaca79");
+      rect(ctx, ink, -60,-70,1.4,29);
+      shape("M-59 -70 q7 -3 13 0 t9 0 v8 q-5 2 -12 -1 t-10 0Z", tile);
+    });
+    at(869, 200, 1, () => {
+      shape("M-42 -23 L41 -23 L41 -2 L-42 -2Z","#b6ba98",ink);
+      shape("M-36 -25 A37 34 0 0 1 36 -25Z","#718f86",ink);
+      shape("M-19 -25 Q-17 -54 0 -59 Q14 -55 18 -25 M-33 -34 Q-4 -43 34 -34",null,"#cad3b6",1.3);
+      rect(ctx,ink,-10,-15,21,13); sign("PLANETARIUM",-32,-26,64);
+      shape("M12 -51 l22 -19 5 5 -23 18Z","#516761",ink);
+    });
+    at(130,382,.97,() => {
+      shape("M-45 -41h83v38h-83Z", "#9d7654", ink);
+      shape("M38 -41 l10 -5 v36 l-10 7Z","#75583e",ink);
+      shape("M-48 -42 l11 -8 h85 l-10 9Z",snow,ink);
+      rect(ctx,green,-41,-21,74,16); windows(-34,-18,2); windows(11,-18,1);
+      sign("TWEEK BROS.",-43,-42,78, "#44715d",snow);
+      shape("M-43 -27h78 l5 8h-87Z",snow,ink);
+      for(let x=-38;x<35;x+=14) shape("M"+x+" -27 h6 l3 8 h-8Z",green);
+      shape("M16 -50 l-2 -11 h16 l-2 11Z",snow,ink);
+      shape("M30 -60 q9 0 3 6 l-4 1",null,ink,1.6);
+    });
+    at(301,376,1,() => {
+      shape("M-44 -36h81v33h-81Z","#cf9e68",ink);
+      shape("M-52 -34 Q-40 -35 -38 -48 L30 -48 Q33 -38 47 -36 L42 -31H-45Z",tile,ink);
+      shape("M-42 -44 l5 -7 h66 l7 7 -10 -3 h-59Z",snow);
+      sign("CITY WOK",-31,-37,58, "#f1cf77","#742e27");
+      windows(-33,-21,2); rect(ctx,ink,10,-22,14,18);
+      for (const x of [-43,37]) {rect(ctx,ink,x,-31,1,5);ellipse(ctx,tile,x,-22,4.4,5.3);rect(ctx,gold,x-1,-18,2,4);}
+      shape("M-10 -52 l-13 -17 M-6 -52 l-5 -20",null,"#986646",2);
+      shape("M-27 -57 h30 q-2 12 -14 12 t-16 -12Z",snow,ink);
+    });
+    at(503,391,1.04,() => {
+      shape("M-49 -34 H16 V-3 H-49Z","#dd9a85",ink);
+      shape("M9 -56h24v53H9Z","#d8806c",ink);
+      shape("M8 -56h26l-2 -12h-2v-8h-4v7h-5v-8h-4v10h-5Z","#e3aa84",ink);
+      shape("M14 -69 Q21 -84 28 -69Z",tile);
+      rect(ctx,ink,20,-82,1,10);
+      shape("M4 -57 h34 l-3 5H8Z",snow,ink);
+      shape("M-52 -34 h62v5h-62Z",snow,ink);
+      for (let x = -42; x < 3; x += 15) {shape("M"+x+" -3v-14 q4 -9 9 0 v14Z","#694c42");}
+      shape("M15 -4v-21 q5 -11 11 0 v21Z","#795347");
+      windows(15,-46,1); sign("CASA BONITA",-48,-36,53,"#e9af8a","#823e34");
+    });
+    at(643,365,.9,() => {
+      shape("M-38 -30h80v28h-80Z","#d7c7a2",ink);
+      windows(-33,-22,5); rect(ctx,ink,-7,-22,15,20);
+      for(const x of [-25,-12,10,23]) {rect(ctx,snow,x,-31,4,29);rect(ctx,ink,x+4,-28,1,26);}
+      shape("M-49 -30 L0 -53 L49 -30Z", "#b9986c",ink);
+      shape("M-49 -33 L0 -55 L51 -32 L46 -31 L0 -51 L-41 -31Z",snow,ink);
+      ellipse(ctx,snow,0,-40,4,4);
+      rect(ctx,ink,-39,-3,81,3);
+    });
+    at(883,383,1,() => {
+      shape("M-43 -40 L-18 -62 L6 -53 L19 -37 V-3H-43Z","#b36149",ink);
+      shape("M-48 -37 L-39 -54 L-18 -65 L7 -56 L23 -38 L16 -36 L3 -50 L-17 -58 L-34 -49 L-41 -36Z","#795a49",ink);
+      shape("M-46 -41 L-38 -56 L-18 -67 L9 -57 L20 -43 L9 -49 L-18 -61 L-32 -54Z",snow);
+      rect(ctx,"#f1d6ad",-27,-26,28,24);rect(ctx,tile,-25,-24,24,21);
+      shape("M-24 -23 l22 19 M-2 -23 l-22 19",null,snow,2);
+      ellipse(ctx,"#bdbda2",40,-49,10,7);rect(ctx,"#a4a991",30,-48,20,45);
+      shape("M30 -38h20 M30 -26h20 M30 -13h20",null,"#758477",1.6);
+      sign("TEGRIDY FARMS",-40,-37,51, "#e1c98b");
+    });
+    at(707,467,1,() => {
+      shape("M-57 -14 Q-36 -35 10 -30 Q58 -39 83 -18 Q100 1 52 15 Q24 30 -28 19 Q-80 17 -70 2Z","#a6c8bc","#839e90",2);
+      shape("M-52 -10 l24 -6 21 3 10 -5 -12 9 -20 -3Z M16 9 l23 -7 17 2 14 -5 -11 9 -19 -2Z",snow);
+      for(const [x,y] of [[-60,4],[-57,1],[66,-18],[69,-19]]) {shape("M"+x+" "+y+"v-9",null,"#876c46",1.2);}
+    });
+    at(112,504,.97,() => {
+      shape("M0 15 Q-39 1 -62 -22 Q-44 -58 12 -59 Q44 -58 65 -34Z","#94aa83",ink);
+      shape("M0 11 l-25 -20 26 -18 27 16Z","#b5976c",snow,1.8);
+      shape("M-59 -22 Q-42 -55 11 -55 Q40 -55 63 -33",null,"#6b806b",2);
+      for(const [x,y] of [[-57,-24],[-42,-39],[-20,-51],[6,-54],[29,-51],[52,-41]]) rect(ctx,"#617763",x,y-8,1.5,10);
+      rect(ctx,ink,-42,-51,2,19);rect(ctx,ink,-18,-51,2,14);
+      sign("HOME  0", -48,-58,37,green,snow);
+    });
+    at(431,498,.96,() => {
+      shape("M-48 -27 L0 -48 L48 -28 V-2 H-48Z","#b0bba4",ink);
+      shape("M-53 -27 L-4 -53 L54 -29 L48 -25 L-4 -44 L-47 -24Z", "#668581",ink);
+      shape("M-54 -29 L-4 -55 L54 -31 L49 -29 L-5 -50 L-46 -28Z", snow);
+      windows(-36,-20,2);windows(23,-20,1);
+      rect(ctx,ink,-2,-23,18,21);sign("COMMUNITY HALL",-31,-36,61);
+    });
+    // Small local details form the visual clues for their adjacent interactive targets.
+    for(const [x,y] of [[188,213],[577,225],[790,236],[225,378],[602,385],[819,388]]) {
+      rect(ctx,"#735e42",x,y-15,2,16);
+      shape("M"+(x-5)+" "+(y-18)+" h12 l3 4v5h-15Z", "#a55742",ink,.8);
+    }
+    // Light stippling and folds apply to the print itself, behind every interactive control.
+    let seed = 43;
+    for(let i=0;i<6000;i++) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const x = seed % 1000;
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      rect(ctx,i % 3 ? "#304c3912" : "#fff8d72a",x,seed % 552,1.1,.9);
+    }
+    for(const x of [248,505,754]) {
+      const fold = ctx.createLinearGradient(x-6,0,x+6,0);
+      fold.addColorStop(0,"#46533c00"); fold.addColorStop(.55,"#46533c19"); fold.addColorStop(.57,"#fffde377"); fold.addColorStop(1,"#fffde300");
+      rect(ctx,fold,x-6,0,12,552);
+    }
+    at(951,56,1,() => {
+      ellipse(ctx,"#f9edca",0,0,18,18);
+      shape("M0 -13 L6 9 L0 5 L-6 9Z", green,ink,1);
+      shape("M0 -13 L0 5 L-6 9Z",tile);
+      label("N",0,-21,9,ink);
+    });
+    ctx.restore();
   }
 
-  function drawAvatar(canvas, design) {
+  function drawAvatar(canvas, design, crop = null, plain = false) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const values = Object.fromEntries(Object.entries(choices).map(([key, [, items]]) => [key, items[design[key]][1]]));
-    const { background, skin, hair, hairColor, hat, eyes, mouth, coat, color, extra } = values;
-    const night = background === "night";
-    const scene = background === "snow" || night;
-    const ink = "#2c2833";
-    const accent = night ? "#edbe66" : "#f1cf69";
+    const value = (key) => choices[key][1][design[key]][1];
+    const background = value("background"), skin = value("skin"), hair = value("hair"), hairColor = value("hairColor");
+    const hat = value("hat"), eyes = value("eyes"), mouth = value("mouth"), coat = value("coat");
+    const color = value("color"), extra = value("extra"), prop = value("prop");
+    const ink = "#2c2528", cream = "#fff1c8", dark = "#42363d", gold = "#f3bb47";
+    const fill = (paint, path) => { ctx.fillStyle = paint; ctx.fill(new Path2D(path)); };
+    const oval = (paint,x,y,rx,ry,angle = 0) => ellipse(ctx,paint,x,y,rx,ry,angle);
+    const box = (paint,x,y,w,h) => rect(ctx,paint,x,y,w,h);
+    const line = (paint,width,path) => {
+      ctx.strokeStyle = paint; ctx.lineWidth = width; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke(new Path2D(path));
+    };
+    const label = (text,x,y,size,paint) => {
+      ctx.fillStyle = paint; ctx.font = "900 " + size + "px Arial, sans-serif"; ctx.textAlign = "center"; ctx.fillText(text,x,y);
+    };
+    const frame = crop || [0,0,320,320];
     ctx.save();
-    ctx.scale(canvas.width / 320, canvas.height / 320);
-    const palette = { snow: "#abdde6", night: "#2b3c67", pink: "#eca9b1", mint: "#aad6bc", yellow: "#f8db82" };
-    rect(ctx, palette[background], 0, 0, 320, 320);
-    if (scene) {
-      ellipse(ctx, night ? "#fff0c1" : "#f9f0cf", 251, 57, 27, 27);
-      polygon(ctx, night ? "#56668b" : "#88aabc", [0, 132], [66, 54], [130, 113], [210, 78], [280, 129], [320, 86], [320, 239], [0, 239]);
-      polygon(ctx, night ? "#9ba9c0" : "#e7f3f0", [26, 101], [66, 54], [104, 89], [68, 72], [55, 85]);
-      polygon(ctx, night ? "#bac9db" : "#edf5f2", [0, 227], [108, 203], [184, 225], [320, 199], [320, 320], [0, 320]);
-      tree(ctx, 52, 237, 72, night);
-      tree(ctx, 264, 231, 91, night);
-    } else {
-      polygon(ctx, "#ffffff3b", [0, 274], [320, 206], [320, 320], [0, 320]);
-      for (const [x,y] of [[42,52],[76,78],[255,65],[279,112],[35,143],[270,187]]) ellipse(ctx, "#ffffff7a", x, y, 4, 4);
+    ctx.scale(canvas.width / frame[2], canvas.height / frame[3]);
+    ctx.translate(-frame[0], -frame[1]);
+    const skies = {snow:"#93c9cb",night:"#253855",pink:"#db9b9f",mint:"#91bda5",yellow:"#e2b55b",lockers:"#8caa9f",gym:"#ab754f"};
+    box(plain ? "#ebe4d6" : skies[background],0,0,320,320);
+    if (!plain) {
+      if (background === "snow" || background === "night") {
+        const night = background === "night";
+        oval(night ? "#ffe7a2" : "#f7e8ba",250,52,22,22);
+        if (night) {
+          oval(skies.night,259,45,19,19);
+          for (let i=0; i<32; i++) oval("#fff4d2", (i*81+13)%320,(i*31+17)%125,1.1,1.1);
+        } else {
+          fill("#d6e8df","M-10 48q15-9 27-4 9-16 24-5 15 0 18 9Z M200 30q12-8 22-4 8-13 22-4 12 0 18 9Z");
+        }
+        fill(night ? "#445471" : "#658f9e","M0 128 51 84 80 110 133 42 204 117 248 69 320 123V250H0Z");
+        fill(night ? "#b3c9ce" : "#f2f1e4","M19 111 51 84 67 99 53 94 48 101 40 99Z M93 94 133 42 172 83 152 71 145 77 131 60 124 72 118 68Z M227 92 248 69 276 91 250 81 244 86 241 81Z");
+        fill(night ? "#334e58" : "#527f74","M0 161Q50 131 100 149T194 148Q257 127 320 133V238H0Z");
+        for (let i=0; i<17; i++) {
+          const x=i*21-4, base=185+(i*19)%28, h=24+(i*17)%47;
+          ctx.save(); ctx.translate(x,base); ctx.scale(h/50,h/50);
+          fill(night ? "#253f43" : (i%2 ? "#365f54" : "#427363"),"M-3 0v-7h-13l9-13h-5l9-13h-4L0-50l9 18H5l9 12H9L18-7H4v7Z");
+          ctx.restore();
+        }
+        fill(night ? "#9abac1" : "#e4ece1","M0 207q64-11 138-3t182-8v124H0Z");
+        fill(night ? "#87abb6" : "#cddee0","M0 277q74-16 129-9t191-9v61H0Z");
+        for (let i=0;i<13;i++) line(night ? "#b5cfd1" : "#f7f4e9",2,"M"+((i*57)%308)+" "+(235+(i*19)%70)+"l7 -1");
+      } else if (background === "lockers") {
+        box("#547b71",0,16,320,5);
+        for (let i=-1;i<5;i++) {
+          const x=i*80+14;
+          box("#6c9586",x,26,74,225); box("#b0c1a8",x+3,28,2,217);
+          for (const y of [42,47,52,218,223]) box("#48665e",x+22,y,29,2.4);
+          box("#d4c38e",x+9,106,7,23); box("#4a6259",x+11,111,3,11);
+        }
+        box("#4e6d65",0,253,320,7); box("#d1b995",0,260,320,60);
+      } else if (background === "gym") {
+        box("#ddd1ad",0,0,320,190); box("#2d6259",0,137,320,38); box("#ddad57",0,154,320,5);
+        box("#85613e",0,192,320,4);
+        for (const y of [214,250,302]) box("#8b6344",0,y,320,2);
+        line(cream,3,"M0 224h320 M240 224q44 20 85 22 M68 196 26 320");
+        fill("#923e39","M13 44 86 43 23 72Z"); label("SP",35,59,12,cream);
+      } else {
+        for (let i=0;i<9;i++) {
+          const x=i*52-160;
+          fill("#fff5d81c","M"+x+" 0h19l168 320h-19Z");
+        }
+        fill("#473a3512","M0 273q146-23 320-17v64H0Z");
+      }
     }
-    ellipse(ctx, "#31465736", 160, 281, 81, 11);
-    ellipse(ctx, ink, 130, 273, 34, 13);
-    ellipse(ctx, ink, 188, 273, 34, 13);
-    polygon(ctx, ink, [112, 186], [205, 184], [237, 253], [210, 273], [110, 272], [80, 252]);
-    polygon(ctx, color, [114, 188], [203, 187], [234, 250], [208, 269], [112, 268], [84, 250]);
-    ellipse(ctx, coat === "parka" ? accent : skin, 91, 248, 15, 14);
-    ellipse(ctx, coat === "parka" ? accent : skin, 227, 248, 15, 14);
-    if (coat === "sweater") {
-      polygon(ctx, "#ffffff52", [97, 234], [220, 234], [227, 247], [90, 247]);
-      polygon(ctx, "#ffffff30", [103, 220], [213, 220], [218, 228], [100, 228]);
+
+    oval("#332d352e",160,280,72,8);
+    fill("#354053","M111 241q48-7 98 0l-2 37-41 1-6-16-5 16-43-1Z");
+    fill(ink,"M111 267q20-5 41 2l4 10q-26 5-54-1 0-5 9-11Z M166 269q22-7 42-1 10 5 10 11-27 4-52 0Z");
+    fill(color,"M113 181q-19 6-37 47l17 12 14-13-3 21q55 15 112-1l-5-21 17 12 15-12q-19-36-38-44Z");
+    fill("#24242b24","M105 214l-10 25-16-9 14 2Z M217 215l14 15 9-5-9 13Z M104 244q57 10 110-2l2 5q-49 14-112 1Z");
+    if (coat === "varsity") {
+      fill(cream,"M112 182q-18 6-37 45l18 11 19-31Z M207 183q18 5 37 43l-16 12-24-36Z");
+      line(cream,2,"M158 196v53"); label("S",187,228,23,cream);
+      line("#5b492d",3,"M82 220l17 10 M222 229l15-10");
+      line(cream,3,"M111 244q47 10 96-1");
+    } else if (coat === "sweater") {
+      fill(cream,"M104 217q51 12 110 0l3 11q-61 13-115 0Z");
+      fill("#202f4c","M104 232q53 10 110-1l2 5q-57 12-113 0Z");
+    } else if (coat === "overalls") {
+      fill("#37556b","M117 185l9-1 3 21h59l3-20 9 2-3 22 13 40q-56 12-103-1l13-38Z");
+      line("#c7b992",1.3,"M144 215h29l-2 14q-12 8-25 0Z");
+      oval(gold,126,207,2.4,2.4); oval(gold,193,207,2.4,2.4);
     } else {
-      rect(ctx, "#362c394d", 158, 202, 3, 66);
-      for (const y of [216, 233, 250]) ellipse(ctx, ink, 166, y, 2.5, 2.5);
-      if (coat === "parka") polygon(ctx, "#ffffff63", [108, 231], [139, 231], [138, 248], [110, 249]);
+      line("#382e3880",2,"M158 196v55");
+      for (const y of [213,226,240]) oval(ink,165,y,2,2);
+      if (coat === "parka") {
+        fill("#382e382d","M115 226l25 1-2 14-22-2Z M178 227l24-2-2 14-21 2Z");
+        line(cream,1,"M116 227l11 6 12-4 M179 228l12 4 10-6");
+      }
+      if (coat === "scarf") {
+        fill("#e8b848","M113 188q44 12 95-1l-4 16q-40 11-87 1Z M177 201l17-4 13 44-17 4Z");
+        line("#b95343",4,"M187 224l13-4 M190 235l13-4");
+      }
     }
-    if (coat === "scarf") {
-      polygon(ctx, accent, [108, 188], [208, 186], [201, 209], [116, 215]);
-      polygon(ctx, accent, [176, 202], [200, 201], [212, 247], [190, 250]);
+    const mitts = coat === "parka" ? gold : skin;
+    oval(mitts,83,234,12,12,-.2); oval(mitts,93,231,5,7,.35);
+    oval(mitts,235,234,12,12,.2); oval(mitts,226,231,5,7,-.35);
+
+    if (hair === "bob" && hat !== "hood") {
+      fill(hairColor,"M85 145q-7-78 74-82 83 2 77 84l7 32-22 12-7-32-109 4-4 26-23-8Z");
     }
     if (hat === "hood") {
-      ellipse(ctx, ink, 160, 143, 82, 85);
-      ellipse(ctx, color, 160, 143, 79, 81);
-      ellipse(ctx, "#352c3c", 160, 148, 68, 67);
-    } else if (hair === "bob") {
-      ellipse(ctx, hairColor, 160, 145, 76, 80);
+      oval(color,160,135,86,83);
+      oval("#513c35",160,139,71,68);
     }
-    ellipse(ctx, skin, 160, 141, 65, 66);
-    if (hat !== "hood" && hair !== "none") {
-      if (hair === "curls") {
-        [[109,105,19],[127,88,23],[152,80,23],[177,84,24],[201,93,22],[215,109,14]]
-          .forEach(([x,y,r]) => ellipse(ctx, hairColor, x, y, r, r * .8));
+    oval(skin,160,135,72,68);
+    if (hat !== "hood") {
+      if (hair === "quiff") {
+        fill(hairColor,"M87 129q0-61 62-65 25-13 53-7l-6 10 23 1-9 10q15 9 19 29l-14-6-5 14-13-25q-23 14-47 8l3 7-25-3 4 5-21 9-10-2-7 24Z");
+      } else if (hair === "curls") {
+        for (const [x,y,r] of [[95,114,12],[103,98,15],[115,84,17],[137,76,19],[158,75,20],[176,76,19],[196,83,17],[213,96,16],[223,110,12]]) oval(hairColor,x,y,r,r*.87);
       } else if (hair === "spikes") {
-        polygon(ctx, hairColor, [97, 116], [103, 83], [112, 91], [129, 64], [138, 80], [158, 60], [170, 76], [194, 66],
-          [195, 86], [217, 81], [224, 114], [202, 107], [177, 101], [139, 104], [113, 115]);
-      } else {
-        ellipse(ctx, hairColor, 158, 97, 52, 26, -.13);
-        polygon(ctx, hairColor, [100, 114], [111, 91], [158, 98], [140, 113], [124, 109], [101, 130]);
+        fill(hairColor,"M88 128l1-32 10 2-2-24 14 7 3-24 17 15 17-28 10 26 22-19-1 18 27-10-6 18 22-2-9 13 19 9-6 30-12-19q-52-23-115 4Z");
+      } else if (hair === "bob") {
+        fill(hairColor,"M87 126q1-65 70-67 70-1 77 66l-17-10-8-19-4 13-29-8-7-18-1 16-60 12-10 14Z");
       }
     }
-    if (hat === "beanie" || hat === "earflaps") {
-      polygon(ctx, color, [94, 115], [101, 86], [124, 68], [159, 61], [190, 68], [214, 87], [225, 116]);
-      rect(ctx, accent, 96, 103, 128, 14);
-      if (hat === "beanie") ellipse(ctx, accent, 156, 61, 15, 12);
-      else {
-        polygon(ctx, color, [96, 110], [116, 114], [116, 151], [96, 142]);
-        polygon(ctx, color, [204, 112], [223, 108], [225, 140], [206, 153]);
-      }
-    }
-    if (hat === "cap") {
-      polygon(ctx, color, [97, 114], [110, 83], [139, 72], [182, 70], [213, 91], [223, 113]);
-      polygon(ctx, accent, [96, 108], [214, 105], [245, 112], [240, 121], [104, 118]);
-      ellipse(ctx, "#fff4d8", 160, 90, 10, 7);
+    if (hat === "beanie") {
+      fill(color,"M83 115Q87 59 147 55q61-7 83 54l2 10q-73-19-149 4Z");
+      fill(gold,"M81 112q79-22 151-3l1 14q-76-17-151 6Z");
+      fill(gold,"M136 57l-6-4 5-3-3-6 7 1 4-7 4 4 5-7 3 7 7-3v7l6 1-4 5 4 4q-16 8-32 1Z");
+    } else if (hat === "earflaps") {
+      fill(color,"M83 118l1-41q4-11 24-12l98-2q22 1 26 16l2 40-17 3-6-13-103 2-11 22Z");
+      fill("#ffffff2b","M92 80q59-14 129-4l-2 23q-62-9-124 2Z");
+      fill(color,"M84 105l17-2 3 46-19 8-7-5Z M218 105l15 3 8 45-6 5-18-9Z");
+    } else if (hat === "cap") {
+      fill(color,"M89 111q4-46 56-55 54-7 80 50Z");
+      fill(dark,"M87 111q61-12 120-10 33-4 51 4-5 12-44 14-53-5-127 4Z");
+      oval(cream,160,83,12,10); label("S",160,88,13,dark);
+    } else if (hat === "crown") {
+      fill(gold,"M95 101l-5-38 27 16 11-28 25 23 19-34 14 34 32-20-4 42Z");
+      fill("#cc7f37","M94 97q47-12 120-7l-2 10q-66-3-116 8Z");
+      oval("#a74b49",161,86,5,8); oval("#5d879a",119,92,3.8,5.5); oval("#5d879a",195,84,3.8,5.5);
     }
     if (eyes === "closed") {
-      polygon(ctx, ink, [124, 139], [139, 134], [151, 139], [138, 138]);
-      polygon(ctx, ink, [167, 139], [181, 134], [194, 139], [180, 138]);
+      line(ink,2.5,"M123 138q10-11 25-1 M170 137q13-10 25 0");
     } else {
-      const eyeHeight = eyes === "wide" ? 22 : 18;
-      ellipse(ctx, "#fffdf2", 140, 140, 17, eyeHeight, -.19);
-      ellipse(ctx, "#fffdf2", 179, 140, 17, eyeHeight, .19);
-      ellipse(ctx, ink, 146, 141, 3.2, 3.9);
-      ellipse(ctx, ink, 174, 141, 3.2, 3.9);
+      const ry=eyes === "wide" ? 27 : 23;
+      oval("#fffdf4",141,133,19,ry,.35); oval("#fffdf4",178,133,19,ry,-.35);
+      oval(ink,147,134,3.2,3.2); oval(ink,172,134,3.2,3.2);
       if (eyes === "sly") {
-        polygon(ctx, skin, [120, 122], [158, 132], [157, 121], [127, 116]);
-        polygon(ctx, skin, [162, 132], [201, 122], [193, 116], [168, 121]);
+        fill(skin,"M116 109l43 18 1-17-35-9Z M160 127l43-16-7-11-34 11Z");
+        line(ink,2,"M126 116l29 10 M165 126l29-10");
       }
     }
-    if (mouth === "surprised") ellipse(ctx, ink, 160, 173, 7, 9);
-    else {
-      const mood = { smile: 9, neutral: 0, grumpy: -5 }[mouth];
-      ctx.beginPath();
-      ctx.moveTo(148, 170);
-      ctx.quadraticCurveTo(160, 170 + mood, 173, 170);
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
+    if (mouth === "surprised") oval(ink,159,165,7.3,9);
+    else if (mouth === "smile") {
+      fill(ink,"M146 162q13 4 29-1-12 18-29 1Z");
+      fill("#fffbeb","M150 164q11 1 20-1l-3 3-14 1Z");
+    } else line(ink,2.1,mouth === "grumpy" ? "M148 168q10-9 22-3" : "M150 164q9 2 20-1");
+    if (hat === "hood") {
+      line("#714c37",2,"M103 106q-20 45 7 66t48 18 M218 107q15 43-6 61t-46 22 M158 189l-5 14 M164 189l4 14");
     }
     if (extra === "freckles") {
-      [[124,157],[132,159],[137,155],[182,156],[189,159],[194,155]].forEach(([x,y]) => ellipse(ctx, "#a1614c",x,y,1.8,1.6));
+      for (const [x,y] of [[119,151],[126,154],[131,150],[186,151],[193,154],[199,149]]) oval("#a96648",x,y,1.8,1.5);
     } else if (extra === "glasses") {
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 3;
-      ctx.strokeRect(119, 124, 37, 30);
-      ctx.strokeRect(164, 124, 37, 30);
-      rect(ctx, ink, 156, 135, 8, 3);
+      line(ink,3.7,"M102 129l15-1 2 15q8 11 27 6l7-16h12l6 16q17 5 27-7l3-15 17-2 M118 127q13-8 33-1l2 7 M165 133l2-7q18-6 33 0");
     } else if (extra === "mustache") {
-      ellipse(ctx, hairColor, 151, 164, 12, 4, -.28);
-      ellipse(ctx, hairColor, 169, 164, 12, 4, .28);
+      fill(hairColor,"M159 157q6-8 15-1l5 4q-12 5-20-1-9 7-20 1l8-5q7-4 12 2Z");
     } else if (extra === "patch") {
-      polygon(ctx, "#f5c999", [189, 154], [199, 157], [195, 171], [185, 168]);
-      rect(ctx, "#d69777", 190, 160, 5, 4);
+      fill("#e8ad7d","M190 154l16-10 7 9-17 11Z");
+      line("#b77c57",1.5,"M198 153l4 5 M202 150l4 5");
     } else if (extra === "eyepatch") {
-      polygon(ctx, ink, [207, 123], [207, 126], [158, 152], [156, 149]);
-      ellipse(ctx, ink, 180, 140, 13, 11, -.24);
+      line(ink,2.6,"M99 118l116 33"); oval(ink,179,135,17,14,-.2);
+    }
+    if (prop !== "none") {
+      ctx.save(); ctx.translate(237,235); ctx.rotate(.13);
+      if (prop === "radio") {
+        fill(ink,"M-9-14h20v35h-22v-33Z M2-14l1-21h4l-1 21Z");
+        box("#8ea59a",-6,-10,13,9);
+        for (const y of [3,7,11]) box("#72736b",-4,y,10,1.5);
+      } else if (prop === "milk") {
+        fill("#eedab2","M-13 14v-25l5-8h14l7 8v29h-26Z");
+        fill("#82513b","M-13-10h26v6h-26Z M-13 10h26v7h-26Z");
+        fill("#b67550","M5-18l8 7v29l-7-3Z"); line("#d4534e",2.5,"M0-15l2-12 6-2"); label("LAIT",-2,6,6,ink);
+      } else if (prop === "ball") {
+        oval("#c9733e",1,2,17,17);
+        line("#634536",1.6,"M-15 0q16 4 33-3 M0-15q-4 16 4 34 M-12-9q16 5 23 22 M9-11Q-2-3-6 14");
+      } else if (prop === "flag") {
+        line("#614739",3.5,"M0 15l-1-57"); fill("#ae433d","M-1-42l30 8-30 13Z"); label("SP",9,-30,7,cream);
+      } else if (prop === "wand") {
+        line("#685245",3.5,"M-3 14l16-42");
+        fill(gold,"M13-44l3 8 9 1-7 5 2 9-7-5-7 4 2-9-6-5 8-1Z");
+      }
+      oval(mitts,-8,2,4.6,5.5);
+      ctx.restore();
     }
     ctx.restore();
   }
@@ -315,49 +572,66 @@
   function initTown(api) {
     const dialog = $("#townDialog");
     const viewport = $("#townViewport");
+    const scene = viewport.querySelector(".town-map");
     const markers = $("#townMarkers");
     const list = $("#townLandmarks");
     const collection = $("#townCollection");
     const watch = $("#townWatch");
-    const episodeCard = $("#townEpisodeCard");
+    const card = $("#townEpisodeCard");
     const poster = $("#townEpisodePoster");
     const action = $("#townAction");
     const hint = $("#townHint");
     const hintText = $("#townHintText");
+    const title = $("#townDetailTitle");
     const screamer = $("#cartmanDialog");
     const cartman = $("#cartmanPortrait");
+    const minus = $("#townZoomOut");
+    const plus = $("#townZoomIn");
+    const zoomSteps = [1, 1.4, 1.9, 2.6, 3.2];
     const actionLabels = {
-      screamer: "Sonner · sursaut et son",
-      mackey: "Écouter l’annonce",
-      kenny: "Mettre le talkie en marche",
-      randy: "Écouter la bande",
-      random: "Zapper",
-      night: "Basculer l’éclairage",
-      radar: "Activer la balise",
+      screamer: "Sonner · sursaut et son", mackey: "Écouter l’annonce", kenny: "Mettre le talkie en marche",
+      randy: "Écouter la bande", random: "Zapper", night: "Basculer l’éclairage", radar: "Activer la balise"
     };
-    const foundButtons = new Map();
-    const placeButtons = [];
-    let activePoint = null;
-    let activeEpisode = null;
+    const objects = {
+      snack: ["#e28532","✦"], toque: ["#a14138","⌒"], note: ["#ece0ab","≡"], gnomes: ["#b66f84","▽"],
+      towel: ["#89659e","≋"], mysterion: ["#625572","?"], ticket: ["#dfae38","★"], ball: ["#f3edda","⌁"],
+      doorbell: ["#be8e42","•"], intercom: ["#77a4a2","≡"], "kenny-message": ["#c2834c","⌁"],
+      "randy-radio": ["#9a7154","◉"], remote: ["#6e746c","⠿"], "night-switch": ["#c4c6a9","ϟ"], signal: ["#78ad82","⋄"]
+    };
+    const buttons = new Map();
+    const points = [...places,...secrets];
+    let activePoint;
+    let activeEpisode;
     let episodeRequest = 0;
-    let storageKey;
     let found = new Set();
+    let profileId;
+    let zoomIndex = 0;
     let mapDrawn = false;
+    let clueMarker;
+    let drag;
 
     function renderCollection() {
-      $("#townProgress").textContent = found.size + " / " + secrets.length + " objets";
+      $("#townProgress").textContent = found.size + " / " + secrets.length;
       hint.disabled = found.size === secrets.length;
-      const items = secrets.map((secret) => {
+      const entries = secrets.map((secret, i) => {
         const discovered = found.has(secret.id);
-        const marker = foundButtons.get(secret.id);
+        const marker = buttons.get(secret.id);
         marker.dataset.found = String(discovered);
-        marker.setAttribute("aria-label", discovered ? secret.name : "Inspecter un indice. " + secret.hint);
+        marker.setAttribute("aria-label", discovered ? secret.name : "Examiner un objet. " + secret.hint);
         const item = document.createElement("li");
-        item.textContent = discovered ? secret.name : "Objet à découvrir";
         item.dataset.found = String(discovered);
+        if (discovered) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = secret.name;
+          button.addEventListener("click", () => { selectPoint(secret); locate(secret); });
+          item.append(button);
+        } else {
+          item.textContent = String(i + 1).padStart(2,"0") + " · Inconnu";
+        }
         return item;
       });
-      collection.replaceChildren(...items);
+      collection.replaceChildren(...entries);
     }
 
     function showHint(copy) {
@@ -368,128 +642,191 @@
     async function showEpisode(reply) {
       const request = ++episodeRequest;
       activeEpisode = null;
-      episodeCard.hidden = true;
+      card.hidden = true;
       watch.hidden = true;
-      const episode = await reply;
+      let episode;
+      try { episode = await reply; } catch { /* The same message covers a missing or unavailable episode. */ }
       if (!dialog.open || request !== episodeRequest) return;
-      if (!episode) {
-        showHint("Cet épisode est indisponible pour le moment.");
-        return;
-      }
+      if (!episode) { showHint("Cet épisode est indisponible pour le moment."); return; }
       activeEpisode = episode;
-      $("#townEpisodeCode").textContent = "Saison " + episode.season + " · Épisode " + episode.episode;
+      $("#townEpisodeCode").textContent = "S" + String(episode.season).padStart(2,"0") + " · E" + String(episode.episode).padStart(2,"0");
       $("#townEpisodeName").textContent = episode.title;
       poster.hidden = !episode.poster;
       if (episode.poster) poster.src = episode.poster;
-      episodeCard.hidden = false;
+      card.hidden = false;
       watch.hidden = false;
     }
 
-    function selectPoint(point, secret) {
-      if (secret) {
-        found.add(point.id);
-        try { localStorage.setItem(storageKey, JSON.stringify([...found])); } catch { /* Still keep this visit's discoveries. */ }
-        renderCollection();
-      }
+    function clearClue() {
       hintText.hidden = true;
-      activePoint = point;
-      for (const [button, id] of placeButtons) button.setAttribute("aria-pressed", String(id === point.id));
-      $("#townDetailType").textContent = secret ? "Objet découvert" : "Lieu";
-      $("#townDetailTitle").textContent = point.name;
-      $("#townDetailCopy").textContent = point.copy;
-      action.hidden = !point.action;
-      action.textContent = actionLabels[point.action] || "";
-      showEpisode(api.findEpisode(...point.episode));
-      $("#townDetailTitle").focus();
+      clueMarker?.classList.remove("atlas-clue");
+      clueMarker = undefined;
     }
 
-    for (const point of [...places, ...secrets]) {
+    function selectPoint(point, fromMap = false) {
+      const secret = Boolean(point.mark);
+      if (secret && !found.has(point.id)) {
+        found.add(point.id);
+        try { localStorage.setItem("southtv.town.v1." + profileId, JSON.stringify([...found])); } catch {}
+        renderCollection();
+      }
+      clearClue();
+      activePoint = point;
+      for (const [id, button] of buttons) button.setAttribute("aria-pressed", String(id === point.id));
+      const number = places.indexOf(point) + 1;
+      list.value = secret ? "" : point.id;
+      $("#townDetailType").textContent = secret ? "Objet découvert" : "Lieu " + String(number).padStart(2,"0") + " / " + places.length;
+      title.textContent = point.name;
+      $("#townDetailCopy").textContent = point.copy;
+      action.textContent = window.SouthTVTownGames?.label(point.id) || actionLabels[point.action] || "";
+      action.hidden = !action.textContent;
+      showEpisode(api.findEpisode(...point.episode));
+      if (fromMap && matchMedia("(max-width: 760px)").matches) {
+        title.focus({preventScroll:true});
+        title.closest("section").scrollIntoView({block:"start"});
+      }
+    }
+
+    function locate(point) {
+      viewport.scrollLeft = scene.clientWidth * point.x / 100 - viewport.clientWidth / 2;
+      viewport.scrollTop = scene.clientHeight * point.y / 100 - viewport.clientHeight / 2;
+    }
+
+    function zoomTo(index) {
+      const centerX = (viewport.scrollLeft + viewport.clientWidth / 2) / Math.max(1,scene.offsetWidth);
+      const centerY = (viewport.scrollTop + viewport.clientHeight / 2) / Math.max(1,scene.offsetHeight);
+      zoomIndex = index;
+      scene.style.width = zoomSteps[index] * 100 + "%";
+      scene.classList.toggle("atlas-small", scene.offsetWidth < 590);
+      viewport.scrollLeft = centerX * scene.offsetWidth - viewport.clientWidth / 2;
+      viewport.scrollTop = centerY * scene.offsetHeight - viewport.clientHeight / 2;
+      minus.disabled = index === 0;
+      plus.disabled = index === zoomSteps.length - 1;
+      $("#townScale").textContent = Math.round(100 * zoomSteps[index]) + "%";
+    }
+
+    const prompt = new Option("Choisir un lieu…","");
+    prompt.disabled = true;
+    list.add(prompt);
+    for (const point of points) {
       const secret = Boolean(point.mark);
       const marker = document.createElement("button");
       marker.type = "button";
       marker.className = secret ? "town-secret" : "town-pin";
       marker.style.left = point.x + "%";
       marker.style.top = point.y + "%";
-      marker.textContent = secret ? point.mark : point.name;
+      marker.dataset.id = point.id;
       if (secret) {
-        marker.style.setProperty("--secret-color", point.color);
-        marker.setAttribute("aria-label", "Inspecter un indice");
-        foundButtons.set(point.id, marker);
+        const [color,glyph] = objects[point.id];
+        marker.style.setProperty("--object-color",color);
+        marker.textContent = glyph;
       } else {
-        const link = document.createElement("button");
-        link.type = "button";
-        link.textContent = point.name;
-        link.addEventListener("click", () => selectPoint(point, false));
-        list.append(link);
-        placeButtons.push([link, point.id], [marker, point.id]);
+        const number = places.indexOf(point) + 1;
+        marker.textContent = number;
+        marker.setAttribute("aria-label",point.name);
+        marker.title = point.name;
+        marker.dataset.name = point.name;
+        list.add(new Option(String(number).padStart(2,"0") + " · " + point.name,point.id));
       }
-      marker.addEventListener("click", () => selectPoint(point, secret));
+      marker.addEventListener("click",() => selectPoint(point,true));
+      buttons.set(point.id,marker);
       markers.append(marker);
     }
-
-    poster.addEventListener("error", () => { poster.hidden = true; });
-    cartman.addEventListener("error", () => { cartman.hidden = true; });
+    list.addEventListener("change",() => {
+      const point = places.find(({id}) => id === list.value);
+      if (point) { selectPoint(point); locate(point); }
+    });
+    minus.addEventListener("click",() => zoomTo(Math.max(0,zoomIndex-1)));
+    plus.addEventListener("click",() => zoomTo(Math.min(zoomSteps.length-1,zoomIndex+1)));
+    viewport.addEventListener("pointerdown",(event) => {
+      if (event.pointerType !== "mouse" || event.button || event.target.closest("button")) return;
+      drag = [event.clientX,event.clientY,viewport.scrollLeft,viewport.scrollTop];
+      viewport.setPointerCapture(event.pointerId);
+      viewport.classList.add("atlas-dragging");
+    });
+    viewport.addEventListener("pointermove",(event) => {
+      if (!drag) return;
+      viewport.scrollLeft = drag[2] + drag[0] - event.clientX;
+      viewport.scrollTop = drag[3] + drag[1] - event.clientY;
+    });
+    viewport.addEventListener("lostpointercapture",() => { drag = undefined; viewport.classList.remove("atlas-dragging"); });
+    $("#townBackToMap").addEventListener("click",() => {
+      viewport.focus({preventScroll:true});
+      viewport.scrollIntoView({block:"start"});
+    });
+    poster.addEventListener("error",() => { poster.hidden = true; });
+    cartman.addEventListener("error",() => { cartman.hidden = true; });
     screamer.addEventListener("close", api.stopClip);
 
-    document.querySelectorAll("[data-open-town]").forEach((button) => button.addEventListener("click", () => {
-      storageKey = "southtv.town.v1." + (api.activeProfile()?.id || "guest");
+    document.addEventListener("click",event => {
+      const opener = event.target.closest?.("[data-open-town]");
+      if (!opener || dialog.open) return;
+      profileId = api.activeProfile()?.id || "guest";
       try {
-        const ids = JSON.parse(localStorage.getItem(storageKey) || "[]");
-        found = new Set(secrets.filter(({ id }) => Array.isArray(ids) && ids.includes(id)).map(({ id }) => id));
-      } catch {
-        found = new Set();
-      }
-      activePoint = null;
-      activeEpisode = null;
-      ++episodeRequest;
-      hintText.hidden = true;
-      watch.hidden = true;
-      action.hidden = true;
-      episodeCard.hidden = true;
-      for (const [pin] of placeButtons) pin.setAttribute("aria-pressed", "false");
-      $("#townDetailType").textContent = "Explorer";
-      $("#townDetailTitle").textContent = "Bienvenue en ville";
-      $("#townDetailCopy").textContent = "Choisis un lieu sur la carte ou dans la liste.";
+        const ids = JSON.parse(localStorage.getItem("southtv.town.v1." + profileId) || "[]");
+        found = new Set(secrets.filter(({id}) => Array.isArray(ids) && ids.includes(id)).map(({id}) => id));
+      } catch { found = new Set(); }
       renderCollection();
       if (!mapDrawn) {
         const ctx = $("#townCanvas").getContext("2d");
         if (ctx) drawTown(ctx);
-        cartman.src = api.getPortrait("cartman");
+        cartman.src = "assets/doorstep.webp";
         mapDrawn = true;
       }
       dialog.showModal();
-      viewport.scrollLeft = 0;
-    }));
+      dialog.scrollTop = 0;
+      zoomTo(viewport.clientWidth < 520 ? 2 : 0);
+      const point = points.find(({id}) => id === opener.dataset.townPlace) || places[0];
+      selectPoint(point);
+      locate(point);
+    });
 
     function giveHint() {
-      const remaining = secrets.find(({ id }) => !found.has(id));
-      showHint(remaining?.hint || "Tous les objets ont été trouvés.");
+      clearClue();
+      const nearby = secrets.filter(({id}) => !found.has(id)).sort((a,b) => {
+        const dist = (p) => Math.hypot((p.x-activePoint.x)*1.8,p.y-activePoint.y);
+        return dist(a)-dist(b);
+      })[0];
+      if (!nearby) { showHint("Tu as retrouvé tous les objets de la ville."); return; }
+      showHint(nearby.hint);
+      clueMarker = buttons.get(nearby.id);
+      clueMarker.classList.add("atlas-clue");
+      locate(nearby);
+      clueMarker.focus({preventScroll:true});
     }
-    hint.addEventListener("click", giveHint);
-
-    action.addEventListener("click", () => {
-      const effect = activePoint?.action;
-      if (effect === "screamer") {
-        screamer.showModal();
-        api.playClip("cartman");
-      } else if (effect === "random") {
-        const current = activeEpisode;
-        showEpisode(api.randomEpisode(current ? "s" + current.season + "e" + current.episode : ""));
-      } else if (effect === "night") {
-        const night = viewport.classList.toggle("town-night");
-        action.textContent = night ? "Rallumer la ville" : "Éteindre les lumières";
-      } else if (effect === "radar") {
-        giveHint();
-      } else if (effect) {
-        api.playClip(effect);
+    hint.addEventListener("click",giveHint);
+    action.addEventListener("click",() => {
+      const point = activePoint;
+      if (!point) return;
+      if (window.SouthTVTownGames?.label(point.id)) {
+        window.SouthTVTownGames.open(point.id,{
+          profileId,
+          watch: async () => {
+            const episode = await api.findEpisode(...point.episode);
+            if (!episode) return false;
+            dialog.close();
+            api.openEpisode(episode);
+            return true;
+          }
+        });
+        return;
+      }
+      switch(point.action) {
+        case "screamer": screamer.showModal(); api.playClip("cartman"); break;
+        case "random": showEpisode(api.randomEpisode(activeEpisode ? "s"+activeEpisode.season+"e"+activeEpisode.episode : "")); break;
+        case "night": {
+          const night = viewport.classList.toggle("town-night");
+          action.textContent = night ? "Rallumer la ville" : "Éteindre les lumières";
+          break;
+        }
+        case "radar": giveHint(); break;
+        default: if (point.action) api.playClip(point.action);
       }
     });
-
-    watch.addEventListener("click", () => {
-      if (!activeEpisode) return;
-      dialog.close();
-      api.openEpisode(activeEpisode);
+    watch.addEventListener("click",() => {
+      if (activeEpisode) { dialog.close(); api.openEpisode(activeEpisode); }
     });
+    dialog.addEventListener("close",api.stopClip);
   }
 
   function initAvatar(api) {
@@ -505,10 +842,23 @@
     const uploaded = $("#avatarImported");
     const editorFields = $("#avatarFields");
     const shuffle = $("#avatarShuffle");
-    const fields = new Map();
+    const categoryBar = $("#avatarCategories");
+    const tray = $("#avatarTray");
+    const caption = $("#avatarCaption");
+    const groups = [
+      ["Tenue", ["coat", "color"]], ["Coiffure", ["hat", "hair", "hairColor"]],
+      ["Visage", ["skin", "eyes", "mouth"]], ["Accessoires", ["extra", "prop"]], ["Décor", ["background"]]
+    ];
+    const crops = {
+      coat: [74,166,171,105], hat: [66,27,191,126], hair: [69,39,180,118],
+      eyes: [106,101,107,66], mouth: [118,137,84,53], extra: [95,103,127,82],
+      prop: [198,178,78,78], background: [0,0,320,262]
+    };
+    const tiles = [];
+    let category = 0;
     let design = { ...defaultDesign };
     let imported = null;
-    let importedDraft = false;
+    let modified = false;
     let importJob = 0;
     let renderJob = 0;
 
@@ -530,6 +880,76 @@
       ctx.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
     }
 
+    function updateCaption() {
+      caption.textContent = target.value ? target.selectedOptions[0].textContent : name.value.trim() || "Ton personnage";
+    }
+
+    function paintTiles() {
+      for (const {key, index, button, canvas} of tiles) {
+        button.setAttribute("aria-pressed", String(design[key] === index));
+        if (!canvas) continue;
+        const proposal = { ...design, [key]: index };
+        if (key === "hair") proposal.hat = 0;
+        if (key === "eyes") proposal.extra = 0;
+        drawAvatar(canvas, proposal, crops[key], key !== "background");
+      }
+    }
+
+    function showCategory(index) {
+      category = index;
+      [...categoryBar.children].forEach((tab, i) => tab.setAttribute("aria-pressed", String(i === category)));
+      const fragment = document.createDocumentFragment();
+      tiles.length = 0;
+      for (const key of groups[category][1]) {
+        const [title, options] = choices[key];
+        const isPalette = ["skin", "color", "hairColor"].includes(key);
+        const group = document.createElement("fieldset");
+        const legend = document.createElement("legend");
+        legend.textContent = title;
+        group.append(legend);
+        const grid = document.createElement("div");
+        grid.className = isPalette ? "studio-swatches" : "studio-pieces";
+        group.append(grid);
+        options.forEach(([text, value], i) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.title = text;
+          button.setAttribute("aria-label", text);
+          let canvas = null;
+          if (isPalette) {
+            button.style.setProperty("--swatch", value);
+          } else {
+            canvas = document.createElement("canvas");
+            canvas.width = 140;
+            canvas.height = Math.round(140 * crops[key][3] / crops[key][2]);
+            canvas.setAttribute("aria-hidden", "true");
+            const label = document.createElement("span");
+            label.textContent = text;
+            button.append(canvas, label);
+          }
+          grid.append(button);
+          tiles.push({ key, index: i, button, canvas });
+          button.addEventListener("click", () => {
+            design[key] = i;
+            modified = true;
+            message.textContent = "";
+            render();
+          });
+        });
+        fragment.append(group);
+      }
+      tray.replaceChildren(fragment);
+      paintTiles();
+    }
+
+    for (const [i, [title]] of groups.entries()) {
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.textContent = title;
+      tab.addEventListener("click", () => showCategory(i));
+      categoryBar.append(tab);
+    }
+
     function render() {
       const job = ++renderJob;
       uploaded.hidden = !imported;
@@ -541,44 +961,29 @@
         }).catch(() => {
           if (job !== renderJob) return;
           imported = null;
-          importedDraft = false;
+          modified = false;
           render();
           message.textContent = "Le portrait importé n’a pas pu être affiché.";
         });
       } else {
         drawAvatar(preview, design);
+        paintTiles();
       }
-      for (const [key, field] of fields) field.value = String(design[key]);
+      updateCaption();
     }
 
-    function loadTarget(keepImported = false) {
+    function loadTarget(keepDraft = false) {
       const profile = api.profiles().find(({ id }) => id === target.value);
       name.hidden = nameLabel.hidden = Boolean(profile);
       name.required = !profile;
       restore.hidden = !profile?.avatar || !(profile.avatarDesign || profile.avatarImport);
       message.textContent = "";
-      if (!keepImported) {
-        design = normalizeDesign(profile?.avatarDesign);
+      if (!keepDraft) {
+        design = normalizeDesign(profile?.avatarDesign || { hat: 1, coat: 4, color: 2 });
         imported = profile?.avatarImport || null;
-        importedDraft = false;
+        modified = false;
       }
       render();
-    }
-
-    for (const [key, [title, options]] of Object.entries(choices)) {
-      const label = document.createElement("label");
-      const field = document.createElement("select");
-      label.textContent = title;
-      field.name = key;
-      field.replaceChildren(...options.map(([caption], index) => new Option(caption, String(index))));
-      label.append(field);
-      editorFields.append(label);
-      fields.set(key, field);
-      field.addEventListener("change", () => {
-        design[key] = Number(field.value);
-        message.textContent = "";
-        render();
-      });
     }
 
     document.querySelectorAll("[data-open-avatar]").forEach((button) => button.addEventListener("click", () => {
@@ -588,12 +993,19 @@
       target.value = active?.id || "";
       name.value = "";
       loadTarget();
+      showCategory(0);
       dialog.showModal();
+      dialog.scrollTop = 0;
     }));
 
-    target.addEventListener("change", () => loadTarget(importedDraft));
+    name.addEventListener("input", updateCaption);
+    target.addEventListener("change", () => {
+      ++importJob;
+      loadTarget(modified);
+    });
     shuffle.addEventListener("click", () => {
       for (const [key, [, items]] of Object.entries(choices)) design[key] = Math.floor(Math.random() * items.length);
+      modified = true;
       message.textContent = "";
       render();
     });
@@ -629,7 +1041,7 @@
           fitImage(canvas, image);
           imported = canvas.toDataURL("image/png");
         }
-        importedDraft = true;
+        modified = true;
         render();
         message.textContent = "Portrait importé. Choisis un profil puis enregistre-le.";
       } catch {
@@ -642,14 +1054,14 @@
     $("#avatarUseDrawing").addEventListener("click", () => {
       ++importJob;
       imported = null;
-      importedDraft = false;
+      modified = true;
       message.textContent = "";
       render();
     });
 
     $("#avatarDownload").addEventListener("click", () => {
       const link = document.createElement("a");
-      link.href = preview.toDataURL("image/png");
+      link.href = imported || preview.toDataURL("image/png");
       link.download = "southtv-avatar.png";
       link.click();
     });
